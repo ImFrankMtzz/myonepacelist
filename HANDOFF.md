@@ -51,7 +51,7 @@ Los commits usan el correo noreply de GitHub del usuario (el Gmail se reescribi�
 - **Ahora:** `catalog.yml` lee el RSS a diario y publica lo nuevo; la app abre el enlace oficial al tocar reproducir. Comprobado: GitHub lee el RSS (HTTP 200). El RSS coincidió con la página en 92 de 93 lanzamientos con subtítulos latinos y 6 de 6 con doblaje.
 - **Compatible con la v0.1.0:** ignora `go` y sigue usando el ID anterior; un episodio totalmente nuevo le aparecerá "sin español" hasta actualizar.
 - **Verificado:** 37 pruebas de la app, 10 del lector, lint 0 errores, debug y release compilan.
-- **Falta:** (1) probar en el teléfono Fishman Island 04 (enlace oficial, integrado y externo): que onepace.net responda bien a la app no está comprobado; (2) fusionar el PR y lanzar **Catálogo** a mano una vez; (3) publicar v0.2.0 (tag) con confirmación.
+- **Falta:** (1) ✅ probado en el Pixel el 2026-12-26: Fishman Island 04 abre por el enlace oficial en 1080p (32:32, la reedición) y el reproductor externo recibe el video; (2) fusionar el PR y lanzar **Catálogo** a mano una vez; (3) publicar v0.2.0 (tag) con confirmación.
 - **Límite conocido:** el RSS no avisa cuando se añade español (sobre todo doblaje) a un lanzamiento ya publicado. Solución de fondo: una fuente oficial, pidiéndola a One Pace.
 
 ## Pendiente (lo hace el usuario)
