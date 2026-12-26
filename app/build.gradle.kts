@@ -14,9 +14,9 @@ android {
         applicationId = "com.myonepacelist"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.1.0"
-        // Catálogo remoto: lo regenera a diario tools/catalog/local-sync.ps1 desde una PC (GitHub Actions no puede leer onepace.net).
+        versionCode = 2
+        versionName = "0.2.0"
+        // Catálogo remoto: lo actualiza a diario .github/workflows/catalog.yml desde el RSS oficial de One Pace.
         buildConfigField(
             "String",
             "CATALOG_URL",

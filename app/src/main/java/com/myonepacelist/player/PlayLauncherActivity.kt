@@ -28,6 +28,7 @@ import com.myonepacelist.domain.playbackRoute
 import com.myonepacelist.ui.theme.MyOnePaceTheme
 import com.myonepacelist.ui.theme.Tokens
 import kotlinx.coroutines.launch
+import java.io.IOException
 
 /**
  * Invisible entry point for every "play" tap (app and widget). It applies the playback settings
@@ -95,15 +96,19 @@ class PlayLauncherActivity : ComponentActivity() {
     private suspend fun openExternal(allowData: Boolean) {
         val ep = container.catalog.load().episode(episodeId)
         val lang = ep?.resolveLanguage(language)
-        val fileId = lang?.let { ep.fileId(it, quality) }
-        if (ep == null || lang == null || fileId == null) return openInternal(allowData) // the built-in player explains the problem
+        val video = try {
+            lang?.let { container.videos.resolve(ep, it, quality) }
+        } catch (_: IOException) {
+            null
+        }
+        if (ep == null || lang == null || video == null) return openInternal(allowData) // the built-in player explains the problem
         val saved = container.state.current().progress[ep.id]
         val resumeAt = saved?.takeIf {
             it.status == WatchStatus.IN_PROGRESS && it.positionMs > 10_000 &&
                 (it.durationMs == 0L || it.positionMs < it.durationMs * WATCHED_THRESHOLD)
         }?.positionMs ?: 0L
         val view = Intent(Intent.ACTION_VIEW)
-            .setDataAndType(OnePaceLinks.pixeldrainStream(fileId).toUri(), "video/mp4")
+            .setDataAndType(OnePaceLinks.pixeldrainStream(video.fileId).toUri(), "video/mp4")
             .putExtra("title", "${ep.number} · ${ep.title}")
             // MX Player / mpv: start at the saved minute and report the position on exit.
             .putExtra("position", resumeAt.toInt())

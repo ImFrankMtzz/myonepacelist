@@ -44,6 +44,7 @@ import com.myonepacelist.data.catalog.Language
 import com.myonepacelist.data.catalog.Quality
 import com.myonepacelist.data.progress.WatchStatus
 import com.myonepacelist.ui.UiState
+import com.myonepacelist.ui.components.durationLabel
 import com.myonepacelist.ui.components.SectionLabel
 import com.myonepacelist.ui.components.Segmented
 import com.myonepacelist.ui.components.Tag
@@ -89,7 +90,7 @@ fun EpisodeSheet(
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 2.dp)) {
                     if (ep.chapters.isNotBlank()) Tag("Cap. ${ep.chapters}")
                     if (ep.animeEpisodes.isNotBlank()) Tag("Anime ${ep.animeEpisodes}")
-                    Tag("${ep.durationMin} min")
+                    ep.durationLabel()?.let { Tag(it) }
                     if (ep.toBeRedone) Tag("Será reeditado")
                 }
             }
@@ -107,7 +108,7 @@ fun EpisodeSheet(
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     SectionLabel("Calidad")
-                    val available = ep.files(lang)?.keys.orEmpty()
+                    val available = ep.qualities(lang)
                     Segmented(
                         Quality.entries, ep.resolveQuality(lang, quality), { quality = it }, { "${it.key}p" },
                         enabled = { it.key in available },

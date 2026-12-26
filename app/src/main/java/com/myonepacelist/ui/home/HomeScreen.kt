@@ -55,6 +55,7 @@ import com.myonepacelist.domain.arcProgress
 import com.myonepacelist.domain.formatMinutes
 import com.myonepacelist.domain.nextEpisode
 import com.myonepacelist.ui.UiState
+import com.myonepacelist.ui.components.durationLabel
 import com.myonepacelist.ui.components.EpisodeSegments
 import com.myonepacelist.ui.components.ProgressBar
 import com.myonepacelist.ui.components.SectionLabel
@@ -178,7 +179,8 @@ private fun ContinueCard(
                 Text("${arc?.title ?: ""} · Episodio ${ep.number}", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium, color = Tokens.textMuted)
                 Text(ep.title, style = MaterialTheme.typography.headlineSmall, color = Tokens.text)
                 val meta = buildList {
-                    add(if (inProgress) "${formatClock(progress!!.positionMs)} de ${ep.durationMin} min" else "${ep.durationMin} min")
+                    val at = if (inProgress) formatClock(progress!!.positionMs) else null
+                    listOfNotNull(at, ep.durationLabel()).joinToString(" de ").takeIf { it.isNotEmpty() }?.let(::add)
                     if (ep.chapters.isNotBlank()) add("Cap. ${ep.chapters}")
                 }.joinToString(" · ")
                 Text(meta, style = MaterialTheme.typography.bodySmall, color = Tokens.textMuted)
@@ -275,7 +277,7 @@ private fun UpcomingRow(catalog: Catalog, ep: Episode, onClick: () -> Unit) {
             Text("${ep.number} · ${ep.title}", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = Tokens.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
             val arc = catalog.arc(ep.arc)?.title
             Text(
-                listOfNotNull(arc.takeIf { ep.part == 1.0 }, "${ep.durationMin} min", ep.availabilityLabel()).joinToString(" · "),
+                listOfNotNull(arc.takeIf { ep.part == 1.0 }, ep.durationLabel(), ep.availabilityLabel()).joinToString(" · "),
                 style = MaterialTheme.typography.bodySmall, color = Tokens.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }

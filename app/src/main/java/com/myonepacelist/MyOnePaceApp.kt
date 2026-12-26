@@ -9,6 +9,7 @@ import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.request.crossfade
 import coil3.util.DebugLogger
 import com.myonepacelist.data.catalog.CatalogRepository
+import com.myonepacelist.data.catalog.VideoResolver
 import com.myonepacelist.data.progress.StateStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -29,6 +30,7 @@ class AppContainer(app: Application) {
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
         .build()
+    val videos = VideoResolver(http, "MyOnePaceList/${BuildConfig.VERSION_NAME} (Android)")
     val catalog = CatalogRepository(app, http, BuildConfig.CATALOG_URL)
     val state = StateStore(app)
 }

@@ -38,11 +38,12 @@ Descarga el APK más reciente desde [Releases](../../releases) e instálalo en t
 ## Cómo se mantiene al día
 
 ```
-onepace.net ──(script diario en una PC)──> catalog.json en este repo ──(la app, 1 vez al día)──> tu teléfono
+RSS de One Pace ──(GitHub Action diaria)──> catalog.json en este repo ──(la app, 1 vez al día)──> tu teléfono
 ```
 
-- `tools/catalog/` lee los datos de la página de One Pace (el payload de Next.js) y genera `catalog.json`: arcos, episodios, sinopsis y los IDs de Pixeldrain para subtítulos y doblaje en cada calidad.
-- `tools/catalog/local-sync.ps1` lo corre cada día desde una PC y hace commit solo si algo cambió. Así onepace.net recibe una visita al día, no una por cada teléfono. No se hace con GitHub Actions porque onepace.net bloquea (403) sus direcciones.
+- `tools/catalog/` lee el [RSS oficial de lanzamientos](https://onepace.net/en/releases/rss.xml) de One Pace y añade a `catalog.json` los episodios nuevos o reeditados, indicando si traen subtítulos o doblaje en español latino.
+- `.github/workflows/catalog.yml` lo corre una vez al día y hace commit solo si algo cambió. Solo lee el RSS, porque el `robots.txt` de onepace.net pide a los programas no entrar a sus páginas de video.
+- En los episodios nuevos, la app abre el enlace oficial de One Pace en el momento en que tocas reproducir; los anteriores usan el archivo de Pixeldrain ya guardado en el catálogo.
 - La app trae una copia del catálogo, así que funciona sin internet, y descarga la versión nueva desde este repositorio.
 
 ## Seguridad y privacidad
@@ -65,7 +66,7 @@ Requisitos: JDK 17+ (probado con 21), Android SDK y Node 20+ para el script del 
 # Catálogo
 cd tools/catalog
 npm test                                      # pruebas del lector
-npm run sync                                  # regenerar catalog.json desde onepace.net
+npm run sync                                  # actualizar catalog.json desde el RSS
 ```
 
 En `gradle.properties`, `githubUser` indica de qué repositorio descarga la app el catálogo. En CI se toma solo del dueño del repo.

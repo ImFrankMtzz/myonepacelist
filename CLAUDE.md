@@ -9,7 +9,7 @@ App Android (Kotlin + Jetpack Compose) para llevar el avance de **One Pace** y v
 ./gradlew lintDebug                    # CI lo corre: debe quedar en 0 errores
 ./gradlew assembleDebug assembleRelease
 ./gradlew installDebug                 # paquete debug: com.myonepacelist.debug
-cd tools/catalog && npm test           # pruebas del lector de onepace.net
+cd tools/catalog && npm test           # pruebas del lector del RSS
 cd tools/catalog && npm run sync       # regenera catalog.json (raíz) y app/src/main/assets/catalog.json
 ```
 
@@ -20,7 +20,7 @@ Toolchain que ya funciona en esta PC: AGP 9.4.1 (Kotlin integrado: no se aplica 
 ```
 app/src/main/java/com/myonepacelist/
   MyOnePaceApp.kt       AppContainer (DI manual), ImageLoader de Coil, observador que refresca el widget
-  data/catalog/         Catalog/Arc/Episode (+ OnePaceLinks), CatalogRepository (assets → caché → remoto)
+  data/catalog/         Catalog/Arc/Episode (+ OnePaceLinks), CatalogRepository (assets → caché → remoto), VideoResolver (enlace oficial → Pixeldrain)
   data/progress/        AppState (progreso + ajustes) en UN archivo JSON vía DataStore (StateStore)
   domain/               lógica pura con pruebas: nextEpisode, markUpTo, recordPosition, stats, catalogDiff, BackupCodec,
                         playbackRoute/applyExternalResult (Playback.kt), CatalogGuard (sanea el catálogo)
@@ -29,8 +29,8 @@ app/src/main/java/com/myonepacelist/
                         PlayerActivity/PlayerViewModel/PlayerScreen (Media3 sobre Pixeldrain), Network.kt
   work/                 CatalogSyncWorker (diario) + notificación
   widget/               NextEpisodeWidget (Glance)
-tools/catalog/          Node sin dependencias: parse.mjs (payload RSC de Next.js) y sync.mjs
-.github/workflows/      ci.yml, release.yml (tag v* → APK firmado). Sin workflow de catálogo: ver "Gotchas"
+tools/catalog/          Node sin dependencias: feed.mjs (RSS), validate.mjs y sync.mjs
+.github/workflows/      catalog.yml (diario), ci.yml, release.yml (tag v* → APK firmado)
 ```
 
 Sin Hilt ni Room a propósito: no hay KSP (frágil con Kotlin 2.4), el proyecto es pequeño y el progreso son ~500 entradas.
@@ -57,7 +57,8 @@ Sin Hilt ni Room a propósito: no hay KSP (frágil con Kotlin 2.4), el proyecto 
 ## Gotchas aprendidos
 
 - **Navegador de Claude (Brave):** Reddit está bloqueado ("not allowed due to safety restrictions") y no se rodea con espejos. LinkedIn sí funciona: el cuadro de publicar esconde el botón de foto si el texto tiene una URL (genera tarjeta de vista previa, y con `onepace.net` en el texto salía la tarjeta del sitio de One Pace): quitar la tarjeta con su X, luego "Foto" y `file_upload` al `input type=file` del Editor. Con la ventana chica la barra del cuadro se contrae: `resize_window` a ~1280×900. Después de publicar, LinkedIn ofrece promoción de pago: decir "No, gracias".
-- **Catálogo:** GitHub Actions no puede leer onepace.net (403 de Cloudflare a sus IP) y no se evade. Lo actualiza `tools/catalog/local-sync.ps1` desde un clon dedicado en el PC del usuario (`%USERPROFILE%\myonepacelist-catalog-sync`); no hay workflow de catálogo (se borró: solo fallaba). El script es ASCII a propósito (PowerShell 5.1 lee sin BOM como ANSI) y nunca debe correr en el repo de desarrollo con cambios pendientes (se detiene). Claude no puede crear tareas programadas de Windows (bloqueado como persistencia): el usuario las crea.
+- **Catálogo:** `.github/workflows/catalog.yml` lee a diario SOLO el RSS `/en/releases/rss.xml` (GitHub recibe 200). El `robots.txt` de onepace.net prohíbe a programas `/go/`, `/api/` y `/<idioma>/watch`: no recorrerlos ni evadir el 403. El RSS no trae IDs de Pixeldrain: los lanzamientos desde `BASELINE` (2026-11-27) llevan `go: ["sub","dub"]`, y `VideoResolver` abre `/go/…` solo cuando el usuario toca reproducir. `sub`/`dub` conservan el ID viejo como respaldo y para la v0.1.0. En la app usa siempre `ep.available()`/`qualities()`, nunca `sub != null`.
+- **Límites del RSS:** título en inglés (se usa "Arco NN"), sin imagen, sinopsis ni duración (`durationMin = 0`, se oculta). No avisa si el español se añade tiempo después de un lanzamiento; con el doblaje es lo habitual (15 de 21 no aparecían).
 - **Rendimiento:** la debug va con tirones en Compose (3.45 % de fotogramas atrasados frente a 0.84 % en release). Para medir: `adb shell dumpsys gfxinfo <paquete> reset`, deslizar las pantallas con `adb shell input swipe`, y leer `Janky frames`/percentiles de `dumpsys gfxinfo <paquete>`. Compara siempre debug contra release con la misma ruta.
 - **Protección de `main`:** no admite *force push* ni borrado. Dependabot abre PRs cada lunes (Gradle y Actions); no se fusionan solos y los mayores pueden romper la compilación: revisar que CI esté en verde.
 - **Comandos para el usuario:** decir siempre dónde se corren. El prefijo `!` solo vale en el prompt de Claude Code; en una ventana de PowerShell se escribe sin `!` y, como su política de ejecución es la de fábrica, con `powershell -NoProfile -ExecutionPolicy Bypass -File <ruta>`.
