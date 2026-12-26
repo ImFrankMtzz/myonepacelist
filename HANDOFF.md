@@ -54,14 +54,14 @@ Los commits usan el correo noreply de GitHub del usuario (el Gmail se reescribi�
 - **Hecho:** (1) ✅ probado en el Pixel el 2026-12-26: Fishman Island 04 abre por el enlace oficial en 1080p (32:32, la reedición) y el reproductor externo recibe el video; (2) ✅ fusionado (PR #10) y **Catálogo** corrió completo en GitHub; (3) ✅ v0.2.0 publicada, con checksum y firma verificados (mismo certificado que la v0.1.0). Queda por ver el primer commit automático con un cambio real.
 - **Límite conocido:** el RSS no avisa cuando se añade español (sobre todo doblaje) a un lanzamiento ya publicado. Solución de fondo: una fuente oficial, pidiéndola a One Pace.
 
-## Español e inglés (v0.3.0, rama `ingles`)
+## Español e inglés (v0.3.0, publicada el 2026-12-26)
 
 - Un ajuste (bienvenida y Ajustes) cambia menús, títulos y videos; mismo progreso. Quien ya usaba la app sigue en español; los nuevos empiezan con el idioma del teléfono. Si un episodio falta en el idioma elegido, botón para verlo en el otro.
 - Cobertura: inglés 478 de 479 episodios (falta Post-Enies Lobby 06); español 409.
 - El lector ahora crea arcos nuevos (One Pace ya prepara **Elbaph**).
 - Verificado: enlaces `lang=en` (sub y dub) llegan a archivos `[En Sub]`/`[En Dub]`; 45 pruebas de la app, 13 del lector, lint 0 errores, debug y release compilan.
 - Probado en el Pixel (2026-12-26): español igual que antes; cambio a inglés inmediato y con el mismo avance; doblaje y subtítulos en inglés a 1080p; Egghead 23 desde español con "Ver en inglés"; tema oscuro. Se corrigió la etiqueta del reproductor, que decía "Doblaje latino" en un video en inglés. Sin ver a simple vista: widget y notificación en inglés.
-- **Falta:** fusionar y publicar v0.3.0 con el sí del usuario.
+- Publicada con checksum y firma verificados (mismo certificado). La bienvenida con selector de idioma se probó en el Pixel. README, SECURITY y plantilla de issues están en inglés y español (`docs/screenshots/en/`).
 
 ## Pendiente (lo hace el usuario)
 
@@ -75,7 +75,7 @@ Los commits usan el correo noreply de GitHub del usuario (el Gmail se reescribi�
 
 - Reddit está **bloqueado** para el navegador de Claude (ni `navigate` ni `WebFetch`): el usuario publica a mano y Claude prepara el texto con las reglas que pegue.
 - r/onepace (en inglés) permite apps alternativas solo si son de código abierto y sus releases las compila un pipeline público: **la app cumple**. No enlazar sitios no oficiales (rentry, buymeacoffee…); título sin spoilers; las capturas de inicio y reproductor muestran Isla de Drum y a Vivi (mejor usar ajustes y arcos). El texto de reglas que pegó el usuario salía **cortado a mitad de la regla 7**: puede faltar el final y más reglas.
-- Esa comunidad es en inglés y el catálogo solo trae español latino: el post tendría que aclararlo en la primera línea. No se encontró una comunidad en español verificable. Cuentas nuevas: empezar comentando y no repetir el mismo post en varias a la vez.
+- Desde la v0.3.0 la app está en inglés, así que publicar en r/onepace ya tiene sentido. No se encontró una comunidad en español verificable. Cuentas nuevas: empezar comentando y no repetir el mismo post en varias a la vez.
 
 ## Estado del teléfono
 
