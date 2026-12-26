@@ -45,13 +45,13 @@ Los commits usan el correo noreply de GitHub del usuario (el Gmail se reescribi�
 - **Ajustes del repo:** descripción y 7 *topics*; wiki apagada; escaneo de secretos y su bloqueo activos; alertas de Dependabot y actualizaciones de seguridad activas; reporte privado de vulnerabilidades activo; `main` protegida solo contra *force push* y borrado (sin exigir PR, para que la tarea de la PC suba directo; si alguna vez hay que reescribir historia, hay que relajar esa regla un momento). Archivos: `SECURITY.md`, `.github/dependabot.yml` (semanal, Gradle y Actions, menores/parches agrupados), plantilla de issue y `config.yml`.
 - **Dependabot (2026-12-26):** PR #7 (Actions) con CI en verde; PR #9 (Gradle, 9 librerías) **falla** en `checkDebugAarMetadata`: Compose 1.13.1 y Coil 3.7.0 piden herramientas más nuevas. Ninguno fusionado. Sin alertas de seguridad abiertas.
 
-## Catálogo automático: nuevo sistema por RSS (rama `catalogo-rss`, v0.2.0)
+## Catálogo automático: por RSS (v0.2.0)
 
 - **Por qué:** el 2026-12-06 One Pace quitó los IDs de Pixeldrain de su página y puso enlaces `/go/…`. Además su `robots.txt` prohíbe a programas `/watch` y `/go/`. El lector viejo, `local-sync.ps1` y la tarea de Windows se eliminaron; **la PC ya no interviene**. Queda sin uso el clon `%USERPROFILE%\myonepacelist-catalog-sync` (se puede borrar).
 - **Ahora:** `catalog.yml` lee el RSS a diario y publica lo nuevo; la app abre el enlace oficial al tocar reproducir. Comprobado: GitHub lee el RSS (HTTP 200). El RSS coincidió con la página en 92 de 93 lanzamientos con subtítulos latinos y 6 de 6 con doblaje.
 - **Compatible con la v0.1.0:** ignora `go` y sigue usando el ID anterior; un episodio totalmente nuevo le aparecerá "sin español" hasta actualizar.
 - **Verificado:** 37 pruebas de la app, 10 del lector, lint 0 errores, debug y release compilan.
-- **Falta:** (1) ✅ probado en el Pixel el 2026-12-26: Fishman Island 04 abre por el enlace oficial en 1080p (32:32, la reedición) y el reproductor externo recibe el video; (2) fusionar el PR y lanzar **Catálogo** a mano una vez; (3) publicar v0.2.0 (tag) con confirmación.
+- **Hecho:** (1) ✅ probado en el Pixel el 2026-12-26: Fishman Island 04 abre por el enlace oficial en 1080p (32:32, la reedición) y el reproductor externo recibe el video; (2) ✅ fusionado (PR #10) y **Catálogo** corrió completo en GitHub; (3) ✅ v0.2.0 publicada, con checksum y firma verificados (mismo certificado que la v0.1.0). Queda por ver el primer commit automático con un cambio real.
 - **Límite conocido:** el RSS no avisa cuando se añade español (sobre todo doblaje) a un lanzamiento ya publicado. Solución de fondo: una fuente oficial, pidiéndola a One Pace.
 
 ## Pendiente (lo hace el usuario)
