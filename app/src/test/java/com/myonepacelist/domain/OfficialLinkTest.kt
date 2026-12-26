@@ -30,7 +30,7 @@ class OfficialLinkTest {
     }
 
     @Test fun `an episode with only an official link is available`() {
-        assertTrue(new.hasSpanish)
+        assertTrue(new.playable)
         assertFalse(new.available(Language.DUB))
         assertEquals(Language.SUB, new.resolveLanguage(Language.DUB))
         assertEquals(Quality.Q1080, new.resolveQuality(Language.SUB, Quality.Q1080))

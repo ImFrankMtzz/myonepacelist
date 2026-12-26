@@ -22,14 +22,14 @@ class VideoResolver(http: OkHttpClient, private val userAgent: String) {
         val saved = ep.fileId(language, quality)?.let { Video(it, ep.savedQuality(language, quality)) }
         if (!ep.usesOfficialLink(language)) return saved
         return try {
-            withContext(Dispatchers.IO) { qualityOrder(quality).firstNotNullOfOrNull { q -> follow(ep.id, language, q)?.let { Video(it, q) } } } ?: saved
+            withContext(Dispatchers.IO) { qualityOrder(quality).firstNotNullOfOrNull { q -> follow(ep, language, q)?.let { Video(it, q) } } } ?: saved
         } catch (e: IOException) {
             saved ?: throw e
         }
     }
 
-    private fun follow(episodeId: String, language: Language, quality: Quality): String? {
-        val request = Request.Builder().url(OnePaceLinks.officialLink(episodeId, language, quality)).header("User-Agent", userAgent).build()
+    private fun follow(ep: Episode, language: Language, quality: Quality): String? {
+        val request = Request.Builder().url(OnePaceLinks.officialLink(ep, language, quality)).header("User-Agent", userAgent).build()
         return client.newCall(request).execute().use { res -> if (res.isRedirect) pixeldrainIdFrom(res.header("Location")) else null }
     }
 }

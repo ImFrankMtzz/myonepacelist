@@ -1,5 +1,9 @@
 package com.myonepacelist.ui
 
+import com.myonepacelist.data.catalog.Edition
+import com.myonepacelist.data.catalog.forEdition
+import androidx.annotation.StringRes
+import com.myonepacelist.R
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -24,6 +28,7 @@ data class UiState(
     val catalog: Catalog? = null,
     val app: AppState = AppState(),
     val ready: Boolean = false,
+    val edition: Edition = Edition.ES,
 ) {
     val progress get() = app.progress
     val settings get() = app.settings
@@ -33,9 +38,10 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     private val c = application.container
     private val now get() = System.currentTimeMillis()
 
-    val ui: StateFlow<UiState> = combine(c.catalog.catalog, c.state.state) { cat, st ->
-        UiState(catalog = cat, app = st, ready = cat != null)
-    }.stateIn(viewModelScope, SharingStarted.Eagerly, UiState())
+    val ui: StateFlow<UiState> = combine(
+        combine(c.catalog.catalog, c.edition) { cat, edition -> cat?.forEdition(edition) },
+        c.state.state,
+    ) { cat, st -> UiState(catalog = cat, app = st, ready = cat != null, edition = st.edition()) }.stateIn(viewModelScope, SharingStarted.Eagerly, UiState())
 
     /** One-off messages for the snackbar. */
     private val _messages = Channel<String>(Channel.BUFFERED)
@@ -61,7 +67,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     fun markUpTo(episodeId: String) = viewModelScope.launch {
         val cat = catalog() ?: return@launch
         c.state.update { s -> s.copy(progress = markUpTo(cat, s.progress, episodeId, inclusive = true, now = now)) }
-        _messages.send("Marcado como visto hasta aquí")
+        _messages.send(c.text(R.string.msg_marked_up_to))
     }
 
     fun markArc(slug: String, watched: Boolean) = viewModelScope.launch {
@@ -81,7 +87,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         val cat = catalog()
         c.state.update { s ->
             val p = if (nextEpisodeId != null && cat != null) markUpTo(cat, s.progress, nextEpisodeId, inclusive = false, now = now) else s.progress
-            s.copy(onboarded = true, progress = p, settings = s.settings.copy(language = language))
+            s.copy(onboarded = true, progress = p, settings = s.settings.copy(language = language, edition = s.edition()))
         }
     }
 
@@ -95,9 +101,9 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         runCatching { BackupCodec.decode(text) }
             .onSuccess { b ->
                 c.state.update { BackupCodec.merge(it, b) }
-                _messages.send("Progreso importado: ${b.progress.size} episodios")
+                _messages.send(c.text(R.string.msg_imported, b.progress.size))
             }
-            .onFailure { _messages.send(it.message ?: "No se pudo importar el archivo") }
+            .onFailure { _messages.send(c.text(backupMessage(it))) }
     }
 
     fun resetAll() = viewModelScope.launch {
@@ -107,18 +113,18 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     fun refreshCatalog() = viewModelScope.launch {
         runCatching { c.catalog.refresh() }
             .onSuccess { change ->
-                if (change == null) _messages.send("El catálogo ya está al día")
+                if (change == null) _messages.send(c.text(R.string.msg_catalog_current))
                 else {
-                    val d = catalogDiff(change.first, change.second)
+                    val d = c.edition.value.let { e -> catalogDiff(change.first.forEdition(e), change.second.forEdition(e)) }
                     c.state.update { it.copy(knownCatalogVersion = change.second.version) }
                     _messages.send(
-                        if (d.isEmpty) "Catálogo actualizado"
-                        else "Catálogo actualizado: ${d.newEpisodes.size} episodios nuevos, ${d.newDubs.size} con doblaje nuevo",
+                        if (d.isEmpty) c.text(R.string.msg_catalog_updated)
+                        else c.text(R.string.msg_catalog_news, d.newEpisodes.size, d.newDubs.size),
                     )
                 }
             }
-            .onFailure { _messages.send("Sin conexión: se usa el catálogo guardado") }
+            .onFailure { _messages.send(c.text(R.string.msg_catalog_offline)) }
     }
 
-    fun message(text: String) = viewModelScope.launch { _messages.send(text) }
+    fun message(@StringRes id: Int) = viewModelScope.launch { _messages.send(c.text(id)) }
 }

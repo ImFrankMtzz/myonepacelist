@@ -1,5 +1,7 @@
 package com.myonepacelist.ui.stats
 
+import com.myonepacelist.R
+import com.myonepacelist.i18n.tr
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -66,7 +68,7 @@ fun StatsScreen(ui: UiState, contentPadding: PaddingValues) {
         ),
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
-        item { Text("Tu viaje", style = MaterialTheme.typography.displaySmall, color = Tokens.text, modifier = Modifier.padding(horizontal = 4.dp)) }
+        item { Text(tr(R.string.your_journey), style = MaterialTheme.typography.displaySmall, color = Tokens.text, modifier = Modifier.padding(horizontal = 4.dp)) }
         item {
             Row(
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Tokens.surface)
@@ -74,7 +76,8 @@ fun StatsScreen(ui: UiState, contentPadding: PaddingValues) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(20.dp),
             ) {
-                Ring(s.fraction, "$pct%", Modifier.size(120.dp).semantics { contentDescription = "$pct por ciento de One Pace visto" })
+                val ringText = tr(R.string.percent_watched, pct)
+                Ring(s.fraction, "$pct%", Modifier.size(120.dp).semantics { contentDescription = ringText })
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
                         buildAnnotatedString {
@@ -83,18 +86,18 @@ fun StatsScreen(ui: UiState, contentPadding: PaddingValues) {
                         },
                         style = MaterialTheme.typography.displayMedium, color = Tokens.text,
                     )
-                    Text("episodios vistos", style = MaterialTheme.typography.bodyMedium, color = Tokens.textMuted)
+                    Text(tr(R.string.episodes_watched), style = MaterialTheme.typography.bodyMedium, color = Tokens.textMuted)
                 }
             }
         }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                StatTile(hours(s.watchedMinutes), "vistas", Modifier.weight(1f))
-                StatTile(hours(s.remainingMinutes), "por delante", Modifier.weight(1f))
-                StatTile("${s.arcsCompleted} / ${catalog.arcs.size}", "arcos completos", Modifier.weight(1f))
+                StatTile(hours(s.watchedMinutes), tr(R.string.hours_watched), Modifier.weight(1f))
+                StatTile(hours(s.remainingMinutes), tr(R.string.hours_ahead), Modifier.weight(1f))
+                StatTile("${s.arcsCompleted} / ${catalog.arcs.size}", tr(R.string.arcs_complete), Modifier.weight(1f))
             }
         }
-        item { SectionLabel("Por arco", Modifier.padding(horizontal = 4.dp)) }
+        item { SectionLabel(tr(R.string.by_arc), Modifier.padding(horizontal = 4.dp)) }
         items(shown, key = { it.arc.slug }) { a ->
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Row {
@@ -131,7 +134,7 @@ private fun Ring(fraction: Float, label: String, modifier: Modifier) {
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(label, fontFamily = SpaceGrotesk, fontWeight = FontWeight.Bold, fontSize = 28.sp, color = Tokens.text)
-            Text("completado", style = MaterialTheme.typography.labelSmall, color = Tokens.textMuted)
+            Text(tr(R.string.complete_label), style = MaterialTheme.typography.labelSmall, color = Tokens.textMuted)
         }
     }
 }

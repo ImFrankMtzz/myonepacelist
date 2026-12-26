@@ -1,5 +1,8 @@
 package com.myonepacelist.ui.home
 
+import com.myonepacelist.ui.components.WatchOtherButton
+import com.myonepacelist.R
+import com.myonepacelist.i18n.tr
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -75,6 +78,7 @@ fun HomeScreen(
     onOpenEpisode: (String) -> Unit,
     onOpenArc: (String) -> Unit,
     onPlay: (Episode, Language) -> Unit,
+    onPlayOther: (Episode) -> Unit,
     onOpenWeb: (Episode) -> Unit,
     onMarkWatched: (Episode) -> Unit,
 ) {
@@ -103,7 +107,7 @@ fun HomeScreen(
                     modifier = Modifier.weight(1f),
                 )
                 IconButton(onClick = onSettings, modifier = Modifier.size(48.dp)) {
-                    Icon(Icons.Rounded.Settings, contentDescription = "Ajustes", tint = Tokens.textMuted)
+                    Icon(Icons.Rounded.Settings, contentDescription = tr(R.string.settings), tint = Tokens.textMuted)
                 }
             }
         }
@@ -113,7 +117,7 @@ fun HomeScreen(
             item {
                 ContinueCard(
                     catalog, ui, next,
-                    onPlay = onPlay, onOpenWeb = onOpenWeb, onMarkWatched = onMarkWatched,
+                    onPlay = onPlay, onPlayOther = onPlayOther, onOpenWeb = onOpenWeb, onMarkWatched = onMarkWatched,
                     onOpen = { onOpenEpisode(next.id) },
                     modifier = Modifier.padding(horizontal = 20.dp),
                 )
@@ -123,7 +127,7 @@ fun HomeScreen(
                 .filter { ui.progress[it.id]?.watched != true }
                 .take(3)
             if (upcoming.isNotEmpty()) {
-                item { SectionLabel("A continuación", Modifier.padding(horizontal = 20.dp)) }
+                item { SectionLabel(tr(R.string.coming_up), Modifier.padding(horizontal = 20.dp)) }
                 upcoming.forEach { ep ->
                     item(key = ep.id) {
                         UpcomingRow(catalog, ep, onClick = { onOpenEpisode(ep.id) })
@@ -140,6 +144,7 @@ private fun ContinueCard(
     ui: UiState,
     ep: Episode,
     onPlay: (Episode, Language) -> Unit,
+    onPlayOther: (Episode) -> Unit,
     onOpenWeb: (Episode) -> Unit,
     onMarkWatched: (Episode) -> Unit,
     onOpen: () -> Unit,
@@ -148,7 +153,7 @@ private fun ContinueCard(
     val progress = ui.progress[ep.id]
     val inProgress = progress?.status == WatchStatus.IN_PROGRESS && progress.positionMs > 0
     val arc = catalog.arc(ep.arc)
-    var language by remember(ep.id, ui.settings.language) {
+    var language by remember(ep, ui.settings.language) {
         mutableStateOf(ep.resolveLanguage(progress?.language ?: ui.settings.language) ?: ui.settings.language)
     }
     Column(
@@ -158,10 +163,10 @@ private fun ContinueCard(
             .background(Tokens.surface)
             .border(1.dp, Tokens.border, RoundedCornerShape(24.dp)),
     ) {
-        Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).clickable(onClickLabel = "Ver detalles", onClick = onOpen)) {
-            Thumb(ep.image, ep.number, Modifier.fillMaxSize(), width = 1080, contentDescription = "Escena de ${ep.title}")
+        Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).clickable(onClickLabel = tr(R.string.see_details), onClick = onOpen)) {
+            Thumb(ep.image, ep.number, Modifier.fillMaxSize(), width = 1080, contentDescription = tr(R.string.scene_of, ep.title))
             Text(
-                if (inProgress) "CONTINUAR" else "SIGUIENTE",
+                if (inProgress) tr(R.string.continue_caps) else tr(R.string.next_caps),
                 Modifier.padding(12.dp).clip(RoundedCornerShape(50)).background(Tokens.bg.copy(alpha = 0.85f))
                     .padding(horizontal = 10.dp, vertical = 6.dp),
                 style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, color = Tokens.text,
@@ -176,16 +181,17 @@ private fun ContinueCard(
         }
         Column(Modifier.padding(start = 18.dp, end = 18.dp, top = 16.dp, bottom = 18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("${arc?.title ?: ""} · Episodio ${ep.number}", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium, color = Tokens.textMuted)
+                Text(tr(R.string.arc_episode, arc?.title.orEmpty(), ep.number), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium, color = Tokens.textMuted)
                 Text(ep.title, style = MaterialTheme.typography.headlineSmall, color = Tokens.text)
                 val meta = buildList {
                     val at = if (inProgress) formatClock(progress!!.positionMs) else null
-                    listOfNotNull(at, ep.durationLabel()).joinToString(" de ").takeIf { it.isNotEmpty() }?.let(::add)
-                    if (ep.chapters.isNotBlank()) add("Cap. ${ep.chapters}")
+                    val total = ep.durationLabel()
+                    (if (at != null && total != null) tr(R.string.position_of, at, total) else at ?: total)?.let { add(it) }
+                    if (ep.chapters.isNotBlank()) add(tr(R.string.chapters, ep.chapters))
                 }.joinToString(" · ")
                 Text(meta, style = MaterialTheme.typography.bodySmall, color = Tokens.textMuted)
             }
-            if (ep.hasSpanish) {
+            if (ep.playable) {
                 Segmented(
                     options = Language.entries,
                     selected = language,
@@ -195,7 +201,7 @@ private fun ContinueCard(
                     icon = { if (it == Language.DUB) Icons.Rounded.Mic else Icons.Rounded.Subtitles },
                 )
                 if (!ep.available(Language.DUB)) {
-                    Text("Este episodio aún no tiene doblaje latino.", style = MaterialTheme.typography.bodySmall, color = Tokens.textMuted)
+                    Text(tr(R.string.no_dub_yet), style = MaterialTheme.typography.bodySmall, color = Tokens.textMuted)
                 }
                 Button(
                     onClick = { onPlay(ep, language) },
@@ -206,15 +212,16 @@ private fun ContinueCard(
                     Icon(Icons.Rounded.PlayArrow, null)
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        if (inProgress) "Reanudar en ${formatClock(progress!!.positionMs)}" else "Ver episodio",
+                        if (inProgress) tr(R.string.resume_at, formatClock(progress!!.positionMs)) else tr(R.string.watch_episode),
                         style = MaterialTheme.typography.labelLarge,
                     )
                 }
             } else {
                 Text(
-                    "One Pace todavía no publica este episodio en español. Puedes verlo en onepace.net o marcarlo como visto.",
+                    tr(R.string.missing_home),
                     style = MaterialTheme.typography.bodyMedium, color = Tokens.textSoft,
                 )
+                if (ep.elsewhere) WatchOtherButton { onPlayOther(ep) }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = { onOpenWeb(ep) }, modifier = Modifier.weight(1f).heightIn(min = 48.dp), shape = RoundedCornerShape(14.dp)) {
                         Icon(Icons.Rounded.OpenInNew, null, Modifier.size(18.dp), tint = Tokens.text)
@@ -224,7 +231,7 @@ private fun ContinueCard(
                     OutlinedButton(onClick = { onMarkWatched(ep) }, modifier = Modifier.weight(1f).heightIn(min = 48.dp), shape = RoundedCornerShape(14.dp)) {
                         Icon(Icons.Rounded.Check, null, Modifier.size(18.dp), tint = Tokens.text)
                         Spacer(Modifier.width(6.dp))
-                        Text("Marcar visto", color = Tokens.text)
+                        Text(tr(R.string.mark_watched), color = Tokens.text)
                     }
                 }
             }
@@ -238,14 +245,14 @@ private fun CurrentArc(catalog: Catalog, ui: UiState, next: Episode, onOpenArc: 
     val ap = arcProgress(arc, ui.progress)
     val remaining = arc.episodes.filter { ui.progress[it.id]?.watched != true }.sumOf { it.durationMin }
     Column(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(onClickLabel = "Ver ${arc.title}") { onOpenArc(arc.slug) }
+        modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(onClickLabel = tr(R.string.see_arc, arc.title)) { onOpenArc(arc.slug) }
             .padding(vertical = 4.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(verticalAlignment = Alignment.Bottom) {
             Text(arc.title, style = MaterialTheme.typography.titleMedium, color = Tokens.text, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
-                "${ap.watched} de ${ap.total}" + if (remaining > 0) " · ${formatMinutes(remaining)} restantes" else "",
+                tr(R.string.n_of_m, ap.watched, ap.total) + if (remaining > 0) " · " + tr(R.string.remaining, formatMinutes(remaining)) else "",
                 style = MaterialTheme.typography.bodySmall, color = Tokens.textMuted,
             )
         }
@@ -290,9 +297,9 @@ private fun AllDone(modifier: Modifier) {
         modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Tokens.surface).padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text("¡Llegaste al final!", style = MaterialTheme.typography.headlineSmall, color = Tokens.text)
+        Text(tr(R.string.all_done), style = MaterialTheme.typography.headlineSmall, color = Tokens.text)
         Text(
-            "Viste todo lo que One Pace ha publicado. Te avisaremos cuando salga un episodio nuevo.",
+            tr(R.string.all_done_text),
             style = MaterialTheme.typography.bodyMedium, color = Tokens.textSoft,
         )
     }

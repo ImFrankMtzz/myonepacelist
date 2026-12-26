@@ -1,5 +1,10 @@
 package com.myonepacelist.ui
 
+import com.myonepacelist.domain.BackupError
+import com.myonepacelist.domain.BackupException
+import com.myonepacelist.data.catalog.Edition
+import androidx.annotation.StringRes
+import com.myonepacelist.R
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -25,11 +30,22 @@ fun Context.openInBrowser(url: String) {
     }
 }
 
+/** What to tell the user when a backup can't be read. */
+@StringRes
+fun backupMessage(error: Throwable): Int = when ((error as? BackupException)?.reason) {
+    BackupError.TOO_BIG -> R.string.backup_too_big
+    BackupError.INVALID -> R.string.backup_invalid
+    BackupError.OTHER_APP -> R.string.backup_other_app
+    BackupError.NEWER -> R.string.backup_newer
+    BackupError.TOO_MANY -> R.string.backup_too_many
+    null -> R.string.msg_read_failed
+}
+
 /** Reads a backup the user picked, refusing huge files instead of loading them in memory. */
 fun Context.readBackupFile(uri: Uri): String {
     val limit = BackupCodec.MAX_CHARS
     val bytes = contentResolver.openInputStream(uri)!!.use { it.readNBytesCompat(limit + 1) }
-    require(bytes.size <= limit) { "El archivo es demasiado grande para ser un respaldo" }
+    if (bytes.size > limit) throw BackupException(BackupError.TOO_BIG)
     return bytes.decodeToString()
 }
 
@@ -45,6 +61,6 @@ private fun java.io.InputStream.readNBytesCompat(n: Int): ByteArray {
 }
 
 /** Plays an episode honoring the settings (mobile data, external player). */
-fun Context.playEpisode(episodeId: String, language: Language, quality: Quality) {
-    startActivity(PlayLauncherActivity.intent(this, episodeId, language, quality))
+fun Context.playEpisode(episodeId: String, language: Language, quality: Quality, edition: Edition) {
+    startActivity(PlayLauncherActivity.intent(this, episodeId, language, quality, edition))
 }

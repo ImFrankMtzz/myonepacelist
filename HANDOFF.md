@@ -54,6 +54,15 @@ Los commits usan el correo noreply de GitHub del usuario (el Gmail se reescribi�
 - **Hecho:** (1) ✅ probado en el Pixel el 2026-12-26: Fishman Island 04 abre por el enlace oficial en 1080p (32:32, la reedición) y el reproductor externo recibe el video; (2) ✅ fusionado (PR #10) y **Catálogo** corrió completo en GitHub; (3) ✅ v0.2.0 publicada, con checksum y firma verificados (mismo certificado que la v0.1.0). Queda por ver el primer commit automático con un cambio real.
 - **Límite conocido:** el RSS no avisa cuando se añade español (sobre todo doblaje) a un lanzamiento ya publicado. Solución de fondo: una fuente oficial, pidiéndola a One Pace.
 
+## Español e inglés (v0.3.0, rama `ingles`)
+
+- Un ajuste (bienvenida y Ajustes) cambia menús, títulos y videos; mismo progreso. Quien ya usaba la app sigue en español; los nuevos empiezan con el idioma del teléfono. Si un episodio falta en el idioma elegido, botón para verlo en el otro.
+- Cobertura: inglés 478 de 479 episodios (falta Post-Enies Lobby 06); español 409.
+- El lector ahora crea arcos nuevos (One Pace ya prepara **Elbaph**).
+- Verificado: enlaces `lang=en` (sub y dub) llegan a archivos `[En Sub]`/`[En Dub]`; 45 pruebas de la app, 13 del lector, lint 0 errores, debug y release compilan.
+- Probado en el Pixel (2026-12-26): español igual que antes; cambio a inglés inmediato y con el mismo avance; doblaje y subtítulos en inglés a 1080p; Egghead 23 desde español con "Ver en inglés"; tema oscuro. Se corrigió la etiqueta del reproductor, que decía "Doblaje latino" en un video en inglés. Sin ver a simple vista: widget y notificación en inglés.
+- **Falta:** fusionar y publicar v0.3.0 con el sí del usuario.
+
 ## Pendiente (lo hace el usuario)
 
 1. **Copiar `signing/` a un lugar seguro** (USB / gestor de contraseñas). Lo único irrecuperable.

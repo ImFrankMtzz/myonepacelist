@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "32679c7a79ad13f2",
- "generatedAt": "2026-12-26T18:23:29.959Z",
+ "version": "3a2f63d014f2186a",
+ "generatedAt": "2026-12-26T19:08:53.960Z",
  "source": "https://onepace.net/en/releases/rss.xml",
  "arcs": [
   {
@@ -38,7 +38,14 @@
       "720": "sdqVFuzz",
       "1080": "ytYtnpGd"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Dawn of an Adventure",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "romance-dawn-02",
@@ -62,7 +69,14 @@
       "720": "YB4x3BMt",
       "1080": "dgLF9dYq"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "They Call Him \"Straw Hat\" Luffy",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "romance-dawn-03",
@@ -86,7 +100,14 @@
       "720": "YahY64k5",
       "1080": "kWQWFWsj"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Pirate King and the Master Swordsman",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "romance-dawn-04",
@@ -110,9 +131,17 @@
       "720": "3Cbe5vk6",
       "1080": "K3FLLxgj"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The First",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Romance Dawn"
   },
   {
    "slug": "orange-town",
@@ -148,7 +177,14 @@
       "720": "eZLnBEN2",
       "1080": "eJmeEvXW"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Enter: Nami",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "orange-town-02",
@@ -172,7 +208,14 @@
       "720": "EQbNV4hT",
       "1080": "ixchoHc8"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Treasure",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "orange-town-03",
@@ -196,9 +239,17 @@
       "720": "ABtSxyGS",
       "1080": "ZraaZFz1"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Pirate Buggy \"the Clown\"",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Orange Town"
   },
   {
    "slug": "syrup-village",
@@ -234,7 +285,14 @@
       "720": "QbWnHBgC",
       "1080": "QvaZqMgQ"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Enter: Captain Usopp",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "syrup-village-02",
@@ -258,7 +316,14 @@
       "720": "FjsywnVe",
       "1080": "75Q4dLzh"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Captain Kuro",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "syrup-village-03",
@@ -282,7 +347,14 @@
       "720": "9wgqMxMB",
       "1080": "uKsfgJFf"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Slope",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "syrup-village-04",
@@ -306,7 +378,14 @@
       "720": "9tjBmVbn",
       "1080": "bWWfvVXL"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Silent Man",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "syrup-village-05",
@@ -330,7 +409,14 @@
       "720": "LYr19j18",
       "1080": "e5PfDHDH"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Captain Kuro of a Thousand Plans",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "syrup-village-06",
@@ -354,7 +440,14 @@
       "720": "3wLaYo5z",
       "1080": "NYYwNddB"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "For Whom the Bell Tolls",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "syrup-village-07",
@@ -378,9 +471,17 @@
       "720": "H6sACoi5",
       "1080": "NDWuKpEP"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "To the Sea",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Syrup Village"
   },
   {
    "slug": "gaimon",
@@ -413,9 +514,17 @@
      "dub": {
       "1080": "EEnUoGXB"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "You're the Weird Animal",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Gaimon"
   },
   {
    "slug": "baratie",
@@ -449,7 +558,14 @@
      "dub": {
       "1080": "E7B85w2o"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Enter: Sanji",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "baratie-02",
@@ -469,7 +585,14 @@
       "1080": "W1SXZzz1"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Pirate Commodore Don Krieg",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "baratie-03",
@@ -489,7 +612,14 @@
       "1080": "z3WMtHeP"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Oath",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "baratie-04",
@@ -509,7 +639,14 @@
       "1080": "mCTNokKT"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Pearl",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "baratie-05",
@@ -529,7 +666,14 @@
       "1080": "S5m56e9j"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Because of a Dream",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "baratie-06",
@@ -548,7 +692,14 @@
       "1080": "XRiUrd2c"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "MH5",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "baratie-07",
@@ -568,7 +719,14 @@
       "1080": "mw2aFycs"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Stalwart War Spear",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "baratie-08",
@@ -588,9 +746,17 @@
       "1080": "4N6pxGUw"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Fourth",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Baratie"
   },
   {
    "slug": "arlong-park",
@@ -626,7 +792,14 @@
       "720": "AdnzhoS2",
       "1080": "eNH19KFD"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Arlong Park",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "arlong-park-02",
@@ -650,7 +823,14 @@
       "720": "7yLeUuKX",
       "1080": "pD8U7FAy"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Monsters of the Grand Line",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "arlong-park-03",
@@ -674,7 +854,14 @@
       "720": "7ADbZ11c",
       "1080": "6zsdKRVS"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Sea Charts and Fishmen",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "arlong-park-04",
@@ -698,7 +885,14 @@
       "720": "QeLuQYQy",
       "1080": "vv77Yqoe"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Bell-mère",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "arlong-park-05",
@@ -733,6 +927,13 @@
        "720": "LHUTDsCU",
        "1080": "ZMiGW5eS"
       }
+     },
+     "en": {
+      "title": "Live",
+      "go": [
+       "sub",
+       "dub"
+      ]
      }
     },
     {
@@ -751,7 +952,14 @@
       "480": "WS5K9Gtv"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "OK, LET'S STAND UP!",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "arlong-park-07",
@@ -769,7 +977,14 @@
       "480": "yTwaHxkc"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Chivalry vs. Fishman Karate",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "arlong-park-08",
@@ -789,7 +1004,14 @@
       "1080": "CofT6YHg"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "My Turn",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "arlong-park-09",
@@ -809,7 +1031,14 @@
       "1080": "FmwxJKQB"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Second",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "arlong-park-10",
@@ -827,9 +1056,17 @@
       "480": "JheSAhvr"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Spin, Pinwheel, Spin",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Arlong Park"
   },
   {
    "slug": "the-adventures-of-buggys-crew",
@@ -861,9 +1098,17 @@
       "1080": "ppZwruQP"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Adventures of Buggy's Crew",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "The Adventures of Buggy's Crew"
   },
   {
    "slug": "loguetown",
@@ -902,6 +1147,13 @@
        "1080": "SsGpggzx"
       },
       "dub": null
+     },
+     "en": {
+      "title": "Kitetsu III",
+      "go": [
+       "sub",
+       "dub"
+      ]
      }
     },
     {
@@ -922,7 +1174,14 @@
       "1080": "zM8nTyK1"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Daddy the Father",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "loguetown-02",
@@ -942,7 +1201,14 @@
       "1080": "RTPPmrpj"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Luffy Is Dead",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "loguetown-03",
@@ -962,9 +1228,17 @@
       "1080": "m6A64LcQ"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Legend Begins",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Loguetown"
   },
   {
    "slug": "reverse-mountain",
@@ -997,7 +1271,14 @@
      "dub": {
       "1080": "ZQuVVD66"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Reverse Mountain",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "reverse-mountain-02",
@@ -1018,9 +1299,17 @@
      "dub": {
       "1080": "fncg8XXD"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Cape Promise",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Reverse Mountain"
   },
   {
    "slug": "whisky-peak",
@@ -1050,7 +1339,13 @@
       "480": "gXSEcqBp"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Town of Celebration",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whisky-peak-02",
@@ -1068,9 +1363,16 @@
       "480": "1xMoCjWS"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Secret Criminal Organization",
+      "go": [
+       "sub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Whisky Peak"
   },
   {
    "slug": "the-trials-of-koby-meppo",
@@ -1103,9 +1405,17 @@
      "dub": {
       "1080": "xfn97CfZ"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Trials of Koby-Meppo",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "The Trials of Koby-Meppo"
   },
   {
    "slug": "little-garden",
@@ -1141,7 +1451,14 @@
       "720": "LaT4xG8q",
       "1080": "MabZeMqi"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Adventure on Little Garden",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "little-garden-02",
@@ -1165,7 +1482,14 @@
       "720": "pGNPkrat",
       "1080": "3pShHkN2"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Dorry and Brogy",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "little-garden-03",
@@ -1189,7 +1513,14 @@
       "720": "NLXQA8Fj",
       "1080": "3aU3erZG"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Foul Play",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "little-garden-04",
@@ -1209,7 +1540,14 @@
       "1080": "DK5xhCqU"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Luffy vs. Mr. 3",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "little-garden-05",
@@ -1225,9 +1563,17 @@
      "image": "/_next/static/media/50-still.3lqvt3v403vs3.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Straight Ahead!!",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Little Garden"
   },
   {
    "slug": "drum-island",
@@ -1260,7 +1606,14 @@
      "dub": {
       "1080": "sBj6BfrZ"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Tin Plate Wapol",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "drum-island-02",
@@ -1281,7 +1634,14 @@
      "dub": {
       "1080": "r5TYzBAG"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Adventure in a Nameless Country",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "drum-island-03",
@@ -1302,7 +1662,14 @@
      "dub": {
       "1080": "EYB1Dq6R"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Summit",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "drum-island-04",
@@ -1318,7 +1685,14 @@
      "image": "/_next/static/media/50-still.1oo3czby41qyl.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Enter: Tony Tony Chopper",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "drum-island-05",
@@ -1334,7 +1708,14 @@
      "image": "/_next/static/media/50-still.1m65ysmmfhw7i.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Inherited Will",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "drum-island-06",
@@ -1353,7 +1734,14 @@
       "1080": "zQFBrLro"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Unbreakable",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "drum-island-07",
@@ -1372,7 +1760,14 @@
       "1080": "ANkSoGFG"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Skies of Drum",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "drum-island-08",
@@ -1391,9 +1786,17 @@
       "1080": "rpHvtLXT"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Hiriluk's Cherry Blossoms",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Drum Island"
   },
   {
    "slug": "alabasta",
@@ -1425,7 +1828,14 @@
       "1080": "DU4Tn71H"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Sir Crocodile, the Pirate",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "alabasta-02",
@@ -1445,7 +1855,14 @@
       "1080": "62pzHXzm"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Landfall in Alabasta",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "alabasta-03",
@@ -1463,7 +1880,14 @@
       "720": "tAkT3em1"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Adventure in the Kingdom of Sand",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "alabasta-04",
@@ -1481,7 +1905,14 @@
       "720": "sV6G6fRD"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Yuba, the Town of Rebels",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "alabasta-05",
@@ -1499,7 +1930,14 @@
       "720": "o9kqyw8Y"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "I Love My Country",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "alabasta-06",
@@ -1517,7 +1955,14 @@
       "720": "EAs3qzwN"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Rainbase, the City of Dreams",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "alabasta-07",
@@ -1535,7 +1980,14 @@
       "720": "radmxEUL"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "It Begins",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "alabasta-08",
@@ -1553,7 +2005,14 @@
       "720": "61yaMMb6"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Rebellion",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "alabasta-09",
@@ -1571,7 +2030,14 @@
       "720": "UXi3dYyo"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Rush",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "alabasta-10",
@@ -1589,7 +2055,14 @@
       "720": "FggdCQ2t"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Showdown at Alubarna",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "alabasta-11",
@@ -1607,7 +2080,14 @@
       "720": "DV5kPbnU"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Molehill Zone Four",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "alabasta-12",
@@ -1625,7 +2105,14 @@
       "720": "yNhJC5Pk"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Okama Kenpo",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "alabasta-13",
@@ -1643,7 +2130,14 @@
       "720": "JHT4zRjo"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "She Who Controls the Weather",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "alabasta-14",
@@ -1661,7 +2155,14 @@
       "720": "SVs27YJn"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Cutting Steel",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "alabasta-15",
@@ -1679,7 +2180,14 @@
       "720": "LUMGAjrt"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Leaders",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "alabasta-16",
@@ -1697,7 +2205,14 @@
       "720": "cjqhrFGv"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Hope!!",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "alabasta-17",
@@ -1717,7 +2232,14 @@
       "1080": "Rzca2qie"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Croc-ish",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "alabasta-18",
@@ -1737,7 +2259,14 @@
       "1080": "XquT4qJJ"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "I Will Surpass You",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "alabasta-19",
@@ -1757,7 +2286,14 @@
       "1080": "aogsWdS8"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Some Justice",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "alabasta-20",
@@ -1777,7 +2313,14 @@
       "1080": "48WxrrPs"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Vivi's Adventure",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "alabasta-21",
@@ -1797,9 +2340,17 @@
       "1080": "PL3Xkk2s"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Stowaway",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Alabasta"
   },
   {
    "slug": "jaya",
@@ -1830,7 +2381,14 @@
       "1080": "kiM6ZgMC"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Why the Log Pose is Spherical",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "jaya-02",
@@ -1849,7 +2407,14 @@
       "1080": "UkRGk6aM"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Never Dream",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "jaya-03",
@@ -1868,7 +2433,14 @@
       "1080": "AyM7eRDC"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "People's Dreams",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "jaya-04",
@@ -1887,7 +2459,14 @@
       "1080": "TeAwWM9t"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Noland the Liar",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "jaya-05",
@@ -1906,7 +2485,14 @@
       "1080": "9x5VruZH"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Let's Eat",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "jaya-06",
@@ -1925,7 +2511,14 @@
       "1080": "Z8csLMaR"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Hundred Million Man",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "jaya-07",
@@ -1944,7 +2537,14 @@
       "1080": "sxrpeSER"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Highest Authority in the World",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "jaya-08",
@@ -1963,9 +2563,17 @@
       "1080": "rgQnoSdD"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Knock-Up Stream",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Jaya"
   },
   {
    "slug": "skypiea",
@@ -1995,7 +2603,14 @@
       "720": "jt1MVZMG"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Heaven's Gate",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "skypiea-02",
@@ -2013,7 +2628,14 @@
       "720": "cD47aEBd"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Angel Beach",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "skypiea-03",
@@ -2031,7 +2653,14 @@
       "720": "ujguHhnf"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Divine Reckoning",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "skypiea-04",
@@ -2049,7 +2678,14 @@
       "720": "Z7wNCXNu"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Ordeal",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "skypiea-05",
@@ -2067,7 +2703,14 @@
       "720": "vjJnnjJG"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Adventure on God's Island",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "skypiea-06",
@@ -2085,7 +2728,14 @@
       "720": "5Yz3TyDj"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Village Hidden in the Clouds",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "skypiea-07",
@@ -2103,7 +2753,14 @@
       "720": "9QRcTVJG"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Overture",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "skypiea-08",
@@ -2121,7 +2778,14 @@
       "720": "Qxwktvy6"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Vearth",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "skypiea-09",
@@ -2139,7 +2803,14 @@
       "720": "aexzuQ6u"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Dial Battle",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "skypiea-10",
@@ -2157,7 +2828,14 @@
       "720": "nHLL768M"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Pirate Luffy vs. Berserker Wyper",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "skypiea-11",
@@ -2176,7 +2854,14 @@
       "720": "yJSnQfM1"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Pirate Chopper vs. Priest Gedatsu",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "skypiea-12",
@@ -2195,7 +2880,14 @@
       "720": "2wAubdPC"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Pirate Robin vs. Abbot Yama",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "skypiea-13",
@@ -2214,7 +2906,14 @@
       "720": "hazQbtKg"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Concerto",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "skypiea-14",
@@ -2234,7 +2933,14 @@
       "1080": "nV3KAfJP"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Pirate Zoro vs. Priest Ohm",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "skypiea-15",
@@ -2254,7 +2960,14 @@
       "1080": "LBYh6i5Q"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Quintet",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "skypiea-16",
@@ -2274,7 +2987,14 @@
       "1080": "uYbcc4gV"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Conis",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "skypiea-17",
@@ -2294,7 +3014,14 @@
       "1080": "VvZqEoc8"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Deathpiea",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "skypiea-18",
@@ -2314,7 +3041,14 @@
       "1080": "2QvzctFF"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Rescue on the Front Line of Love",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "skypiea-19",
@@ -2334,7 +3068,14 @@
       "1080": "c3MgdwJX"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Godkiller",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "skypiea-20",
@@ -2354,7 +3095,14 @@
       "1080": "rzDiv8Yr"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Light of Shandora",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "skypiea-21",
@@ -2374,7 +3122,14 @@
       "1080": "fr3iBkwB"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Raigo",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "skypiea-22",
@@ -2394,7 +3149,14 @@
       "1080": "qaDGw4kz"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Love Song",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "skypiea-23",
@@ -2414,7 +3176,14 @@
       "1080": "a3a6pYDE"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Fantasia",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "skypiea-24",
@@ -2434,7 +3203,14 @@
       "1080": "UTNrWks5"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "I Made It Here",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "skypiea-25",
@@ -2454,9 +3230,17 @@
       "1080": "KnqahZVC"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Finale",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Skypiea"
   },
   {
    "slug": "long-ring-long-land",
@@ -2484,7 +3268,14 @@
      "image": null,
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Long Ring Long Land 00",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "long-ring-long-land-01",
@@ -2500,7 +3291,14 @@
      "image": "/_next/static/media/50-still.0vyk9jqewm0ai.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Long Ring Long Land 01",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "long-ring-long-land-02",
@@ -2516,7 +3314,14 @@
      "image": "/_next/static/media/50-still.31j3mqvu7a9p4.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Long Ring Long Land 02",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "long-ring-long-land-03",
@@ -2532,7 +3337,14 @@
      "image": "/_next/static/media/50-still.3krt-p79oa4ow.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Long Ring Long Land 03",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "long-ring-long-land-04",
@@ -2548,7 +3360,14 @@
      "image": "/_next/static/media/50-still.0ubtrm8e7qtgt.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Long Ring Long Land 04",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "long-ring-long-land-05",
@@ -2564,7 +3383,14 @@
      "image": "/_next/static/media/50-still.1akbvd09yq5h5.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Long Ring Long Land 05",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "long-ring-long-land-06",
@@ -2580,9 +3406,17 @@
      "image": "/_next/static/media/50-still.3zls8ibu514ek.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Long Ring Long Land 06",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Long Ring Long Land"
   },
   {
    "slug": "water-seven",
@@ -2613,7 +3447,14 @@
       "720": "T4xWniso",
       "1080": "s7DZmpWT"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The City of Water, Water Seven",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "water-seven-02",
@@ -2632,7 +3473,14 @@
       "720": "pUWgejEj",
       "1080": "xJB1z5jC"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Iceburg-san",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "water-seven-03",
@@ -2651,7 +3499,14 @@
       "720": "kQfCvBjd",
       "1080": "CbgmbXRu"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Case of the Kidnapped Pirate",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "water-seven-04",
@@ -2670,7 +3525,14 @@
       "720": "FDkzHtL9",
       "1080": "PuWhXi6Z"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Impasse",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "water-seven-05",
@@ -2689,7 +3551,14 @@
       "720": "VKtjkCxi",
       "1080": "QBNtLcZJ"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Luffy vs. Usopp",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "water-seven-06",
@@ -2705,7 +3574,14 @@
      "image": "/_next/static/media/50-still.1cyjb--0m7je5.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Warning",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "water-seven-07",
@@ -2721,7 +3597,14 @@
      "image": "/_next/static/media/50-still.3277ywm9jx5qn.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Rumors",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "water-seven-08",
@@ -2737,7 +3620,14 @@
      "image": "/_next/static/media/50-still.3g61fkdjh54az.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Devil",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "water-seven-09",
@@ -2753,7 +3643,14 @@
      "image": "/_next/static/media/50-still.1chcoxrfqjck5.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Cipher Pol No. 9",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "water-seven-10",
@@ -2769,7 +3666,14 @@
      "image": "/_next/static/media/50-still.3p54x678emq9i.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Six Powers",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "water-seven-11",
@@ -2785,7 +3689,14 @@
      "image": "/_next/static/media/50-still.20m-bbvfney1g.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Klabautermann",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "water-seven-12",
@@ -2801,7 +3712,14 @@
      "image": "/_next/static/media/50-still.2exitdbxu5ru1.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Legendary Shipwright",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "water-seven-13",
@@ -2817,7 +3735,14 @@
      "image": "/_next/static/media/50-still.3nbua_vcu6sho.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Tom-san",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "water-seven-14",
@@ -2833,7 +3758,14 @@
      "image": "/_next/static/media/50-still.0ns_jgg4ch_fd.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Bingo",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "water-seven-15",
@@ -2849,7 +3781,14 @@
      "image": "/_next/static/media/50-still.2ps55okzyr87y.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Departing Shortly",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "water-seven-16",
@@ -2865,7 +3804,14 @@
      "image": "/_next/static/media/50-still.1_627s0aix9v8.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Aqua Laguna",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "water-seven-17",
@@ -2881,7 +3827,14 @@
      "image": "/_next/static/media/50-still.0qct---425x5g.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Sogeking",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "water-seven-18",
@@ -2897,7 +3850,14 @@
      "image": "/_next/static/media/50-still.0otdur_mxn5og.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Ramen Kenpo",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "water-seven-19",
@@ -2913,7 +3873,14 @@
      "image": "/_next/static/media/50-still.0b54rwrmn4x9c.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Honorable Captain T-Bone",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "water-seven-20",
@@ -2929,9 +3896,17 @@
      "image": "/_next/static/media/50-still.2f7mv5vb45e9l.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Necessary Evil",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Water Seven"
   },
   {
    "slug": "enies-lobby",
@@ -2963,7 +3938,14 @@
       "1080": "eHE57RWh"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Superhumans of Enies Lobby",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "enies-lobby-02",
@@ -2982,7 +3964,14 @@
       "1080": "uPQmN1TX"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Big Showdown on the Judicial Island!",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "enies-lobby-03",
@@ -3001,7 +3990,14 @@
       "1080": "eioFN4FG"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Express to the Main Island of Enies Lobby",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "enies-lobby-04",
@@ -3020,7 +4016,14 @@
       "1080": "zGkjaG6h"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "You're Fired",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "enies-lobby-05",
@@ -3039,7 +4042,14 @@
       "1080": "8gAxK8hB"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Signal the Counterstrike",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "enies-lobby-06",
@@ -3058,7 +4068,14 @@
       "1080": "rAdE5RDN"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Unprecedented",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "enies-lobby-07",
@@ -3077,7 +4094,14 @@
       "1080": "7m4iiqUK"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Gear Second",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "enies-lobby-08",
@@ -3096,7 +4120,14 @@
       "1080": "BLmwyNPa"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Girl They Called a Devil",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "enies-lobby-09",
@@ -3115,7 +4146,14 @@
       "1080": "2VzLiwNb"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Ohara vs. The World Government",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "enies-lobby-10",
@@ -3134,7 +4172,14 @@
       "1080": "tR2vzRX5"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Declaration of War",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "enies-lobby-11",
@@ -3153,7 +4198,14 @@
       "1080": "j6rnZwuS"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Jump into the Waterfall!!",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "enies-lobby-12",
@@ -3172,7 +4224,14 @@
       "1080": "7BR7F6nf"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Pirates vs. CP9",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "enies-lobby-13",
@@ -3191,7 +4250,14 @@
       "1080": "9ETc4sWQ"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Mr. Chivalry",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "enies-lobby-14",
@@ -3210,7 +4276,14 @@
       "1080": "sfK64rCJ"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Vital Response",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "enies-lobby-15",
@@ -3229,7 +4302,14 @@
       "1080": "SbhLpwHu"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Monster",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "enies-lobby-16",
@@ -3248,7 +4328,14 @@
       "1080": "4XqJStUU"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Terrifying Emergency Broadcast",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "enies-lobby-17",
@@ -3267,7 +4354,14 @@
       "1080": "V4guZDPx"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Hunter",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "enies-lobby-18",
@@ -3286,7 +4380,14 @@
       "1080": "GxiP9MBR"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Sanji vs. Jabra",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "enies-lobby-19",
@@ -3305,7 +4406,14 @@
       "1080": "jwTNZsjs"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Zoro vs. Kaku",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "enies-lobby-20",
@@ -3324,7 +4432,14 @@
       "1080": "ozv8ft9M"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Buster Call",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "enies-lobby-21",
@@ -3343,7 +4458,14 @@
       "1080": "UqxMmvfU"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Rob Lucci",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "enies-lobby-22",
@@ -3362,7 +4484,14 @@
       "1080": "Co66YeJH"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Legend of the Mermaid",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "enies-lobby-23",
@@ -3381,7 +4510,14 @@
       "1080": "Zw34jWFu"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "We're Not in Hell",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "enies-lobby-24",
@@ -3400,7 +4536,14 @@
       "1080": "Sv8bir6X"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Utter Defeat",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "enies-lobby-25",
@@ -3419,9 +4562,17 @@
       "1080": "12o5ttDp"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "A Gentle Snowfall of Remembrance",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Enies Lobby"
   },
   {
    "slug": "post-enies-lobby",
@@ -3453,7 +4604,14 @@
       "1080": "Z42W9kmj"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Fist of Love",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "post-enies-lobby-02",
@@ -3473,7 +4631,14 @@
       "1080": "t5tEtbGx"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Name of That Sea",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "post-enies-lobby-03",
@@ -3493,7 +4658,14 @@
       "1080": "r2mxFg9W"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "You Have My Sympathies",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "post-enies-lobby-04",
@@ -3513,7 +4685,14 @@
       "1080": "7yTAH8Lv"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Briefs from Franky House",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "post-enies-lobby-05",
@@ -3529,7 +4708,13 @@
      "image": "/_next/static/media/50-still.20uz5eq4c-aus.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Astonishing Thousand Sunny and Usopp's Tearful Apology!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "post-enies-lobby-06",
@@ -3545,9 +4730,14 @@
      "image": "/_next/static/media/50-still.1l4ue46isl_-7.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Circling Bounties and The Duel on Banaro Island!",
+      "go": []
+     }
     }
-   ]
+   ],
+   "titleEn": "Post-Enies Lobby"
   },
   {
    "slug": "thriller-bark",
@@ -3577,7 +4767,13 @@
       "720": "7HAJQ8KP"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Mysterious Sea and The Skeleton Brook!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "thriller-bark-02",
@@ -3595,7 +4791,13 @@
       "720": "RaaPz88Y"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Adventure on the Ghost Island and the Famous Doctor Hogback!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "thriller-bark-03",
@@ -3613,7 +4815,13 @@
       "720": "F1EFhMfc"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Invisible Man and the Secret of the Mansion!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "thriller-bark-04",
@@ -3631,7 +4839,13 @@
       "720": "ZvHSa8Ki"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "General Zombie Night! Thriller Bark's Mysterious Four",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "thriller-bark-05",
@@ -3649,7 +4863,13 @@
       "720": "GdSJxTzf"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Perona's Wonder Garden and the Charge of the General Zombies!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "thriller-bark-06",
@@ -3667,7 +4887,13 @@
       "720": "E9YwWUmE"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Number 900?! Lola's Pursuit and the Humming Swordsman",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "thriller-bark-07",
@@ -3685,7 +4911,13 @@
       "720": "4rd5Px1w"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Fearsome Ability of the Shadow Fruit! The Ultimate Number 900!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "thriller-bark-08",
@@ -3703,7 +4935,13 @@
       "720": "5fCwSqty"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Oars' Awakening and Brook vs. Ryuma!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "thriller-bark-09",
@@ -3721,7 +4959,13 @@
       "720": "GS73pGtW"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Hope and Despair of the Skeleton and the Straw Hats' Counterattack!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "thriller-bark-10",
@@ -3739,7 +4983,13 @@
       "720": "jebodeQH"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Already Negative! Usopp's Courageous Stand!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "thriller-bark-11",
@@ -3757,7 +5007,13 @@
       "720": "J71hTn6n"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "A Stolen Dream! Sanji vs. Absalom",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "thriller-bark-12",
@@ -3775,7 +5031,13 @@
       "720": "xxY9JngK"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Perona's Terror! Usopp vs. the Ghost Princess!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "thriller-bark-13",
@@ -3793,7 +5055,13 @@
       "720": "fEphbmjY"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Zoro vs. Ryuuma and Chopper's Rage!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "thriller-bark-14",
@@ -3811,7 +5079,13 @@
       "720": "F4117XaW"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Show Yourselves, Straw Hat Pirates! The Crew's Hopeless Counterattack!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "thriller-bark-15",
@@ -3829,7 +5103,13 @@
       "720": "yCBJCHnP"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Clash! The Titanic Battle Against Zombie 900!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "thriller-bark-16",
@@ -3847,7 +5127,13 @@
       "720": "Zk44nUpP"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Mysterious Visitor! The Two Warlords Meet!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "thriller-bark-17",
@@ -3865,7 +5151,13 @@
       "720": "MPH1Ff9w"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Combination of Brains and Brawn! Oars and Moriah vs. the Straw Hats!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "thriller-bark-18",
@@ -3883,7 +5175,13 @@
       "720": "2AMijNt1"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Crew's Annihilation! Oars vs. Nightmare Luffy",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "thriller-bark-19",
@@ -3901,7 +5199,13 @@
       "720": "LVv2PYP5"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Morning Comes! The Straw Hats' Ultimate Attack!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "thriller-bark-20",
@@ -3919,7 +5223,13 @@
       "720": "cWUy5Jv6"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Power That Can Deflect Anything?! Zoro Fights Prepared to Die!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "thriller-bark-21",
@@ -3937,7 +5247,13 @@
       "720": "x43yosWH"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Brook's Past! The Rumbar Pirates and Laboon!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "thriller-bark-22",
@@ -3955,9 +5271,16 @@
       "720": "Yjz8ozxe"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Brook's Promise! The Eighth Member",
+      "go": [
+       "sub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Thriller Bark"
   },
   {
    "slug": "sabaody-archipelago",
@@ -3987,7 +5310,13 @@
       "720": "DJ7iM964"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Flying Fish Riders",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "sabaody-archipelago-02",
@@ -4005,7 +5334,13 @@
       "720": "guZGmQ5s"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Iron Mask Duval",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "sabaody-archipelago-03",
@@ -4023,7 +5358,13 @@
       "720": "8moe8y7L"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Duval's Tragedy",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "sabaody-archipelago-04",
@@ -4041,7 +5382,13 @@
       "720": "aD7BHd1X"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Adventure on the Archipelago of Dancing Soap Bubbles",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "sabaody-archipelago-05",
@@ -4059,7 +5406,13 @@
       "720": "gk2eYwrg"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Embers of History",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "sabaody-archipelago-06",
@@ -4077,7 +5430,13 @@
       "720": "iaSB81U7"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Auction House Incident",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "sabaody-archipelago-07",
@@ -4095,7 +5454,13 @@
       "720": "WVG7jA74"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "An Island in Chaos",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "sabaody-archipelago-08",
@@ -4113,7 +5478,13 @@
       "720": "jFu5KNBQ"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Roger and Rayleigh",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "sabaody-archipelago-09",
@@ -4131,7 +5502,13 @@
       "720": "ZmRLq126"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Kizaru Arrives",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "sabaody-archipelago-10",
@@ -4149,7 +5526,13 @@
       "720": "airA2RjZ"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Kizaru vs. the Four Captains",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "sabaody-archipelago-11",
@@ -4167,9 +5550,16 @@
       "720": "4ZEqMBvT"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "I Couldn't Save Them!!!",
+      "go": [
+       "sub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Sabaody Archipelago"
   },
   {
    "slug": "amazon-lily",
@@ -4199,7 +5589,13 @@
       "720": "A9csn53V"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Adventure on the Island of Women",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "amazon-lily-02",
@@ -4217,7 +5613,13 @@
       "720": "p6An3d5t"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Pirate Empress Boa Hancock",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "amazon-lily-03",
@@ -4235,7 +5637,13 @@
       "720": "zuehFrNa"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Arena",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "amazon-lily-04",
@@ -4253,7 +5661,13 @@
       "720": "sVRCS61k"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Hancock's Confession",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "amazon-lily-05",
@@ -4271,9 +5685,16 @@
       "720": "Jz5AY5Et"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "No One Can Stop This Now",
+      "go": [
+       "sub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Amazon Lily"
   },
   {
    "slug": "impel-down",
@@ -4303,7 +5724,13 @@
       "720": "BEFTw8YB"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Underwater Prison, Impel Down",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "impel-down-02",
@@ -4321,7 +5748,13 @@
       "720": "qa1SqBqr"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "First Son of the Sea",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "impel-down-03",
@@ -4339,7 +5772,13 @@
       "720": "6oda9cno"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "From One Hell to Another",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "impel-down-04",
@@ -4357,7 +5796,13 @@
       "720": "wg35XzaB"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Inferno Hell",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "impel-down-05",
@@ -4375,7 +5820,13 @@
       "720": "spX8Evub"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Friend",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "impel-down-06",
@@ -4393,7 +5844,13 @@
       "720": "z9pC8Umv"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "A Ray of Hope",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "impel-down-07",
@@ -4411,7 +5868,13 @@
       "720": "vX7C8iox"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Infinite Hell",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "impel-down-08",
@@ -4429,7 +5892,13 @@
       "720": "6VDdvupV"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Yet Another Epic Incident",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "impel-down-09",
@@ -4447,7 +5916,13 @@
       "720": "wHTDrzzZ"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "To Sunshine and Freedom",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "impel-down-10",
@@ -4465,9 +5940,16 @@
       "720": "5nSHbEqJ"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Thank You",
+      "go": [
+       "sub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Impel Down"
   },
   {
    "slug": "if-you-could-go-anywhere-the-adventures-of-the-straw-hats",
@@ -4503,9 +5985,17 @@
       "720": "vqhFJYb1",
       "1080": "y2abG7r5"
      },
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "If You Could Go Anywhere... The Adventures of the Straw Hats",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "If You Could Go Anywhere... The Adventures of the Straw Hats"
   },
   {
    "slug": "marineford",
@@ -4535,7 +6025,13 @@
       "720": "4L1pGdNP"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Navy Headquarters",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "marineford-02",
@@ -4553,7 +6049,13 @@
       "720": "uktbKz2T"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Ace and Whitebeard",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "marineford-03",
@@ -4571,7 +6073,13 @@
       "720": "vcVsd9nz"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Conflict at the Summit",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "marineford-04",
@@ -4589,7 +6097,13 @@
       "720": "pS4kxS9e"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Justice Will Prevail!!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "marineford-05",
@@ -4607,7 +6121,13 @@
       "720": "qFHV6ZL8"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Luffy and Whitebeard",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "marineford-06",
@@ -4625,7 +6145,13 @@
       "720": "MLQHFjrY"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Prisoners of Impel Down",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "marineford-07",
@@ -4643,7 +6169,13 @@
       "720": "hYdNdCGj"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Whirl Spider",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "marineford-08",
@@ -4661,7 +6193,13 @@
       "720": "qrxAhFwL"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Man Who Shook the World",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "marineford-09",
@@ -4679,7 +6217,13 @@
       "720": "xgvZCD1t"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Assault",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "marineford-10",
@@ -4697,7 +6241,13 @@
       "720": "VAAB1MED"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Oris Plaza",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "marineford-11",
@@ -4715,7 +6265,13 @@
       "720": "e9ZSiWDt"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Monster",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "marineford-12",
@@ -4733,7 +6289,13 @@
       "720": "AsowQ1D9"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Execution Platform",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "marineford-13",
@@ -4751,7 +6313,13 @@
       "720": "erVfSUKS"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Times They Are A-Changin'",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "marineford-14",
@@ -4769,7 +6337,13 @@
       "720": "kLqbmZCK"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Thank You for Loving Me",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "marineford-15",
@@ -4787,7 +6361,13 @@
       "720": "CoPbHEDd"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Edward Newgate",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "marineford-16",
@@ -4805,7 +6385,13 @@
       "720": "9oqhyCxJ"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "A Gift to a New Era",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "marineford-17",
@@ -4823,9 +6409,16 @@
       "720": "jsBDRHm6"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The War's Conclusion",
+      "go": [
+       "sub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Marineford"
   },
   {
    "slug": "post-war",
@@ -4856,7 +6449,14 @@
       "1080": "jk5ZYcGS"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Creeping Future",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "post-war-02",
@@ -4875,7 +6475,14 @@
       "1080": "h2XJWqkU"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Gray Terminal",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "post-war-03",
@@ -4894,7 +6501,14 @@
       "1080": "d4anobCw"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Oath of Brotherhood",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "post-war-04",
@@ -4913,7 +6527,14 @@
       "1080": "MF2GAied"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Sabo's Sea",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "post-war-05",
@@ -4932,7 +6553,14 @@
       "1080": "4RhxbCv3"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Will of the Winds",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "post-war-06",
@@ -4951,7 +6579,14 @@
       "1080": "Yz9bE9Lc"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Cheer",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "post-war-07",
@@ -4970,7 +6605,14 @@
       "1080": "hyUKr3Hr"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "NEWS",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "post-war-08",
@@ -4989,9 +6631,17 @@
       "1080": "ZW9Ly8xj"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "3D2Y",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Post-War"
   },
   {
    "slug": "return-to-sabaody",
@@ -5022,7 +6672,14 @@
       "1080": "WhJYLSNQ"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Two Years Later",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "return-to-sabaody-02",
@@ -5041,7 +6698,14 @@
       "1080": "CkaNBUvu"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Island of New Beginnings",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "return-to-sabaody-03",
@@ -5060,9 +6724,17 @@
       "1080": "g1NbZfgD"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Dive, Dive, Dive!",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Return to Sabaody"
   },
   {
    "slug": "fishman-island",
@@ -5094,7 +6766,14 @@
       "1080": "4KGRJvJQ"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "To the Deep Sea",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "fishman-island-02",
@@ -5114,7 +6793,14 @@
       "1080": "6dc6trgJ"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Adventure in the Deep Sea",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "fishman-island-03",
@@ -5134,7 +6820,14 @@
       "1080": "FfUjo1TR"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "10,000 Meters Under the Sea",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "fishman-island-04",
@@ -5155,7 +6848,14 @@
      "extended": null,
      "go": [
       "sub"
-     ]
+     ],
+     "en": {
+      "title": "Adventure on Fishman Island",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "fishman-island-05",
@@ -5173,7 +6873,13 @@
       "720": "jPBHC16E"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The King of Fishman Island Invited to Ryugu Palace!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "fishman-island-06",
@@ -5191,7 +6897,13 @@
       "720": "niHyrukV"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Mermaid Princess in Hard-Shell Tower! Shirahoshi of the Neptune Family!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "fishman-island-07",
@@ -5209,7 +6921,13 @@
       "720": "bfvosr2B"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Shirahoshi Kidnapping Incident and the Curse of the Mato Mato!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "fishman-island-08",
@@ -5227,7 +6945,13 @@
       "720": "wiEoqRpd"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Beginning of the Vengeful Plan! Zoro vs. Hody!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "fishman-island-09",
@@ -5245,7 +6969,13 @@
       "720": "Qsm9yENf"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "At the Sea Forest! Arlong and Hody",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "fishman-island-10",
@@ -5263,7 +6993,13 @@
       "720": "u3bci8iq"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Otohime, Fisher Tiger, and the Sun Pirates! The Fateful Encounter!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "fishman-island-11",
@@ -5281,7 +7017,13 @@
       "720": "YPH81LEW"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Shocking Truth of Tiger! The End of the Sun Pirates",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "fishman-island-12",
@@ -5299,7 +7041,13 @@
       "720": "4BxAF9FJ"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Shipwrecked Celestial Dragon! A Bullet That Seals the Future",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "fishman-island-13",
@@ -5317,7 +7065,13 @@
       "720": "poUTc391"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Shaking of the Kingdom! Luffy vs. Jinbe!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "fishman-island-14",
@@ -5335,7 +7089,13 @@
       "720": "hSEgbJjG"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Gyoncorde Plaza Gathering! The Evil Drug's True Power",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "fishman-island-15",
@@ -5353,7 +7113,13 @@
       "720": "ymnzuqdz"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Hody's Dark Secret! The Straw Hats' Arrival",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "fishman-island-16",
@@ -5371,7 +7137,13 @@
       "720": "UwvN7LuV"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "100,000 vs. 10! The Straw Hats' Explosive Moves",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "fishman-island-17",
@@ -5389,7 +7161,13 @@
       "720": "UoLMFJac"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The General from the Future Land and the Crisis of Fishman Island's Destruction",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "fishman-island-18",
@@ -5407,7 +7185,13 @@
       "720": "UVyviJgE"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "I'll Protect Everything",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "fishman-island-19",
@@ -5425,7 +7209,13 @@
       "720": "DEo8TTU6"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "What Are You?",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "fishman-island-20",
@@ -5443,7 +7233,13 @@
       "720": "FLzj6DpJ"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Phantom",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "fishman-island-21",
@@ -5461,7 +7257,13 @@
       "720": "LystBn7n"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Death Is Also Revenge",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "fishman-island-22",
@@ -5479,7 +7281,13 @@
       "720": "HrGBvork"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Path Towards the Sun",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "fishman-island-23",
@@ -5497,7 +7305,13 @@
       "720": "vfXQ9FpZ"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Voice from the New World",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "fishman-island-24",
@@ -5515,9 +7329,16 @@
       "720": "sDqHT1u5"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Hero's Hat",
+      "go": [
+       "sub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Fishman Island"
   },
   {
    "slug": "punk-hazard",
@@ -5547,7 +7368,13 @@
       "720": "HtN3xmzQ"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Punk Hazard",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "punk-hazard-02",
@@ -5565,7 +7392,13 @@
       "720": "CuF1EV2D"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Adventure on the Burning Island",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "punk-hazard-03",
@@ -5583,7 +7416,13 @@
       "720": "EwQZweke"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "About My Torso",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "punk-hazard-04",
@@ -5601,7 +7440,13 @@
       "720": "irLESZ74"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Lake of Bandits",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "punk-hazard-05",
@@ -5619,7 +7464,13 @@
       "720": "m4ZXc7SB"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "CC",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "punk-hazard-06",
@@ -5637,7 +7488,13 @@
       "720": "SNiyK1Bu"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Yeti Cool Brothers",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "punk-hazard-07",
@@ -5655,7 +7512,13 @@
       "720": "DN3u2Wcd"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Pirate Alliance",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "punk-hazard-08",
@@ -5673,7 +7536,13 @@
       "720": "2Br3jSqb"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Blizzard with a Chance of Slime",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "punk-hazard-09",
@@ -5691,7 +7560,13 @@
       "720": "RQmygxqV"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "My Name Is Kin'emon!!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "punk-hazard-10",
@@ -5709,7 +7584,13 @@
       "720": "aZMdSojy"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Vergo and Joker! The Beginning of Caesar's Masterplan!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "punk-hazard-11",
@@ -5727,7 +7608,13 @@
       "720": "tiMpT9MK"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Experiment Begins! Shinokuni Unleashed!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "punk-hazard-12",
@@ -5745,7 +7632,13 @@
       "720": "4QnxAvS5"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Counterattack Begins!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "punk-hazard-13",
@@ -5763,7 +7656,13 @@
       "720": "vA85bLp8"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "G-5's Sacrifice and the Betrayal of the Vice Admiral!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "punk-hazard-14",
@@ -5781,7 +7680,13 @@
       "720": "mWc5kTxF"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Mastermind in the Shadows and the Battle Between Gas and Rubber!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "punk-hazard-15",
@@ -5799,7 +7704,13 @@
       "720": "zru7ddxa"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Vice Admiral vs. Vice Admiral and the Truth Behind Punk Hazard's Destruction!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "punk-hazard-16",
@@ -5817,7 +7728,13 @@
       "720": "s1MJd66G"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Dragon Named Momonosuke and the Menacing Snow Fruit User!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "punk-hazard-17",
@@ -5835,7 +7752,13 @@
       "720": "bodjaVx9"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Zoro's Strongest One-Sword Style and Mocha's Plight!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "punk-hazard-18",
@@ -5853,7 +7776,13 @@
       "720": "ZrKpp4cy"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Luffy and Law's All-out Attack! The Takeover of the New Era!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "punk-hazard-19",
@@ -5871,7 +7800,13 @@
       "720": "jrF5Guyk"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Strongest Grizzly Magnum and the Assassins from Dressrosa!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "punk-hazard-20",
@@ -5889,7 +7824,13 @@
       "720": "9sGQH8fy"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Die for Me! The Dangerous Man Makes His Move!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "punk-hazard-21",
@@ -5907,7 +7848,13 @@
       "720": "Kqa5QCG8"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Alliance's Target and the Departure!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "punk-hazard-22",
@@ -5925,9 +7872,16 @@
       "720": "zcPNFbTM"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Arrival of the Mysterious Man and the News Coo!",
+      "go": [
+       "sub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Punk Hazard"
   },
   {
    "slug": "dressrosa",
@@ -5957,7 +7911,13 @@
       "720": "csb1fKH4"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Arriving at Dressrosa! The Country of Passion, Love, and Toys!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-02",
@@ -5975,7 +7935,13 @@
       "720": "sbSP23Uu"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Corrida Colosseum! The Great Tournament",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-03",
@@ -5993,7 +7959,13 @@
       "720": "h7cQNMYg"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Colosseum of Many New Faces and Maynard's Pursuit!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-04",
@@ -6011,7 +7983,13 @@
       "720": "8cDRKgcB"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Bellamy's Changed Motivations and B Block's Start!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-05",
@@ -6029,7 +8007,13 @@
       "720": "mv1HXf1Q"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "B Block on Fire! Outlandish Competitors and King Punch!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-06",
@@ -6047,7 +8031,13 @@
       "720": "2hRjRuXA"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "To Green Bit! The Adventure in the Land of Dwarves!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-07",
@@ -6065,7 +8055,13 @@
       "720": "kZmTugkS"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Doflamingo Arrives! The Ultimate Schemer!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-08",
@@ -6083,7 +8079,13 @@
       "720": "ZX893gRh"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Closely Contested Block C! Lucy and Ucy!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-09",
@@ -6101,7 +8103,13 @@
       "720": "mZJoVzhd"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "C Block's Blazing Battle and the Forgotten of Dressrosa!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-10",
@@ -6119,7 +8127,13 @@
       "720": "zW25gAhS"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Tontatta Rebellion and the C Block Finale!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-11",
@@ -6137,7 +8151,13 @@
       "720": "ndiysVFT"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "A Sad Past! Rebecca and Soldier-san",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-12",
@@ -6155,7 +8175,13 @@
       "720": "1oGmFRu5"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "D Block's Fiery Start and the Heavenly Demon's Revelation!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-13",
@@ -6173,7 +8199,13 @@
       "720": "9j66jvtT"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Law's New Strategy and the Colosseum's Underground Nightmare!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-14",
@@ -6191,7 +8223,13 @@
       "720": "oPBUUCJc"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Plight of the Riku Clan! The Lurking Hero Awaits in the Shadows!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-15",
@@ -6209,7 +8247,13 @@
       "720": "ZW29yut6"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Doflamingo's Relentless Pursuit",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-16",
@@ -6227,7 +8271,13 @@
       "720": "ebcyAekV"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "SOP Strategy",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-17",
@@ -6245,7 +8295,13 @@
       "720": "G5uaYLpm"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Underground World",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-18",
@@ -6263,7 +8319,13 @@
       "720": "LUDiWXHR"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Fujitora's Outlook",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-19",
@@ -6281,7 +8343,13 @@
       "720": "H9kRe4Ms"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Diamante and Pica",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-20",
@@ -6299,7 +8367,13 @@
       "720": "GY17FaGJ"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Captain",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-21",
@@ -6317,7 +8391,13 @@
       "720": "SbXrqE4D"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Usoland the Liar",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-22",
@@ -6335,7 +8415,13 @@
       "720": "YTP5YTQu"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Dressrosa in Turmoil",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-23",
@@ -6353,7 +8439,13 @@
       "720": "c7u36cH4"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Bird Cage",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-24",
@@ -6371,7 +8463,13 @@
       "720": "LwtbkMt4"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Executive Officer Pica",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-25",
@@ -6389,7 +8487,13 @@
       "720": "L361AFcd"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Onward!! Army of Rogues",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-26",
@@ -6407,7 +8511,13 @@
       "720": "itDUBXv6"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The State of the War",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-27",
@@ -6425,7 +8535,13 @@
       "720": "XzA16xY5"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Battle",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-28",
@@ -6443,7 +8559,13 @@
       "720": "oEXmLZze"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "A Man's World",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-29",
@@ -6461,7 +8583,13 @@
       "720": "LbQVQ3AF"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Trump Card",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-30",
@@ -6479,7 +8607,13 @@
       "720": "8SX6TUaY"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Secret Plan",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-31",
@@ -6497,7 +8631,13 @@
       "720": "DenaXCta"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Operation Fruit",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-32",
@@ -6515,7 +8655,13 @@
       "720": "AYfZu5qd"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "White Town",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-33",
@@ -6533,7 +8679,13 @@
       "720": "cbxT3KB2"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Island of Fate: Minion",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-34",
@@ -6551,7 +8703,13 @@
       "720": "vzs9faEr"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Cora-san",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-35",
@@ -6569,7 +8727,13 @@
       "720": "R2Xs29NG"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Bellamy the Pirate",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-36",
@@ -6587,7 +8751,13 @@
       "720": "U1XCXFhS"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Spear of Elbaf and Don Sai",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-37",
@@ -6605,7 +8775,13 @@
       "720": "ZEewS2uc"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Cabbage and Lomeo",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-38",
@@ -6623,7 +8799,13 @@
       "720": "xzFwgp5a"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "To Russian, with Love",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-39",
@@ -6641,7 +8823,13 @@
       "720": "dFSUfJct"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Zoro vs. Pica",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-40",
@@ -6659,7 +8847,13 @@
       "720": "GwyBYAsW"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Curse of Heart",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-41",
@@ -6677,7 +8871,13 @@
       "720": "asH9cVyL"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "In My Way",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-42",
@@ -6695,7 +8895,13 @@
       "720": "9RRUfWFk"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Gear Fourth",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-43",
@@ -6713,7 +8919,13 @@
       "720": "hKXuNJ2A"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Gatz",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-44",
@@ -6731,7 +8943,13 @@
       "720": "V29yQ5so"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Heaven and Earth",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-45",
@@ -6749,7 +8967,13 @@
       "720": "ExsaQMkE"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Prostration",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-46",
@@ -6767,7 +8991,13 @@
       "720": "sKvUkirS"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Sabo's Adventure",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-47",
@@ -6785,7 +9015,13 @@
       "720": "VDT4kQHU"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Soldier-san's Conviction",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "dressrosa-48",
@@ -6803,9 +9039,16 @@
       "720": "8ib1QN7D"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Father and Sons",
+      "go": [
+       "sub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Dressrosa"
   },
   {
    "slug": "zou",
@@ -6835,7 +9078,13 @@
       "720": "SuRVrntX"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Zou",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "zou-02",
@@ -6853,7 +9102,13 @@
       "720": "aCrYNTfy"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Mink Tribe",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "zou-03",
@@ -6871,7 +9126,13 @@
       "720": "DQJMiHqi"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "At Rightflank Fortress",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "zou-04",
@@ -6889,7 +9150,13 @@
       "720": "RZUwibGn"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Duke Inuarashi and Master Nekomamushi",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "zou-05",
@@ -6907,7 +9174,13 @@
       "720": "sDsFjsrV"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Curly Hat Pirates Arrive",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "zou-06",
@@ -6925,7 +9198,13 @@
       "720": "BkgC5GJY"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Tea Party Invitation",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "zou-07",
@@ -6943,7 +9222,13 @@
       "720": "pCSHA5xj"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Let's Go See Master Nekomamushi",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "zou-08",
@@ -6961,7 +9246,13 @@
       "720": "pa9Q5vYa"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Raizo of the Mist",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "zou-09",
@@ -6979,7 +9270,13 @@
       "720": "jEgy18Li"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Momonosuke, Heir of the Kozuki Family",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "zou-10",
@@ -6997,9 +9294,16 @@
       "720": "EKJBP8e1"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Understood",
+      "go": [
+       "sub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Zou"
   },
   {
    "slug": "whole-cake-island",
@@ -7029,7 +9333,13 @@
       "720": "zPaxsD3F"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "A World Abuzz",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-02",
@@ -7047,7 +9357,13 @@
       "720": "badiwjfQ"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "0 and 4",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-03",
@@ -7065,7 +9381,13 @@
       "720": "U8UP3nG1"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Totto Land",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-04",
@@ -7083,7 +9405,13 @@
       "720": "RpgYMmsf"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Emperor of the Sea, Charlotte Linlin",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-05",
@@ -7101,7 +9429,13 @@
       "720": "j5BfDUrh"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Adventure in the Mysterious Forest",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-06",
@@ -7119,7 +9453,13 @@
       "720": "kbR9EpXW"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Vinsmoke Judge",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-07",
@@ -7137,7 +9477,13 @@
       "720": "YELLDL2W"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Lola's Vivre Card",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-08",
@@ -7155,7 +9501,13 @@
       "720": "qU2juhQC"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Luffy vs. Commander Cracker",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-09",
@@ -7173,7 +9525,13 @@
       "720": "f6nVv612"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Iron Mask",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-10",
@@ -7191,7 +9549,13 @@
       "720": "7jPTHTKq"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "To the East Blue",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-11",
@@ -7209,7 +9573,13 @@
       "720": "45EB2Wq3"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Luffy vs. Sanji",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-12",
@@ -7227,7 +9597,13 @@
       "720": "5yBZQaqx"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Forces of Rage",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-13",
@@ -7245,7 +9621,13 @@
       "720": "ETQA6K1v"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Luffy and Big Mom",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-14",
@@ -7263,7 +9645,13 @@
       "720": "ynT2mHYh"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "A Ray of Light",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-15",
@@ -7281,7 +9669,13 @@
       "720": "H1Hwrkii"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Germa's Failure",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-16",
@@ -7299,7 +9693,13 @@
       "720": "qTVixCjB"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Not Here",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-17",
@@ -7317,7 +9717,13 @@
       "720": "inqcVydv"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Liar",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-18",
@@ -7335,7 +9741,13 @@
       "720": "JrubWi8u"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Rook",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-19",
@@ -7353,7 +9765,13 @@
       "720": "8e9Ru72D"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Emperor Assassination Plan",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-20",
@@ -7371,7 +9789,13 @@
       "720": "bL5bdb7u"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Veteran Actor",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-21",
@@ -7389,7 +9813,13 @@
       "720": "eoms4iME"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Honorable",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-22",
@@ -7407,7 +9837,13 @@
       "720": "kyhtogYL"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Hey, Mother",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-23",
@@ -7425,7 +9861,13 @@
       "720": "GtQ8f2f5"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "HAPPY BIRTHDAY",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-24",
@@ -7443,7 +9885,13 @@
       "720": "dXSjq2AZ"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Under Siege",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-25",
@@ -7461,7 +9909,13 @@
       "720": "S2W127Ef"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "You Can Do It, Caesar!!",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-26",
@@ -7479,7 +9933,13 @@
       "720": "ThZjhgAK"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Become My Servant",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-27",
@@ -7497,7 +9957,13 @@
       "720": "RiJyPnht"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "A Woman's Honor",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-28",
@@ -7515,7 +9981,13 @@
       "720": "mUEfbM5a"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Mink Tribe, Guardians Captain Pedro",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-29",
@@ -7533,7 +10005,13 @@
       "720": "9rMqjBV8"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Zero Escape",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-30",
@@ -7551,7 +10029,13 @@
       "720": "EhxzHnSe"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Wave Room",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-31",
@@ -7569,7 +10053,13 @@
       "720": "UX2r5Cfq"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Merienda",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-32",
@@ -7587,7 +10077,13 @@
       "720": "6G4N66pP"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Way of Life",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-33",
@@ -7605,7 +10101,13 @@
       "720": "2vmmF3Mx"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Lion",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-34",
@@ -7623,7 +10125,13 @@
       "720": "UpMhmbJj"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Unknown Mama",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-35",
@@ -7641,7 +10149,13 @@
       "720": "jcyPtZEv"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "They Believe in Me",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-36",
@@ -7659,7 +10173,13 @@
       "720": "CiskbtB1"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Pirate Luffy vs. Commander Katakuri",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-37",
@@ -7677,7 +10197,13 @@
       "720": "sf7frEmd"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "One Last Thing",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-38",
@@ -7695,7 +10221,13 @@
       "720": "re9vkuRs"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "BAD END MUSICAL",
+      "go": [
+       "sub"
+      ]
+     }
     },
     {
      "id": "whole-cake-island-39",
@@ -7713,9 +10245,16 @@
       "720": "f7ZdAd9f"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "END ROLL",
+      "go": [
+       "sub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Whole Cake Island"
   },
   {
    "slug": "reverie",
@@ -7747,7 +10286,14 @@
       "1080": "oJN3o4xW"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Fifth Emperor",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "reverie-02",
@@ -7767,7 +10313,14 @@
       "1080": "cbWw2GYc"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "A Beautiful World",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "reverie-03",
@@ -7787,9 +10340,17 @@
       "1080": "BBN9jmqF"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Empty Throne",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Reverie"
   },
   {
    "slug": "wano",
@@ -7821,7 +10382,14 @@
       "1080": "k1CQs1e5"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Onward to Wano",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-02",
@@ -7848,6 +10416,13 @@
        "1080": "c7fMJfF2"
       },
       "dub": null
+     },
+     "en": {
+      "title": "Seppuku",
+      "go": [
+       "sub",
+       "dub"
+      ]
      }
     },
     {
@@ -7868,7 +10443,14 @@
       "1080": "31iNDP7p"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Amigasa Village",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-04",
@@ -7888,7 +10470,14 @@
       "1080": "RKgoUCuD"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Tsuru Returns the Favor",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-05",
@@ -7906,7 +10495,14 @@
       "720": "wptKzDyD"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Okobore Town",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-06",
@@ -7924,7 +10520,14 @@
       "720": "nAVrH7aT"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Wano's Grand Sumo Tournament",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-07",
@@ -7942,7 +10545,14 @@
       "720": "wPDsS7fn"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Provisions Ship",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-08",
@@ -7960,7 +10570,14 @@
       "720": "fcLGk97i"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Ruins of Oden Castle",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-09",
@@ -7978,7 +10595,14 @@
       "720": "nGYmQxzu"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "I Love Oden",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-10",
@@ -7996,7 +10620,14 @@
       "720": "dB4vMAtB"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Shutenmaru",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-11",
@@ -8014,7 +10645,14 @@
       "720": "nV4rQ7sL"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Emperor Kaido vs. Luffy",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-12",
@@ -8032,7 +10670,14 @@
       "720": "r6gzt4cA"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Hah",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-13",
@@ -8050,7 +10695,14 @@
       "720": "dv7Yumsd"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Void",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-14",
@@ -8068,7 +10720,14 @@
       "720": "E7K72bEH"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Otoko the Kamuro",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-15",
@@ -8086,7 +10745,14 @@
       "720": "BbCQWQk5"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Oiran Komurasaki Arrives",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-16",
@@ -8104,7 +10770,14 @@
       "720": "697W4bwR"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Soba Mask",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-17",
@@ -8122,7 +10795,14 @@
       "720": "KtEUzTyx"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Shogun and the Oiran",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-18",
@@ -8140,7 +10820,14 @@
       "720": "kjiSmDFF"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Hyogoro the Flower",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-19",
@@ -8158,7 +10845,14 @@
       "720": "dc739x4m"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Gyukimaru of Oihagi Bridge",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-20",
@@ -8176,7 +10870,14 @@
       "720": "6SQNZ26R"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "A Woman's Secret",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-21",
@@ -8194,7 +10895,14 @@
       "720": "cCRnNgE2"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Sparks of Rebellion",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-22",
@@ -8212,7 +10920,14 @@
       "720": "kr5XzBWY"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Shimotsuki Yasuie, the Daimyo of Hakumai",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-23",
@@ -8230,7 +10945,14 @@
       "720": "y3ZebDkV"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "SMILE",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-24",
@@ -8248,7 +10970,14 @@
       "720": "orqD5mcv"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Partners",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-25",
@@ -8266,7 +10995,14 @@
       "720": "nvuvZAxP"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Queen vs. Olin",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-26",
@@ -8284,7 +11020,14 @@
       "720": "P8i5wLdo"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Mummy",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-27",
@@ -8302,7 +11045,14 @@
       "720": "FiE27CXw"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Warriors' Dream",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-28",
@@ -8320,7 +11070,14 @@
       "720": "vsz5iagR"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "RAMPAGE",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-29",
@@ -8338,7 +11095,14 @@
       "720": "Z18yX8RD"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Onefold Fox",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-30",
@@ -8356,7 +11120,14 @@
       "720": "9vr3Qdpf"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Enma",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-31",
@@ -8374,7 +11145,14 @@
       "720": "foo1aJGm"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "BIG NEWS",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-32",
@@ -8392,7 +11170,14 @@
       "720": "ZChAjxsr"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "ULTIMATE",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-33",
@@ -8410,7 +11195,14 @@
       "720": "XEYmbePV"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Designated Port",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-34",
@@ -8428,7 +11220,14 @@
       "720": "DB11niNj"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Day of the Mountain God",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-35",
@@ -8446,7 +11245,14 @@
       "720": "mAu3HHtS"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Daimyo and Retainers",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-36",
@@ -8464,7 +11270,14 @@
       "720": "V9gdvPH3"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Oden's Adventure",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-37",
@@ -8482,7 +11295,14 @@
       "720": "zk4citsh"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Roger and Whitebeard",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-38",
@@ -8500,7 +11320,14 @@
       "720": "DAfHrU7k"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Roger's Adventure",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-39",
@@ -8519,7 +11346,14 @@
       "720": "QLPZLirn"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Fool of a Lord",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-40",
@@ -8539,7 +11373,14 @@
       "1080": "UMk6VX39"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "ODEN WAS MEANT TO BOIL",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-41",
@@ -8559,7 +11400,14 @@
       "1080": "x2hb7uLp"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Kozuki Clan",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-42",
@@ -8579,7 +11427,14 @@
       "1080": "Vw4mDr9X"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Kin'emon's Clever Ruse",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-43",
@@ -8599,7 +11454,14 @@
       "1080": "pb9rAZf7"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Party's Off!!!",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-44",
@@ -8619,7 +11481,14 @@
       "1080": "Z72bb2nE"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "A Family Matter",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-45",
@@ -8635,7 +11504,14 @@
      "image": "/_next/static/media/50-still.2j1g0ecu454xi.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Battle Music",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-46",
@@ -8651,7 +11527,14 @@
      "image": "/_next/static/media/50-still.056gvsdeh7a7y.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Thunder",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-47",
@@ -8667,7 +11550,14 @@
      "image": "/_next/static/media/50-still.3x09vpzyo_v3q.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "My Bible",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-48",
@@ -8683,7 +11573,14 @@
      "image": "/_next/static/media/50-still.23pbabe38qxsl.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Retainers of Glory",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-49",
@@ -8699,7 +11596,14 @@
      "image": "/_next/static/media/50-still.2wfc6glnq-0lb.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "I Can't Imagine Losing",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-50",
@@ -8715,7 +11619,14 @@
      "image": "/_next/static/media/50-still.24kv3lne4edzt.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Army of One",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-51",
@@ -8731,7 +11642,14 @@
      "image": "/_next/static/media/50-still.37wp9is5f0tjw.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Remnants",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-52",
@@ -8747,7 +11665,14 @@
      "image": "/_next/static/media/50-still.01fk3iwuhr9fl.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "A Kunoichi's Oath",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-53",
@@ -8763,7 +11688,14 @@
      "image": "/_next/static/media/50-still.1uopcklebih_a.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Flame Clouds",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-54",
@@ -8779,7 +11711,14 @@
      "image": "/_next/static/media/50-still.1v9oorr9cq59w.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Sake I Brewed to Drink With You",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-55",
@@ -8795,7 +11734,14 @@
      "image": "/_next/static/media/50-still.1gn6fm4pwe5hr.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Straw Hat Luffy",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-56",
@@ -8811,7 +11757,14 @@
      "image": "/_next/static/media/50-still.2sncxle_hyogf.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Battle of Monsters on Onigashima",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-57",
@@ -8827,7 +11780,14 @@
      "image": "/_next/static/media/50-still.2w0vxv-il7amy.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Millet Dumplings",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-58",
@@ -8843,7 +11803,14 @@
      "image": "/_next/static/media/50-still.41l_54zd8bf-4.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Honorable Hyogoro \"the Flower\"",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-59",
@@ -8859,7 +11826,14 @@
      "image": "/_next/static/media/50-still.0albwfhrqhgvf.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Leader of the Mt. Atama Thieves, Ashura Doji",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-60",
@@ -8875,7 +11849,14 @@
      "image": "/_next/static/media/50-still.0eb47mnmjtdfy.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Conqueror's Haki",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-61",
@@ -8891,7 +11872,14 @@
      "image": "/_next/static/media/50-still.3cyxa8rjp5p-g.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Sweet Bean Code",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-62",
@@ -8907,7 +11895,14 @@
      "image": "/_next/static/media/50-still.15nb4e33j4glu.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Anarchy in the BM (Big Mom)",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "wano-63",
@@ -8923,9 +11918,17 @@
      "image": null,
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Ham",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Wano"
   },
   {
    "slug": "egghead",
@@ -8953,7 +11956,14 @@
      "image": "/_next/static/media/50-still.2jyfh5h23tc_j.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "New Emperors",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "egghead-02",
@@ -8969,7 +11979,14 @@
      "image": "/_next/static/media/50-still.09zrz228ccobq.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Matter Involving Captain Koby",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "egghead-03",
@@ -8985,7 +12002,14 @@
      "image": "/_next/static/media/50-still.2y4irx8afszhy.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Future Island, Egghead",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "egghead-04",
@@ -9001,7 +12025,14 @@
      "image": "/_next/static/media/50-still.21s9l8u_6w023.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Adventure in the Land of Science",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "egghead-05",
@@ -9017,7 +12048,14 @@
      "image": "/_next/static/media/50-still.2yn4g8mkxvrsd.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Six Vegapunks",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "egghead-06",
@@ -9033,7 +12071,14 @@
      "image": "/_next/static/media/50-still.3-65grusk--tb.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Will of Ohara",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "egghead-07",
@@ -9049,7 +12094,14 @@
      "image": "/_next/static/media/50-still.2mmrgl9omgxcq.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "PUNK RECORDS",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "egghead-08",
@@ -9065,7 +12117,14 @@
      "image": "/_next/static/media/50-still.0bsxu29jkt85v.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Strongest Form of Humanity",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "egghead-09",
@@ -9081,7 +12140,14 @@
      "image": "/_next/static/media/50-still.31pei-2zit35l.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Weight of Memory",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "egghead-10",
@@ -9097,7 +12163,14 @@
      "image": "/_next/static/media/50-still.3-ru3j653j0sd.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Miss Buckingham Stussy",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "egghead-11",
@@ -9113,7 +12186,14 @@
      "image": "/_next/static/media/50-still.11oqgpns5v9zo.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Labophase Death Game",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "egghead-12",
@@ -9129,7 +12209,14 @@
      "image": "/_next/static/media/50-still.2hld85x_75uqg.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Escape Limit",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "egghead-13",
@@ -9145,7 +12232,14 @@
      "image": "/_next/static/media/50-still.3qu7eiy_47lur.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Emperor Red Hair's Pirate Crew",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "egghead-14",
@@ -9161,7 +12255,14 @@
      "image": "/_next/static/media/50-still.00o321lsfygmf.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Legendary Hero",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "egghead-15",
@@ -9177,7 +12278,14 @@
      "image": "/_next/static/media/50-still.1-6lat019h9xk.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Let's Go and Take It!",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "egghead-16",
@@ -9193,7 +12301,14 @@
      "image": "/_next/static/media/50-still.3e-v0ac8p7e5s.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Attempted Murder of a Celestial Dragon",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "egghead-17",
@@ -9209,7 +12324,14 @@
      "image": "/_next/static/media/50-still.2cov2rfg9lm08.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Five Elders",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "egghead-18",
@@ -9225,7 +12347,14 @@
      "image": "/_next/static/media/50-still.3b7g6vx3pvnja.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "The Final Lesson",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "egghead-19",
@@ -9241,7 +12370,14 @@
      "image": "/_next/static/media/50-still.3752dmvojaogl.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Hostage Situation",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "egghead-20",
@@ -9257,7 +12393,14 @@
      "image": "/_next/static/media/50-still.2n3fj_5jjgdx2.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Sentomaru",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "egghead-21",
@@ -9273,7 +12416,14 @@
      "image": "/_next/static/media/50-still.1dmpppem9ixs-.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Luffy vs. Kizaru",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "egghead-22",
@@ -9289,7 +12439,14 @@
      "image": "/_next/static/media/50-still.1gespfkuhwoso.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Kuma Bear",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     },
     {
      "id": "egghead-23",
@@ -9305,9 +12462,17 @@
      "image": null,
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Ginny",
+      "go": [
+       "sub",
+       "dub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Egghead"
   },
   {
    "slug": "one-piece-fan-letter",
@@ -9335,9 +12500,16 @@
      "image": "/_next/static/media/50-still.1uykr-_oqo-i7.jpg",
      "sub": null,
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "One Piece Fan Letter",
+      "go": [
+       "sub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "One Piece Fan Letter"
   },
   {
    "slug": "warship-island-01-april-fools-2025",
@@ -9369,9 +12541,16 @@
       "1080": "KargNeE3"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "en": {
+      "title": "Warship Island 01 (April Fools 2025)",
+      "go": [
+       "sub"
+      ]
+     }
     }
-   ]
+   ],
+   "titleEn": "Warship Island 01 (April Fools 2025)"
   }
  ]
 }

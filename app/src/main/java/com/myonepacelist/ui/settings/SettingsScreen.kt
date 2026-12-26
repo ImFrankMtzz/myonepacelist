@@ -1,5 +1,10 @@
 package com.myonepacelist.ui.settings
 
+import com.myonepacelist.data.catalog.Edition
+import com.myonepacelist.data.catalog.OnePaceLinks
+import com.myonepacelist.ui.backupMessage
+import com.myonepacelist.R
+import com.myonepacelist.i18n.tr
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
@@ -74,17 +79,17 @@ fun SettingsScreen(ui: UiState, vm: AppViewModel, contentPadding: PaddingValues,
         uri ?: return@rememberLauncherForActivityResult
         runCatching {
             context.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(vm.exportBackup().encodeToByteArray()) }
-        }.onSuccess { vm.message("Progreso exportado") }.onFailure { vm.message("No se pudo guardar el archivo") }
+        }.onSuccess { vm.message(R.string.msg_exported) }.onFailure { vm.message(R.string.msg_save_failed) }
     }
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         uri ?: return@rememberLauncherForActivityResult
         runCatching { context.readBackupFile(uri) }
             .onSuccess { vm.importBackup(it) }
-            .onFailure { vm.message(if (it is IllegalArgumentException) it.message!! else "No se pudo leer el archivo") }
+            .onFailure { vm.message(backupMessage(it)) }
     }
     val notifPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         vm.updateSettings { it.copy(notifications = granted) }
-        if (!granted) vm.message("Sin permiso de notificaciones no podemos avisarte")
+        if (!granted) vm.message(R.string.msg_no_permission)
     }
     fun setNotifications(on: Boolean) {
         val needsPermission = on && Build.VERSION.SDK_INT >= 33 &&
@@ -106,86 +111,88 @@ fun SettingsScreen(ui: UiState, vm: AppViewModel, contentPadding: PaddingValues,
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = onBack, modifier = Modifier.size(48.dp)) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Volver", tint = Tokens.text)
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = tr(R.string.back), tint = Tokens.text)
                 }
-                Text("Ajustes", style = MaterialTheme.typography.headlineMedium, color = Tokens.text)
+                Text(tr(R.string.settings), style = MaterialTheme.typography.headlineMedium, color = Tokens.text)
             }
         }
 
-        item { Group("Reproducción") {
-            Label("Idioma preferido")
+        item { Group(tr(R.string.language_section)) {
+            Segmented(Edition.entries, ui.edition, { e -> update { it.copy(edition = e) } }, { it.displayName })
+            Text(tr(R.string.language_hint), style = MaterialTheme.typography.bodySmall, color = Tokens.textMuted)
+        } }
+
+        item { Group(tr(R.string.playback)) {
+            Label(tr(R.string.preferred_audio))
             Segmented(Language.entries, s.language, { l -> update { it.copy(language = l) } }, { it.label })
-            Label("Calidad preferida")
+            Label(tr(R.string.preferred_quality))
             Segmented(Quality.entries, s.quality, { q -> update { it.copy(quality = q) } }, { "${it.key}p" })
-            Text("720p equilibra calidad y datos móviles.", style = MaterialTheme.typography.bodySmall, color = Tokens.textMuted)
-            SwitchRow("Reproducir el siguiente episodio al terminar", s.autoplayNext) { v -> update { it.copy(autoplayNext = v) } }
-            SwitchRow("No reproducir con datos móviles", s.wifiOnly) { v -> update { it.copy(wifiOnly = v) } }
+            Text(tr(R.string.quality_hint), style = MaterialTheme.typography.bodySmall, color = Tokens.textMuted)
+            SwitchRow(tr(R.string.autoplay), s.autoplayNext) { v -> update { it.copy(autoplayNext = v) } }
+            SwitchRow(tr(R.string.wifi_only), s.wifiOnly) { v -> update { it.copy(wifiOnly = v) } }
             Text(
-                "Con datos te preguntaremos antes de empezar, y si el Wi-Fi se corta pausamos el video.",
+                tr(R.string.wifi_only_hint),
                 style = MaterialTheme.typography.bodySmall, color = Tokens.textMuted,
             )
-            SwitchRow("Usar un reproductor externo", s.externalPlayer) { v -> update { it.copy(externalPlayer = v) } }
+            SwitchRow(tr(R.string.external_player), s.externalPlayer) { v -> update { it.copy(externalPlayer = v) } }
             Text(
-                "Abre los episodios en VLC, MX Player, mpv u otra app de video. " +
-                    "Si tu reproductor avisa en qué minuto te quedaste (VLC, MX Player y mpv lo hacen), lo guardamos; si no, marca el episodio a mano.",
+                tr(R.string.external_player_hint),
                 style = MaterialTheme.typography.bodySmall, color = Tokens.textMuted,
             )
         } }
 
-        item { Group("Apariencia") {
+        item { Group(tr(R.string.appearance)) {
             Segmented(
                 ThemeMode.entries, s.theme, { t -> update { it.copy(theme = t) } },
-                { when (it) { ThemeMode.SYSTEM -> "Sistema"; ThemeMode.DARK -> "Oscuro"; ThemeMode.LIGHT -> "Claro" } },
+                { when (it) { ThemeMode.SYSTEM -> tr(R.string.theme_system); ThemeMode.DARK -> tr(R.string.theme_dark); ThemeMode.LIGHT -> tr(R.string.theme_light) } },
             )
         } }
 
-        item { Group("Avisos") {
-            SwitchRow("Avisarme cuando haya episodios nuevos o doblaje nuevo", s.notifications, ::setNotifications)
+        item { Group(tr(R.string.alerts)) {
+            SwitchRow(tr(R.string.alerts_switch), s.notifications, ::setNotifications)
         } }
 
-        item { Group("Pantalla de inicio") {
-            Text("Un widget con tu siguiente episodio, a un toque.", style = MaterialTheme.typography.bodySmall, color = Tokens.textMuted)
-            ActionRow(Icons.Rounded.Widgets, "Añadir widget a la pantalla de inicio") {
+        item { Group(tr(R.string.home_screen)) {
+            Text(tr(R.string.widget_hint), style = MaterialTheme.typography.bodySmall, color = Tokens.textMuted)
+            ActionRow(Icons.Rounded.Widgets, tr(R.string.add_widget)) {
                 val mgr = android.appwidget.AppWidgetManager.getInstance(context)
                 if (mgr.isRequestPinAppWidgetSupported) {
                     mgr.requestPinAppWidget(
                         android.content.ComponentName(context, com.myonepacelist.widget.NextEpisodeWidgetReceiver::class.java), null, null,
                     )
                 } else {
-                    vm.message("Mantén presionada la pantalla de inicio y elige Widgets › MyOnePaceList")
+                    vm.message(R.string.add_widget_manual)
                 }
             }
         } }
 
-        item { Group("Tu progreso") {
+        item { Group(tr(R.string.your_progress)) {
             Text(
-                "Tu progreso solo vive en este teléfono. Exporta un respaldo para no perderlo al cambiar de equipo.",
+                tr(R.string.your_progress_hint),
                 style = MaterialTheme.typography.bodySmall, color = Tokens.textMuted,
             )
-            ActionRow(Icons.Rounded.Upload, "Exportar progreso") { exportLauncher.launch("myonepacelist-${LocalDate.now()}.json") }
-            ActionRow(Icons.Rounded.Download, "Importar progreso") { importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }
-            ActionRow(Icons.Rounded.RestartAlt, "Borrar todo el progreso", danger = true) { confirmReset = true }
+            ActionRow(Icons.Rounded.Upload, tr(R.string.export_progress)) { exportLauncher.launch("myonepacelist-${LocalDate.now()}.json") }
+            ActionRow(Icons.Rounded.Download, tr(R.string.import_progress)) { importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }
+            ActionRow(Icons.Rounded.RestartAlt, tr(R.string.reset_progress), danger = true) { confirmReset = true }
         } }
 
-        item { Group("Catálogo") {
+        item { Group(tr(R.string.catalog)) {
             val date = ui.catalog?.generatedAt?.take(10).orEmpty()
             Text(
-                "${ui.catalog?.episodes?.size ?: 0} episodios · actualizado el $date",
+                tr(R.string.catalog_info, ui.catalog?.episodes?.size ?: 0, date),
                 style = MaterialTheme.typography.bodySmall, color = Tokens.textMuted,
             )
-            ActionRow(Icons.Rounded.Refresh, "Buscar episodios nuevos") { vm.refreshCatalog() }
+            ActionRow(Icons.Rounded.Refresh, tr(R.string.check_new)) { vm.refreshCatalog() }
         } }
 
-        item { Group("Acerca de") {
+        item { Group(tr(R.string.about)) {
             Text(
-                "MyOnePaceList es un proyecto de fans, sin afiliación con One Pace, Toei Animation ni Shueisha. " +
-                    "No aloja videos: reproduce los archivos públicos que One Pace enlaza en onepace.net. " +
-                    "No usa cuentas, anuncios ni rastreo.",
+                tr(R.string.about_text),
                 style = MaterialTheme.typography.bodySmall, color = Tokens.textSoft,
             )
-            ActionRow(null, "Visitar onepace.net") { context.openInBrowser("https://onepace.net/es-419") }
+            ActionRow(null, tr(R.string.visit_site)) { context.openInBrowser(OnePaceLinks.home(ui.edition)) }
             Text(
-                "Versión ${BuildConfig.VERSION_NAME} · Tipografías Inter y Space Grotesk (SIL Open Font License)",
+                tr(R.string.version, BuildConfig.VERSION_NAME),
                 style = MaterialTheme.typography.labelSmall, color = Tokens.textMuted,
             )
         } }
@@ -194,12 +201,12 @@ fun SettingsScreen(ui: UiState, vm: AppViewModel, contentPadding: PaddingValues,
     if (confirmReset) {
         AlertDialog(
             onDismissRequest = { confirmReset = false },
-            title = { Text("¿Borrar todo el progreso?") },
-            text = { Text("Se perderán los episodios vistos y los minutos guardados. Si no tienes un respaldo, no se puede deshacer.") },
+            title = { Text(tr(R.string.reset_title)) },
+            text = { Text(tr(R.string.reset_text)) },
             confirmButton = {
-                TextButton(onClick = { confirmReset = false; vm.resetAll() }) { Text("Borrar", color = Tokens.error) }
+                TextButton(onClick = { confirmReset = false; vm.resetAll() }) { Text(tr(R.string.delete), color = Tokens.error) }
             },
-            dismissButton = { TextButton(onClick = { confirmReset = false }) { Text("Cancelar") } },
+            dismissButton = { TextButton(onClick = { confirmReset = false }) { Text(tr(R.string.cancel)) } },
             containerColor = Tokens.surface,
         )
     }

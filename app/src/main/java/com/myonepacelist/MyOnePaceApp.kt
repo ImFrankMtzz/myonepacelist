@@ -1,5 +1,12 @@
 package com.myonepacelist
 
+import com.myonepacelist.data.catalog.Edition
+import com.myonepacelist.i18n.localized
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.stateIn
+import androidx.annotation.StringRes
+import java.util.Locale
 import android.app.Application
 import android.content.Context
 import coil3.ImageLoader
@@ -33,6 +40,11 @@ class AppContainer(app: Application) {
     val videos = VideoResolver(http, "MyOnePaceList/${BuildConfig.VERSION_NAME} (Android)")
     val catalog = CatalogRepository(app, http, BuildConfig.CATALOG_URL)
     val state = StateStore(app)
+
+    /** The language in use, for texts outside Compose. */
+    val edition: StateFlow<Edition> = state.state.map { it.edition() }.stateIn(scope, SharingStarted.Eagerly, Edition.forPhone(Locale.getDefault().language))
+    private val texts = app
+    fun text(@StringRes id: Int, vararg args: Any): String = texts.localized(edition.value).getString(id, *args)
 }
 
 class MyOnePaceApp : Application(), SingletonImageLoader.Factory {

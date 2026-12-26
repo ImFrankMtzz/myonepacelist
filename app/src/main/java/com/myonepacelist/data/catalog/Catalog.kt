@@ -1,5 +1,6 @@
 package com.myonepacelist.data.catalog
 
+import kotlinx.serialization.Transient
 import com.myonepacelist.domain.qualityOrder
 import kotlinx.serialization.Serializable
 import java.net.URLEncoder
@@ -35,6 +36,7 @@ data class Catalog(
 data class Arc(
     val slug: String,
     val title: String,
+    val titleEn: String? = null,
     val description: String = "",
     val special: Boolean = false,
     val unfinished: Boolean = false,
@@ -67,6 +69,11 @@ data class Episode(
     val extended: Extended? = null,
     /** Languages ("sub", "dub") whose current file is reached through One Pace's /go/ link instead of a saved id. */
     val go: List<String> = emptyList(),
+    /** Official English title and the versions ("sub", "dub") One Pace offers in English. */
+    val en: English? = null,
+    /** Which language this copy is seen in, and whether it can be watched in the other one: see [forEdition]. */
+    @Transient val edition: Edition = Edition.ES,
+    @Transient val elsewhere: Boolean = false,
 ) {
     /** "01", "02", "01.5"… as shown on onepace.net. */
     val number: String
@@ -83,7 +90,7 @@ data class Episode(
 
     fun usesOfficialLink(language: Language) = language.key in go
     fun available(language: Language) = files(language) != null || usesOfficialLink(language)
-    val hasSpanish: Boolean get() = Language.entries.any { available(it) }
+    val playable: Boolean get() = Language.entries.any { available(it) }
 
     /** Selectable qualities. With an official link they aren't known in advance, so all of them can be tried. */
     fun qualities(language: Language): Set<String> =
@@ -108,6 +115,9 @@ data class Episode(
 }
 
 @Serializable
+data class English(val title: String, val go: List<String> = emptyList())
+
+@Serializable
 data class Extended(val sub: Map<String, String>? = null, val dub: Map<String, String>? = null)
 
 @Serializable
@@ -124,16 +134,17 @@ object OnePaceLinks {
         "$BASE/_next/image?url=${URLEncoder.encode(it, "UTF-8")}&w=$width&q=75"
     }
 
-    fun episodePage(id: String) = "$BASE/es-419/watch#$id"
+    fun episodePage(ep: Episode) = "$BASE/${ep.edition.key}/watch#${ep.id}"
+    fun home(edition: Edition) = "$BASE/${edition.key}"
     /** One Pace's own link to a file; it redirects to Pixeldrain. */
-    fun officialLink(id: String, language: Language, quality: Quality) =
-        "$BASE/go/$id?lang=es-419&type=${language.key}&res=${quality.key}"
+    fun officialLink(ep: Episode, language: Language, quality: Quality) =
+        "$BASE/go/${ep.id}?lang=${ep.edition.key}&type=${language.key}&res=${quality.key}"
 
     /** Page to open in the browser for an episode, best option first. */
     fun webPage(ep: Episode, language: Language?, quality: Quality): String = when {
-        language == null -> episodePage(ep.id)
-        ep.usesOfficialLink(language) -> officialLink(ep.id, language, quality)
-        else -> ep.fileId(language, quality)?.let(::pixeldrainViewer) ?: episodePage(ep.id)
+        language == null -> episodePage(ep)
+        ep.usesOfficialLink(language) -> officialLink(ep, language, quality)
+        else -> ep.fileId(language, quality)?.let(::pixeldrainViewer) ?: episodePage(ep)
     }
 
     fun pixeldrainStream(fileId: String) = "https://pixeldrain.net/api/file/$fileId"

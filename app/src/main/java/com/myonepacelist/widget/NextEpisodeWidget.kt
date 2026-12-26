@@ -1,5 +1,7 @@
 package com.myonepacelist.widget
 
+import com.myonepacelist.i18n.localized
+import com.myonepacelist.data.catalog.forEdition
 import android.content.Context
 import android.graphics.Bitmap
 import coil3.imageLoader
@@ -71,8 +73,10 @@ class NextEpisodeWidget : GlanceAppWidget() {
         // Read state inside the composition: code before provideContent only runs when the
         // widget session starts, so anything computed there would go stale on later updates.
         provideContent {
-            val catalog = c.catalog.catalog.collectAsState().value ?: initialCatalog
             val state = c.state.state.collectAsState(initialState).value
+            val edition = state.edition()
+            val texts = context.localized(edition)
+            val catalog = (c.catalog.catalog.collectAsState().value ?: initialCatalog).forEdition(edition)
             val next = if (state.onboarded) nextEpisode(catalog, state.progress) else null
             val arc = next?.let { catalog.arc(it.arc) }
             val ap = arc?.let { arcProgress(it, state.progress) }
@@ -80,19 +84,20 @@ class NextEpisodeWidget : GlanceAppWidget() {
             val intent = when {
                 next == null -> context.packageManager.getLaunchIntentForPackage(context.packageName)!!
                 lang == null -> MainActivity.episodeIntent(context, next.id)
-                else -> PlayLauncherActivity.intent(context, next.id, lang, state.settings.quality)
+                else -> PlayLauncherActivity.intent(context, next.id, lang, state.settings.quality, edition)
             }
             val backdrop = produceState<Bitmap?>(null, arc?.image) { value = loadBackdrop(context, arc?.image) }.value
             Content(
                 backdrop = backdrop,
-                title = next?.title ?: if (state.onboarded) "¡Viste todo!" else "MyOnePaceList",
+                title = next?.title ?: if (state.onboarded) texts.getString(R.string.widget_done) else "MyOnePaceList",
                 subtitle = when {
                     next != null -> "${arc?.title} · ${next.number}"
-                    state.onboarded -> "Te avisaremos del próximo episodio"
-                    else -> "Toca para empezar"
+                    state.onboarded -> texts.getString(R.string.widget_done_text)
+                    else -> texts.getString(R.string.widget_start)
                 },
                 fraction = ap?.fraction ?: 0f,
                 progressLabel = ap?.let { "${it.watched}/${it.total}" },
+                texts = texts,
                 onClick = actionStartActivity(intent),
             )
         }
@@ -116,6 +121,7 @@ class NextEpisodeWidget : GlanceAppWidget() {
         subtitle: String,
         fraction: Float,
         progressLabel: String?,
+        texts: Context,
         onClick: androidx.glance.action.Action,
     ) {
         val wide = LocalSize.current.width >= 250.dp
@@ -124,16 +130,16 @@ class NextEpisodeWidget : GlanceAppWidget() {
                 Image(ImageProvider(backdrop), contentDescription = null, modifier = GlanceModifier.fillMaxSize(), contentScale = ContentScale.Crop)
                 Image(ImageProvider(R.drawable.widget_scrim), contentDescription = null, modifier = GlanceModifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
             }
-            Body(title, subtitle, fraction, progressLabel, wide, onImage = backdrop != null)
+            Body(title, subtitle, fraction, progressLabel, texts, wide, onImage = backdrop != null)
         }
     }
 
     @Composable
-    private fun Body(title: String, subtitle: String, fraction: Float, progressLabel: String?, wide: Boolean, onImage: Boolean) {
+    private fun Body(title: String, subtitle: String, fraction: Float, progressLabel: String?, texts: Context, wide: Boolean, onImage: Boolean) {
         val meta = if (onImage) Soft else Muted
         Column(GlanceModifier.fillMaxSize().padding(16.dp)) {
             Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("SIGUIENTE", style = TextStyle(color = Accent, fontSize = 11.sp, fontWeight = FontWeight.Bold), modifier = GlanceModifier.defaultWeight())
+                Text(texts.getString(R.string.next_caps), style = TextStyle(color = Accent, fontSize = 11.sp, fontWeight = FontWeight.Bold), modifier = GlanceModifier.defaultWeight())
                 if (progressLabel != null) Text(progressLabel, style = TextStyle(color = meta, fontSize = 11.sp, fontWeight = FontWeight.Medium))
             }
             Spacer(GlanceModifier.height(6.dp))
@@ -145,7 +151,7 @@ class NextEpisodeWidget : GlanceAppWidget() {
                 if (wide) {
                     Spacer(GlanceModifier.width(12.dp))
                     Box(GlanceModifier.size(48.dp).background(Accent).cornerRadius(24.dp), contentAlignment = Alignment.Center) {
-                        Image(ImageProvider(R.drawable.ic_widget_play), contentDescription = "Reproducir", modifier = GlanceModifier.size(24.dp))
+                        Image(ImageProvider(R.drawable.ic_widget_play), contentDescription = texts.getString(R.string.play), modifier = GlanceModifier.size(24.dp))
                     }
                 }
             }

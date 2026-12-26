@@ -21,6 +21,10 @@ data class Backup(
     }
 }
 
+enum class BackupError { TOO_BIG, INVALID, OTHER_APP, NEWER, TOO_MANY }
+
+class BackupException(val reason: BackupError, cause: Throwable? = null) : IllegalArgumentException(reason.name, cause)
+
 object BackupCodec {
     private val json = Json { prettyPrint = true; ignoreUnknownKeys = true; encodeDefaults = true }
 
@@ -38,12 +42,12 @@ object BackupCodec {
      * positions are clamped.
      */
     fun decode(text: String): Backup {
-        require(text.length <= MAX_CHARS) { "El archivo es demasiado grande para ser un respaldo" }
+        if (text.length > MAX_CHARS) throw BackupException(BackupError.TOO_BIG)
         val b = runCatching { json.decodeFromString(Backup.serializer(), text) }
-            .getOrElse { throw IllegalArgumentException("El archivo no es un respaldo válido", it) }
-        require(b.app == Backup.APP_ID) { "El archivo no es un respaldo de MyOnePaceList" }
-        require(b.schema <= Backup.SCHEMA) { "Respaldo de una versión más nueva de la app" }
-        require(b.progress.size <= MAX_ENTRIES) { "El respaldo tiene demasiadas entradas" }
+            .getOrElse { throw BackupException(BackupError.INVALID, it) }
+        if (b.app != Backup.APP_ID) throw BackupException(BackupError.OTHER_APP)
+        if (b.schema > Backup.SCHEMA) throw BackupException(BackupError.NEWER)
+        if (b.progress.size > MAX_ENTRIES) throw BackupException(BackupError.TOO_MANY)
         val progress = b.progress
             .filterKeys { CatalogGuard.isSlug(it) }
             .mapValues { (_, p) ->
