@@ -172,4 +172,8 @@
     <string name="notif_many">%1$d episodios nuevos de One Pace</string>
     <string name="notif_dub_one">Ya hay doblaje latino: %1$s</string>
     <string name="notif_dub_many">Doblaje latino nuevo en %1$d episodios</string>
+    <string name="dub_spanish">Doblaje latino</string>
+    <string name="sub_spanish">Subtítulos en español</string>
+    <string name="dub_english">Doblaje en inglés</string>
+    <string name="sub_english">Subtítulos en inglés</string>
 </resources>

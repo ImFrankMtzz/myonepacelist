@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.myonepacelist.data.catalog.Episode
+import com.myonepacelist.data.catalog.Edition
 import com.myonepacelist.data.catalog.Language
 import com.myonepacelist.data.catalog.OnePaceLinks
 import com.myonepacelist.ui.theme.SpaceGrotesk
@@ -254,6 +255,15 @@ fun formatClock(ms: Long): String {
     val sec = s % 60
     return if (h > 0) "%d:%02d:%02d".format(h, m, sec) else "%d:%02d".format(m, sec)
 }
+
+/** Names the version really playing, which may be in the other language than the menus. */
+@Composable
+fun versionLabel(edition: Edition, language: Language): String = tr(
+    when (edition) {
+        Edition.ES -> if (language == Language.DUB) R.string.dub_spanish else R.string.sub_spanish
+        Edition.EN -> if (language == Language.DUB) R.string.dub_english else R.string.sub_english
+    },
+)
 
 /** Offers the other language when an episode isn't out in the chosen one. Never switches on its own. */
 @Composable

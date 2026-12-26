@@ -60,7 +60,8 @@ Los commits usan el correo noreply de GitHub del usuario (el Gmail se reescribi�
 - Cobertura: inglés 478 de 479 episodios (falta Post-Enies Lobby 06); español 409.
 - El lector ahora crea arcos nuevos (One Pace ya prepara **Elbaph**).
 - Verificado: enlaces `lang=en` (sub y dub) llegan a archivos `[En Sub]`/`[En Dub]`; 45 pruebas de la app, 13 del lector, lint 0 errores, debug y release compilan.
-- **Falta:** probar en el Pixel (cambio de idioma, episodio en inglés con sub y dub, Egghead 23 desde español, widget, textos cortados en ambos temas); fusionar y publicar v0.3.0 con el sí del usuario.
+- Probado en el Pixel (2026-12-26): español igual que antes; cambio a inglés inmediato y con el mismo avance; doblaje y subtítulos en inglés a 1080p; Egghead 23 desde español con "Ver en inglés"; tema oscuro. Se corrigió la etiqueta del reproductor, que decía "Doblaje latino" en un video en inglés. Sin ver a simple vista: widget y notificación en inglés.
+- **Falta:** fusionar y publicar v0.3.0 con el sí del usuario.
 
 ## Pendiente (lo hace el usuario)
 

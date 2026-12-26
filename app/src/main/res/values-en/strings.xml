@@ -171,4 +171,8 @@
     <string name="notif_many">%1$d new One Pace episodes</string>
     <string name="notif_dub_one">Now dubbed in English: %1$s</string>
     <string name="notif_dub_many">New English dub for %1$d episodes</string>
+    <string name="dub_spanish">Latin Spanish dub</string>
+    <string name="sub_spanish">Spanish subtitles</string>
+    <string name="dub_english">English dub</string>
+    <string name="sub_english">English subtitles</string>
 </resources>

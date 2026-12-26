@@ -65,7 +65,8 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import com.myonepacelist.ui.components.formatClock
-import com.myonepacelist.ui.components.label
+import com.myonepacelist.data.catalog.Edition
+import com.myonepacelist.ui.components.versionLabel
 import com.myonepacelist.ui.theme.SpaceGrotesk
 import com.myonepacelist.ui.theme.Tokens
 import kotlinx.coroutines.delay
@@ -134,7 +135,7 @@ fun PlayerScreen(vm: PlayerViewModel, onClose: () -> Unit, onOpenBrowser: (Strin
                         Text(tr(R.string.arc_episode, ui.arcTitle, ui.episode?.number.orEmpty()), color = Color(0xFFC4CBD5), style = MaterialTheme.typography.bodySmall)
                     }
                     Text(
-                        "${ui.language.label} · ${ui.quality.key}p",
+                        "${versionLabel(ui.episode?.edition ?: Edition.ES, ui.language)} · ${ui.quality.key}p",
                         Modifier.clip(RoundedCornerShape(50)).background(Scrim).padding(horizontal = 12.dp, vertical = 8.dp),
                         color = OnVideo, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold,
                     )
