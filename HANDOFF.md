@@ -45,16 +45,14 @@ Los commits usan el correo noreply de GitHub del usuario (el Gmail se reescribi�
 - **Ajustes del repo:** descripción y 7 *topics*; wiki apagada; escaneo de secretos y su bloqueo activos; alertas de Dependabot y actualizaciones de seguridad activas; reporte privado de vulnerabilidades activo; `main` protegida solo contra *force push* y borrado (sin exigir PR, para que la tarea de la PC suba directo; si alguna vez hay que reescribir historia, hay que relajar esa regla un momento). Archivos: `SECURITY.md`, `.github/dependabot.yml` (semanal, Gradle y Actions, menores/parches agrupados), plantilla de issue y `config.yml`.
 - **Dependabot (2026-12-26):** PR #7 (Actions) con CI en verde; PR #9 (Gradle, 9 librerías) **falla** en `checkDebugAarMetadata`: Compose 1.13.1 y Coil 3.7.0 piden herramientas más nuevas. Ninguno fusionado. Sin alertas de seguridad abiertas.
 
-## Catálogo automático: ROTO desde el 2026-12-06 (cambió el sitio, no la PC)
+## Catálogo automático: nuevo sistema por RSS (rama `catalogo-rss`, v0.2.0)
 
-- **Síntoma:** `local-sync.ps1` falla a diario con "Generar el catalogo (onepace.net no respondio bien?)". Ese mensaje engaña: el sitio responde 200. El error real es `suspicious file id undefined in romance-dawn-01`.
-- **Causa:** One Pace quitó los IDs de Pixeldrain de la página. Cada `items[]` pasó de `{id, resolution}` a `{href: "/go/<episodio>?lang=es-419&type=sub|dub&res=720", resolution}`; ese enlace redirige (302) a `pixeldrain.net/u/<id>`. La validación hizo su trabajo: no se publicó nada malo.
-- **Impacto:** el último catálogo bueno es del 2026-11-26 (478 episodios) y los IDs probados siguen sirviendo video. La app funciona, pero no recibe episodios nuevos (falta p. ej. Fishman Island 04, del 26 de diciembre).
-- **Antes de romperse funcionó:** publicó 3 cambios reales (9, 16 y 26 de noviembre), así que el camino commit+push quedó comprobado.
-- **`robots.txt` de onepace.net prohíbe a los programas automáticos `/go/`, `/api/` y `/<idioma>/watch`** (incluye `/es-419/watch`). Por eso NO se debe "arreglar" recorriendo los ~720 enlaces `/go/`, ni mover el lector a otra nube o proxy.
-- **Fuente permitida:** `https://onepace.net/en/releases/rss.xml` (~2 MB, 606 lanzamientos). Trae fecha, arco y número, slug (`/go/fishman-island-04?crc32=…`), capítulos y pistas de subtítulos (`es-LatAm`) y audio. No trae IDs de Pixeldrain. El Google Doc oficial de enlaces solo es en inglés.
-- **Propuesta (pendiente del sí del usuario), sin usar su PC:** (1) una GitHub Action lee el RSS y añade los episodios nuevos al catálogo; (2) la app, solo cuando el usuario toca reproducir y no hay ID guardado, abre el enlace `/go/` oficial y sigue la redirección a Pixeldrain. Requiere versión nueva de la app. Por comprobar: que el RSS no dé 403 a GitHub, y cómo saber si hay doblaje latino (el RSS no distingue bien el video en español).
-- **Tarea de Windows `MyOnePaceList catalogo`:** ya no sirve; quitarla con `Unregister-ScheduledTask -TaskName 'MyOnePaceList catalogo' -Confirm:$false` (la corre el usuario). El clon `%USERPROFILE%\myonepacelist-catalog-sync` se puede borrar después.
+- **Por qué:** el 2026-12-06 One Pace quitó los IDs de Pixeldrain de su página y puso enlaces `/go/…`. Además su `robots.txt` prohíbe a programas `/watch` y `/go/`. El lector viejo, `local-sync.ps1` y la tarea de Windows se eliminaron; **la PC ya no interviene**. Queda sin uso el clon `%USERPROFILE%\myonepacelist-catalog-sync` (se puede borrar).
+- **Ahora:** `catalog.yml` lee el RSS a diario y publica lo nuevo; la app abre el enlace oficial al tocar reproducir. Comprobado: GitHub lee el RSS (HTTP 200). El RSS coincidió con la página en 92 de 93 lanzamientos con subtítulos latinos y 6 de 6 con doblaje.
+- **Compatible con la v0.1.0:** ignora `go` y sigue usando el ID anterior; un episodio totalmente nuevo le aparecerá "sin español" hasta actualizar.
+- **Verificado:** 37 pruebas de la app, 10 del lector, lint 0 errores, debug y release compilan.
+- **Falta:** (1) probar en el teléfono Fishman Island 04 (enlace oficial, integrado y externo): que onepace.net responda bien a la app no está comprobado; (2) fusionar el PR y lanzar **Catálogo** a mano una vez; (3) publicar v0.2.0 (tag) con confirmación.
+- **Límite conocido:** el RSS no avisa cuando se añade español (sobre todo doblaje) a un lanzamiento ya publicado. Solución de fondo: una fuente oficial, pidiéndola a One Pace.
 
 ## Pendiente (lo hace el usuario)
 

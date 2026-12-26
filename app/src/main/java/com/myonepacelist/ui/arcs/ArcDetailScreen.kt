@@ -50,6 +50,7 @@ import com.myonepacelist.data.progress.WatchStatus
 import com.myonepacelist.domain.arcProgress
 import com.myonepacelist.domain.formatMinutes
 import com.myonepacelist.ui.UiState
+import com.myonepacelist.ui.components.durationLabel
 import com.myonepacelist.ui.components.ProgressBar
 import com.myonepacelist.ui.components.Tag
 import com.myonepacelist.ui.components.Thumb
@@ -165,7 +166,7 @@ private fun EpisodeRow(ep: Episode, ui: UiState, onOpen: () -> Unit, onToggle: (
             }
             val meta = listOfNotNull(
                 if (inProgress && p!!.positionMs > 0) "Quedaste en ${formatClock(p.positionMs)}" else null,
-                "${ep.durationMin} min",
+                ep.durationLabel(),
                 ep.availabilityLabel(),
             ).joinToString(" · ")
             Text(meta, style = MaterialTheme.typography.labelSmall, color = Tokens.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)

@@ -2,7 +2,7 @@
   "name": "myonepacelist-catalog",
   "private": true,
   "type": "module",
-  "description": "Builds MyOnePaceList's catalog.json from onepace.net",
+  "description": "Updates MyOnePaceList's catalog.json from One Pace's release feed",
   "engines": { "node": ">=20" },
   "scripts": {
     "test": "node --test",

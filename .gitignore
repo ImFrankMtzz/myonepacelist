@@ -17,7 +17,6 @@ captures/
 
 # Node
 node_modules/
-local-sync.log
 
 Thumbs.db
 .vscode/

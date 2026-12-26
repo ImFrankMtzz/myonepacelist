@@ -1,5 +1,6 @@
 package com.myonepacelist.data.catalog
 
+import com.myonepacelist.domain.qualityOrder
 import kotlinx.serialization.Serializable
 import java.net.URLEncoder
 
@@ -44,7 +45,7 @@ data class Arc(
     val unreleased: Int = 0,
     val episodes: List<Episode> = emptyList(),
 ) {
-    val hasDub: Boolean get() = episodes.any { it.dub != null }
+    val hasDub: Boolean get() = episodes.any { it.available(Language.DUB) }
 }
 
 @Serializable
@@ -64,6 +65,8 @@ data class Episode(
     val sub: Map<String, String>? = null,
     val dub: Map<String, String>? = null,
     val extended: Extended? = null,
+    /** Languages ("sub", "dub") whose current file is reached through One Pace's /go/ link instead of a saved id. */
+    val go: List<String> = emptyList(),
 ) {
     /** "01", "02", "01.5"… as shown on onepace.net. */
     val number: String
@@ -78,19 +81,26 @@ data class Episode(
         Language.SUB -> sub
     }
 
-    fun available(language: Language) = files(language) != null
-    val hasSpanish: Boolean get() = sub != null || dub != null
+    fun usesOfficialLink(language: Language) = language.key in go
+    fun available(language: Language) = files(language) != null || usesOfficialLink(language)
+    val hasSpanish: Boolean get() = Language.entries.any { available(it) }
 
-    /** The quality that will actually play: [quality] if available, else the closest one (ties go lower). */
-    fun resolveQuality(language: Language, quality: Quality): Quality {
+    /** Selectable qualities. With an official link they aren't known in advance, so all of them can be tried. */
+    fun qualities(language: Language): Set<String> =
+        if (usesOfficialLink(language)) Quality.entries.map { it.key }.toSet() else files(language)?.keys.orEmpty()
+
+    /** The quality to show and request: [quality] if available, else the closest one (ties go lower). */
+    fun resolveQuality(language: Language, quality: Quality): Quality =
+        if (usesOfficialLink(language)) quality else savedQuality(language, quality)
+
+    /** Closest quality among the files whose id is saved in the catalog. */
+    fun savedQuality(language: Language, quality: Quality): Quality {
         val f = files(language) ?: return quality
-        return Quality.entries
-            .sortedWith(compareBy({ kotlin.math.abs(it.ordinal - quality.ordinal) }, { it.ordinal }))
-            .firstOrNull { f.containsKey(it.key) } ?: quality
+        return qualityOrder(quality).firstOrNull { f.containsKey(it.key) } ?: quality
     }
 
     /** Pixeldrain id for the wanted quality, falling back to the closest one available. */
-    fun fileId(language: Language, quality: Quality): String? = files(language)?.get(resolveQuality(language, quality).key)
+    fun fileId(language: Language, quality: Quality): String? = files(language)?.get(savedQuality(language, quality).key)
 
     /** The first language available, preferring [preferred]. */
     fun resolveLanguage(preferred: Language): Language? =
@@ -101,7 +111,7 @@ data class Episode(
 data class Extended(val sub: Map<String, String>? = null, val dub: Map<String, String>? = null)
 
 @Serializable
-enum class Language { DUB, SUB }
+enum class Language(val key: String) { DUB("dub"), SUB("sub") }
 
 @Serializable
 enum class Quality(val key: String) { Q480("480"), Q720("720"), Q1080("1080") }
@@ -115,6 +125,17 @@ object OnePaceLinks {
     }
 
     fun episodePage(id: String) = "$BASE/es-419/watch#$id"
+    /** One Pace's own link to a file; it redirects to Pixeldrain. */
+    fun officialLink(id: String, language: Language, quality: Quality) =
+        "$BASE/go/$id?lang=es-419&type=${language.key}&res=${quality.key}"
+
+    /** Page to open in the browser for an episode, best option first. */
+    fun webPage(ep: Episode, language: Language?, quality: Quality): String = when {
+        language == null -> episodePage(ep.id)
+        ep.usesOfficialLink(language) -> officialLink(ep.id, language, quality)
+        else -> ep.fileId(language, quality)?.let(::pixeldrainViewer) ?: episodePage(ep.id)
+    }
+
     fun pixeldrainStream(fileId: String) = "https://pixeldrain.net/api/file/$fileId"
     fun pixeldrainViewer(fileId: String) = "https://pixeldrain.net/u/$fileId"
 }

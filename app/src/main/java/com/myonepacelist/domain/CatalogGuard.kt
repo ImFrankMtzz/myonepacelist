@@ -28,7 +28,7 @@ object CatalogGuard {
     private fun episode(e: Episode, arcSlug: String): Episode? {
         if (!isSlug(e.id) || e.arc != arcSlug) return null
         val ext = e.extended?.let { Extended(files(it.sub), files(it.dub)) }?.takeIf { it.sub != null || it.dub != null }
-        return e.copy(sub = files(e.sub), dub = files(e.dub), extended = ext, image = image(e.image))
+        return e.copy(sub = files(e.sub), dub = files(e.dub), extended = ext, image = image(e.image), go = e.go.filter { it in GO })
     }
 
     /** Returns a catalog with every unsafe value removed (or the arc/episode that carried it). */
@@ -40,5 +40,6 @@ object CatalogGuard {
         return c.copy(arcs = arcs)
     }
 
+    private val GO = setOf("sub", "dub")
     private val RESOLUTIONS = setOf("480", "720", "1080")
 }

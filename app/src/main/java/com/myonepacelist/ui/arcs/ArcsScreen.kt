@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.myonepacelist.data.catalog.Arc
+import com.myonepacelist.data.catalog.Language
 import com.myonepacelist.domain.arcProgress
 import com.myonepacelist.domain.nextEpisode
 import com.myonepacelist.ui.UiState
@@ -113,7 +114,7 @@ fun ArcsScreen(ui: UiState, contentPadding: PaddingValues, onOpenArc: (String) -
 @Composable
 private fun ArcRow(arc: Arc, ui: UiState, current: Boolean, onClick: () -> Unit) {
     val ap = arcProgress(arc, ui.progress)
-    val dubCount = arc.episodes.count { it.dub != null }
+    val dubCount = arc.episodes.count { it.available(Language.DUB) }
     val meta = when {
         current -> "En curso"
         ap.complete -> "Completado"
@@ -123,7 +124,7 @@ private fun ArcRow(arc: Arc, ui: UiState, current: Boolean, onClick: () -> Unit)
         arc.episodes.isEmpty() -> "Próximamente"
         dubCount == arc.episodes.size -> "Doblaje latino"
         dubCount > 0 -> "Doblaje en $dubCount de ${arc.episodes.size}"
-        arc.episodes.any { it.sub != null } -> "Solo subtítulos"
+        arc.episodes.any { it.available(Language.SUB) } -> "Solo subtítulos"
         else -> "Sin español aún"
     }
     Row(

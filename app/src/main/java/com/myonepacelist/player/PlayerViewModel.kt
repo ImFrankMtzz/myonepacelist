@@ -33,6 +33,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import java.io.IOException
 
 data class PlayerUi(
     val episode: Episode? = null,
@@ -124,11 +125,16 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
         })
     }
 
+    private var loadJob: Job? = null
+    private var lastLoad: (() -> Unit)? = null
+
     fun load(episodeId: String, language: Language, quality: Quality, allowData: Boolean = this.allowData) {
         if (loaded && _ui.value.episode?.id == episodeId) return
         loaded = true
         this.allowData = allowData
-        viewModelScope.launch {
+        lastLoad = { loaded = false; load(episodeId, language, quality) }
+        loadJob?.cancel()
+        loadJob = viewModelScope.launch {
             val catalog = c.catalog.load()
             val ep = catalog.episode(episodeId) ?: run {
                 _ui.update { it.copy(error = "Episodio no encontrado") }
@@ -138,7 +144,16 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
                 _ui.update { it.copy(episode = ep, error = "Este episodio aún no está en español.", fallbackUrl = OnePaceLinks.episodePage(ep.id)) }
                 return@launch
             }
-            val fileId = ep.fileId(lang, quality)!!
+            val video = try {
+                c.videos.resolve(ep, lang, quality)
+            } catch (_: IOException) {
+                failBeforePlaying(ep, lang, quality, "Sin conexión. Revisa tu internet e inténtalo de nuevo.")
+                return@launch
+            } ?: run {
+                failBeforePlaying(ep, lang, quality, "One Pace aún no tiene lista esta versión en español. Prueba más tarde.")
+                return@launch
+            }
+            val fileId = video.fileId
             val saved = c.state.current().progress[ep.id]
             val resumeAt = saved?.takeIf {
                 it.status == WatchStatus.IN_PROGRESS && it.positionMs > 10_000 &&
@@ -148,7 +163,7 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
                 episode = ep,
                 arcTitle = catalog.arc(ep.arc)?.title.orEmpty(),
                 language = lang,
-                quality = ep.resolveQuality(lang, quality),
+                quality = video.quality,
                 resumedFromMs = resumeAt,
                 next = catalog.next(ep.id),
                 fallbackUrl = OnePaceLinks.pixeldrainViewer(fileId),
@@ -163,6 +178,17 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
             if (mustPauseForData()) _ui.update { it.copy(pausedForData = true) } else player.play()
             startTicker()
         }
+    }
+
+    /** The new episode never started: stop the previous one so its progress isn't mixed with this one's. */
+    private fun failBeforePlaying(ep: Episode, lang: Language, quality: Quality, message: String) {
+        persist()
+        player.stop()
+        player.clearMediaItems()
+        _ui.value = PlayerUi(
+            episode = ep, language = lang, quality = quality, buffering = false,
+            error = message, fallbackUrl = OnePaceLinks.webPage(ep, lang, quality),
+        )
     }
 
     private fun startTicker() {
@@ -253,6 +279,11 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
     fun dismissResume() = _ui.update { it.copy(resumedFromMs = null) }
 
     fun retry() {
+        if (player.mediaItemCount == 0) {
+            _ui.update { it.copy(error = null, buffering = true) }
+            lastLoad?.invoke()
+            return
+        }
         _ui.update { it.copy(error = null, buffering = true) }
         player.prepare()
         player.play()

@@ -53,11 +53,14 @@ val Language.label: String
 
 /** "Doblaje y subtítulos" / "Solo subtítulos" / "Sin versión en español aún" */
 fun Episode.availabilityLabel(): String = when {
-    dub != null && sub != null -> "Doblaje y subtítulos"
-    dub != null -> "Solo doblaje"
-    sub != null -> "Solo subtítulos"
+    available(Language.DUB) && available(Language.SUB) -> "Doblaje y subtítulos"
+    available(Language.DUB) -> "Solo doblaje"
+    available(Language.SUB) -> "Solo subtítulos"
     else -> "Sin versión en español aún"
 }
+
+/** "24 min", or null for new episodes: the release feed doesn't say how long they are. */
+fun Episode.durationLabel(): String? = durationMin.takeIf { it > 0 }?.let { "$it min" }
 
 /** iOS-style segmented control built from accessible radio buttons. */
 @Composable

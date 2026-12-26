@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "9b95440a3f3f4a98",
- "generatedAt": "2026-11-27T00:05:13.118Z",
- "source": "https://onepace.net/es-419/watch",
+ "version": "32679c7a79ad13f2",
+ "generatedAt": "2026-12-26T18:23:29.959Z",
+ "source": "https://onepace.net/en/releases/rss.xml",
  "arcs": [
   {
    "slug": "romance-dawn",
@@ -5143,7 +5143,7 @@
      "title": "¡Llegada a Colina Coral! ¡La hemorragia nasal y la predicción devastadora!",
      "description": "Las sirenas de Isla Gyojin dan una cálida bienvenida a los Sombrero de Paja, ¡pero Sanji sufre una emergencia médica repentina! Luffy y compañía llevan a su anémico amigo al Mermaid Café para descansar, donde les presentan a su dueña adivina.",
      "special": false,
-     "toBeRedone": true,
+     "toBeRedone": false,
      "chapters": "609–610",
      "animeEpisodes": "528–529",
      "durationMin": 28,
@@ -5152,7 +5152,10 @@
       "720": "qzG7i4iR"
      },
      "dub": null,
-     "extended": null
+     "extended": null,
+     "go": [
+      "sub"
+     ]
     },
     {
      "id": "fishman-island-05",
@@ -8934,7 +8937,7 @@
    "animeEpisodes": "1086–1155",
    "durationMin": 658,
    "image": "/_next/static/media/50-backdrop-One_Pace1060-1061_Egghead_03_1080p979285FE.mkv_snapshot_24.05.360.0-rj4896y662e.jpg",
-   "unreleased": 16,
+   "unreleased": 15,
    "episodes": [
     {
      "id": "egghead-01",
@@ -9284,6 +9287,22 @@
      "animeEpisodes": "1129–1130",
      "durationMin": 33,
      "image": "/_next/static/media/50-still.1gespfkuhwoso.jpg",
+     "sub": null,
+     "dub": null,
+     "extended": null
+    },
+    {
+     "id": "egghead-23",
+     "arc": "egghead",
+     "part": 23,
+     "title": "Egghead 23",
+     "description": "",
+     "special": false,
+     "toBeRedone": false,
+     "chapters": "1097–1098",
+     "animeEpisodes": "1131–1132",
+     "durationMin": 0,
+     "image": null,
      "sub": null,
      "dub": null,
      "extended": null

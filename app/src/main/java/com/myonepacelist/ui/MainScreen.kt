@@ -111,8 +111,7 @@ private fun AppScaffold(ui: UiState, vm: AppViewModel, openEpisode: Flow<String>
         context.playEpisode(ep.id, lang, q)
     }
     val openWeb: (Episode, Language?) -> Unit = { ep, lang ->
-        val file = lang?.let { ep.fileId(it, ui.settings.quality) }
-        context.openInBrowser(if (file != null) OnePaceLinks.pixeldrainViewer(file) else OnePaceLinks.episodePage(ep.id))
+        context.openInBrowser(OnePaceLinks.webPage(ep, lang, ui.settings.quality))
     }
 
     Scaffold(

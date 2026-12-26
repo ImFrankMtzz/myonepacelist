@@ -128,7 +128,7 @@ data class CatalogDiff(val newEpisodes: List<Episode>, val newDubs: List<Episode
 /** What appeared in [new] compared with [old]: brand-new episodes and episodes that just got a Spanish dub. */
 fun catalogDiff(old: Catalog, new: Catalog): CatalogDiff {
     val newEps = new.episodes.filter { old.episode(it.id) == null }
-    val newDubs = new.episodes.filter { ep -> ep.dub != null && old.episode(ep.id)?.let { it.dub == null } == true }
+    val newDubs = new.episodes.filter { ep -> ep.available(Language.DUB) && old.episode(ep.id)?.available(Language.DUB) == false }
     return CatalogDiff(newEps, newDubs)
 }
 
