@@ -1,6 +1,6 @@
 # HANDOFF — MyOnePaceList
 
-_Actualizado: 2026-11-03 (noche)._
+_Actualizado: 2026-12-26._
 
 ## Objetivo
 
@@ -43,18 +43,18 @@ Los commits usan el correo noreply de GitHub del usuario (el Gmail se reescribi�
 - **LinkedIn:** post publicado con 4 capturas (inicio, ajustes, reproductor, arcos) y el enlace al repo. Se rechazó la promoción de pago.
 - **README** con galería de capturas (`docs/screenshots/`).
 - **Ajustes del repo:** descripción y 7 *topics*; wiki apagada; escaneo de secretos y su bloqueo activos; alertas de Dependabot y actualizaciones de seguridad activas; reporte privado de vulnerabilidades activo; `main` protegida solo contra *force push* y borrado (sin exigir PR, para que la tarea de la PC suba directo; si alguna vez hay que reescribir historia, hay que relajar esa regla un momento). Archivos: `SECURITY.md`, `.github/dependabot.yml` (semanal, Gradle y Actions, menores/parches agrupados), plantilla de issue y `config.yml`.
-- **Dependabot PR #1** (abierto, **sin fusionar**): AGP 9.4.1→9.5.0 y Gradle 9.8.1→9.8.2, CI en verde. Es cambio de herramientas de compilación: revisarlo y decidir. Los cambios mayores (AGP, Kotlin) llegan aparte y pueden romper la compilación; CI es el filtro.
+- **Dependabot (2026-12-26):** PR #7 (Actions) con CI en verde; PR #9 (Gradle, 9 librerías) **falla** en `checkDebugAarMetadata`: Compose 1.13.1 y Coil 3.7.0 piden herramientas más nuevas. Ninguno fusionado. Sin alertas de seguridad abiertas.
 
-## Catálogo automático
+## Catálogo automático: ROTO desde el 2026-12-06 (cambió el sitio, no la PC)
 
-`onepace.net/es-419/watch` responde **HTTP 403** a las IP de GitHub Actions (Cloudflare); desde la PC del usuario responde 200 con el mismo User-Agent. **No evadir la protección** (User-Agent de navegador, proxies…). Por eso no hay workflow de catálogo (se borró; se recupera del historial si One Pace algún día lo permite).
-
-- `tools/catalog/local-sync.ps1` corre en un clon dedicado (`%USERPROFILE%\myonepacelist-catalog-sync`, identidad git = correo noreply de GitHub, no el Gmail): `git pull --ff-only`, pruebas, `npm run sync`, y commit+push de `catalog.json` solo si cambió. Se detiene si hay otros cambios sin guardar. Log en `local-sync.log` del clon. Si falla muestra un aviso de Windows (`Alert`); el camino de fallo se probó (log + código 1), pero no se pudo ver el globo (la sesión de Claude no es interactiva).
-- Tarea de Windows `MyOnePaceList catalogo` (creada por el usuario con `register-task.ps1`, carpeta temporal de la sesión): diaria a las 10:00, solo con sesión iniciada (`Interactive`, `Limited`, sin contraseña guardada), `StartWhenAvailable`, solo con red, límite 10 min. Probada: resultado `0`, "sin cambios" (38 arcos, 477 episodios). Quitarla: `Unregister-ScheduledTask -TaskName 'MyOnePaceList catalogo' -Confirm:$false`. Claude no puede crear tareas programadas (el modo automático lo bloquea): las crea el usuario.
-- **Sin ejercitar aún:** el camino commit+push con un cambio real (`git push --dry-run` sí autentica) y la descarga de un catálogo nuevo en la app (hoy remoto = incluido).
-- Solo funciona con la PC encendida y con sesión iniciada.
-- **Aviso de seguridad no resuelto:** la tarea ejecuta cada día el código que baja del repo (el script y `tools/catalog`, sin dependencias npm) con las credenciales de Git Credential Manager (probablemente con acceso a todos sus repos). Solo el usuario escribe en el repo, pero no se pudo verificar su 2FA (la API devolvió `null`). Mitigaciones: activar 2FA, una *deploy key* limitada a este repo, o correr el script a mano.
-- Su feed RSS (`/en/releases/rss.xml`) es de torrents y no sirve de reemplazo.
+- **Síntoma:** `local-sync.ps1` falla a diario con "Generar el catalogo (onepace.net no respondio bien?)". Ese mensaje engaña: el sitio responde 200. El error real es `suspicious file id undefined in romance-dawn-01`.
+- **Causa:** One Pace quitó los IDs de Pixeldrain de la página. Cada `items[]` pasó de `{id, resolution}` a `{href: "/go/<episodio>?lang=es-419&type=sub|dub&res=720", resolution}`; ese enlace redirige (302) a `pixeldrain.net/u/<id>`. La validación hizo su trabajo: no se publicó nada malo.
+- **Impacto:** el último catálogo bueno es del 2026-11-26 (478 episodios) y los IDs probados siguen sirviendo video. La app funciona, pero no recibe episodios nuevos (falta p. ej. Fishman Island 04, del 26 de diciembre).
+- **Antes de romperse funcionó:** publicó 3 cambios reales (9, 16 y 26 de noviembre), así que el camino commit+push quedó comprobado.
+- **`robots.txt` de onepace.net prohíbe a los programas automáticos `/go/`, `/api/` y `/<idioma>/watch`** (incluye `/es-419/watch`). Por eso NO se debe "arreglar" recorriendo los ~720 enlaces `/go/`, ni mover el lector a otra nube o proxy.
+- **Fuente permitida:** `https://onepace.net/en/releases/rss.xml` (~2 MB, 606 lanzamientos). Trae fecha, arco y número, slug (`/go/fishman-island-04?crc32=…`), capítulos y pistas de subtítulos (`es-LatAm`) y audio. No trae IDs de Pixeldrain. El Google Doc oficial de enlaces solo es en inglés.
+- **Propuesta (pendiente del sí del usuario), sin usar su PC:** (1) una GitHub Action lee el RSS y añade los episodios nuevos al catálogo; (2) la app, solo cuando el usuario toca reproducir y no hay ID guardado, abre el enlace `/go/` oficial y sigue la redirección a Pixeldrain. Requiere versión nueva de la app. Por comprobar: que el RSS no dé 403 a GitHub, y cómo saber si hay doblaje latino (el RSS no distingue bien el video en español).
+- **Tarea de Windows `MyOnePaceList catalogo`:** ya no sirve; quitarla con `Unregister-ScheduledTask -TaskName 'MyOnePaceList catalogo' -Confirm:$false` (la corre el usuario). El clon `%USERPROFILE%\myonepacelist-catalog-sync` se puede borrar después.
 
 ## Pendiente (lo hace el usuario)
 
