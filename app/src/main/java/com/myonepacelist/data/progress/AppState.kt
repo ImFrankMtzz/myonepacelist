@@ -1,5 +1,7 @@
 package com.myonepacelist.data.progress
 
+import com.myonepacelist.data.catalog.Edition
+import java.util.Locale
 import com.myonepacelist.data.catalog.Language
 import com.myonepacelist.data.catalog.Quality
 import kotlinx.serialization.Serializable
@@ -34,6 +36,8 @@ data class Settings(
     val externalPlayer: Boolean = false,
     /** Don't stream on mobile data (metered networks) without asking first. */
     val wifiOnly: Boolean = false,
+    /** Language chosen for menus, titles and videos; null until the user picks one. */
+    val edition: Edition? = null,
 )
 
 /** Everything the app persists. Lives in a single DataStore file (no account, no server). */
@@ -44,4 +48,8 @@ data class AppState(
     val settings: Settings = Settings(),
     /** Catalog version the user has already been notified about. */
     val knownCatalogVersion: String? = null,
-)
+) {
+    /** People who already used the app before English existed keep Spanish; new ones start with the phone's language. */
+    fun edition(phoneLanguage: String = Locale.getDefault().language): Edition =
+        settings.edition ?: if (onboarded) Edition.ES else Edition.forPhone(phoneLanguage)
+}

@@ -1,5 +1,7 @@
 package com.myonepacelist.ui.arcs
 
+import com.myonepacelist.R
+import com.myonepacelist.i18n.tr
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -86,15 +88,15 @@ fun ArcDetailScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     IconButton(onClick = onBack, modifier = Modifier.size(48.dp).clip(CircleShape).background(Tokens.bg.copy(alpha = 0.82f))) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Volver", tint = Tokens.text)
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = tr(R.string.back), tint = Tokens.text)
                     }
                     Box {
                         IconButton(onClick = { menu = true }, modifier = Modifier.size(48.dp).clip(CircleShape).background(Tokens.bg.copy(alpha = 0.82f))) {
-                            Icon(Icons.Rounded.MoreVert, contentDescription = "Opciones del arco", tint = Tokens.text)
+                            Icon(Icons.Rounded.MoreVert, contentDescription = tr(R.string.arc_options), tint = Tokens.text)
                         }
                         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                            DropdownMenuItem(text = { Text("Marcar arco como visto") }, onClick = { menu = false; onMarkArc(true) })
-                            DropdownMenuItem(text = { Text("Reiniciar progreso del arco") }, onClick = { menu = false; onMarkArc(false) })
+                            DropdownMenuItem(text = { Text(tr(R.string.mark_arc)) }, onClick = { menu = false; onMarkArc(true) })
+                            DropdownMenuItem(text = { Text(tr(R.string.reset_arc)) }, onClick = { menu = false; onMarkArc(false) })
                         }
                     }
                 }
@@ -107,17 +109,17 @@ fun ArcDetailScreen(
                     Text(arc.description, style = MaterialTheme.typography.bodyMedium, color = Tokens.textSoft)
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (arc.chapters.isNotBlank()) Tag("Cap. ${arc.chapters}")
+                    if (arc.chapters.isNotBlank()) Tag(tr(R.string.chapters, arc.chapters))
                     if (arc.animeEpisodes.isNotBlank()) Tag("Anime ${arc.animeEpisodes}")
                     if (arc.durationMin > 0) Tag(formatMinutes(arc.durationMin))
-                    if (arc.unfinished) Tag("En producción")
+                    if (arc.unfinished) Tag(tr(R.string.in_production))
                 }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(top = 4.dp)) {
                     ProgressBar(ap.fraction, Modifier.weight(1f))
-                    Text("${ap.watched} de ${ap.total}", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = Tokens.text)
+                    Text(tr(R.string.n_of_m, ap.watched, ap.total), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = Tokens.text)
                 }
                 if (arc.unreleased > 0) {
-                    Text(if (arc.unreleased == 1) "1 episodio más en camino." else "${arc.unreleased} episodios más en camino.", style = MaterialTheme.typography.bodySmall, color = Tokens.textMuted)
+                    Text(if (arc.unreleased == 1) tr(R.string.one_more) else tr(R.string.n_more, arc.unreleased), style = MaterialTheme.typography.bodySmall, color = Tokens.textMuted)
                 }
             }
         }
@@ -157,7 +159,7 @@ private fun EpisodeRow(ep: Episode, ui: UiState, onOpen: () -> Unit, onToggle: (
             contentAlignment = Alignment.Center,
         ) { WatchCheck(watched, inProgress) }
         Column(
-            Modifier.weight(1f).clickable(onClickLabel = "Ver episodio", onClick = onOpen).padding(vertical = 10.dp),
+            Modifier.weight(1f).clickable(onClickLabel = tr(R.string.watch_episode), onClick = onOpen).padding(vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(3.dp),
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -165,7 +167,7 @@ private fun EpisodeRow(ep: Episode, ui: UiState, onOpen: () -> Unit, onToggle: (
                 Text(ep.title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = Tokens.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             val meta = listOfNotNull(
-                if (inProgress && p!!.positionMs > 0) "Quedaste en ${formatClock(p.positionMs)}" else null,
+                if (inProgress && p!!.positionMs > 0) tr(R.string.stopped_at, formatClock(p.positionMs)) else null,
                 ep.durationLabel(),
                 ep.availabilityLabel(),
             ).joinToString(" · ")
@@ -174,11 +176,11 @@ private fun EpisodeRow(ep: Episode, ui: UiState, onOpen: () -> Unit, onToggle: (
         }
         Box {
             IconButton(onClick = { menu = true }, modifier = Modifier.size(48.dp)) {
-                Icon(Icons.Rounded.MoreVert, contentDescription = "Más opciones de ${ep.number}", tint = Tokens.textMuted)
+                Icon(Icons.Rounded.MoreVert, contentDescription = tr(R.string.more_options, ep.number), tint = Tokens.textMuted)
             }
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                DropdownMenuItem(text = { Text(if (watched) "Marcar como no visto" else "Marcar como visto") }, onClick = { menu = false; onToggle() })
-                DropdownMenuItem(text = { Text("Marcar visto hasta aquí") }, onClick = { menu = false; onMarkUpTo() })
+                DropdownMenuItem(text = { Text(if (watched) tr(R.string.mark_unwatched_long) else tr(R.string.mark_watched_long)) }, onClick = { menu = false; onToggle() })
+                DropdownMenuItem(text = { Text(tr(R.string.mark_up_to)) }, onClick = { menu = false; onMarkUpTo() })
             }
         }
     }

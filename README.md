@@ -4,6 +4,8 @@ App Android minimalista para llevar tu avance de **[One Pace](https://onepace.ne
 
 Es como una lista estilo MyAnimeList, pero enfocada solo en One Pace: sin cuentas, sin anuncios y sin rastreo. Tu progreso vive en tu teléfono.
 
+**In English:** MyOnePaceList is a free, open-source Android app to track your progress through One Pace and watch it with English subtitles or dub (or in Latin American Spanish). No accounts, ads or tracking; it hosts no video. Download the APK from [Releases](../../releases) and pick English on the first screen. Unofficial fan project, not affiliated with One Pace.
+
 ## Capturas
 
 <p align="center">
@@ -20,6 +22,7 @@ Es como una lista estilo MyAnimeList, pero enfocada solo en One Pace: sin cuenta
 
 - **¿Dónde te quedaste?**: en el primer uso eliges arco y episodio, y la app marca como vistos todos los anteriores.
 - **Continuar**: un toque y retomas el episodio en el minuto exacto donde lo dejaste.
+- **Español e inglés**: un solo ajuste cambia menús, títulos y videos, con el mismo progreso. Si un episodio falta en tu idioma, la app te ofrece verlo en el otro.
 - **Doblaje latino o subtítulos** por episodio, en 480p, 720p o 1080p. Si un episodio aún no tiene doblaje, la app lo indica y usa los subtítulos.
 - **Reproductor integrado** (Media3). Guarda tu posición cada 5 segundos, marca el episodio como visto al pasar el 90 % y pasa solo al siguiente. Si Pixeldrain pide verificación, ofrece abrir el episodio en el navegador.
 - **Reproductor externo** (opcional): abre los episodios en VLC, MX Player, mpv u otra app de video. Si tu reproductor avisa en qué minuto te quedaste (VLC, MX Player y mpv lo hacen), la app lo guarda.
@@ -41,7 +44,7 @@ Descarga el APK más reciente desde [Releases](../../releases) e instálalo en t
 RSS de One Pace ──(GitHub Action diaria)──> catalog.json en este repo ──(la app, 1 vez al día)──> tu teléfono
 ```
 
-- `tools/catalog/` lee el [RSS oficial de lanzamientos](https://onepace.net/en/releases/rss.xml) de One Pace y añade a `catalog.json` los episodios nuevos o reeditados, indicando si traen subtítulos o doblaje en español latino.
+- `tools/catalog/` lee el [RSS oficial de lanzamientos](https://onepace.net/en/releases/rss.xml) de One Pace y añade a `catalog.json` los episodios nuevos o reeditados, indicando si traen subtítulos o doblaje en español latino y en inglés. Los títulos en inglés son de [One Pace](https://github.com/one-pace/one-pace-public-subtitles).
 - `.github/workflows/catalog.yml` lo corre una vez al día y hace commit solo si algo cambió. Solo lee el RSS, porque el `robots.txt` de onepace.net pide a los programas no entrar a sus páginas de video.
 - En los episodios nuevos, la app abre el enlace oficial de One Pace en el momento en que tocas reproducir; los anteriores usan el archivo de Pixeldrain ya guardado en el catálogo.
 - La app trae una copia del catálogo, así que funciona sin internet, y descarga la versión nueva desde este repositorio.

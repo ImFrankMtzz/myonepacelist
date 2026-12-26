@@ -15,6 +15,14 @@ function checkFiles(where, files) {
   }
 }
 
+function checkGo(where, go) {
+  if (go != null && (!Array.isArray(go) || go.some((l) => l !== "sub" && l !== "dub"))) throw new Error(`unexpected go ${JSON.stringify(go)} in ${where}`);
+}
+
+function checkTitle(where, title) {
+  if (typeof title !== "string" || !title.trim() || title.length > 200 || /[\u0000-\u001f]/.test(title)) throw new Error(`bad title ${JSON.stringify(title)} in ${where}`);
+}
+
 function checkImage(where, src) {
   if (src != null && (typeof src !== "string" || !isImagePath(src))) throw new Error(`suspicious image ${JSON.stringify(src)} in ${where}`);
 }
@@ -27,13 +35,19 @@ export function validate(cat, previous) {
   const ids = new Set();
   for (const a of cat.arcs) {
     if (typeof a.slug !== "string" || !SLUG.test(a.slug)) throw new Error(`bad arc slug ${JSON.stringify(a.slug)}`);
+    checkTitle(a.slug, a.title);
+    if (a.titleEn != null) checkTitle(`${a.slug} (en)`, a.titleEn);
     checkImage(a.slug, a.image);
     for (const e of a.episodes) {
       if (typeof e.id !== "string" || !SLUG.test(e.id) || ids.has(e.id)) throw new Error(`bad/duplicate episode id ${e.id}`);
       ids.add(e.id);
       checkImage(e.id, e.image);
-      if (e.go != null && (!Array.isArray(e.go) || e.go.some((l) => l !== "sub" && l !== "dub")))
-        throw new Error(`unexpected go ${JSON.stringify(e.go)} in ${e.id}`);
+      checkTitle(e.id, e.title);
+      checkGo(e.id, e.go);
+      if (e.en != null) {
+        checkTitle(`${e.id} (en)`, e.en.title);
+        checkGo(`${e.id} (en)`, e.en.go);
+      }
       checkFiles(e.id, e.sub);
       checkFiles(e.id, e.dub);
       checkFiles(`${e.id} (extended)`, e.extended?.sub);

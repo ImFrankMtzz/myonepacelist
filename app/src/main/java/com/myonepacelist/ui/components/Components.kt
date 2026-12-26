@@ -1,5 +1,7 @@
 package com.myonepacelist.ui.components
 
+import com.myonepacelist.R
+import com.myonepacelist.i18n.tr
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
@@ -46,17 +48,18 @@ import com.myonepacelist.ui.theme.SpaceGrotesk
 import com.myonepacelist.ui.theme.Tokens
 
 val Language.label: String
-    get() = when (this) {
-        Language.DUB -> "Doblaje latino"
-        Language.SUB -> "Subtítulos"
+    @Composable get() = when (this) {
+        Language.DUB -> tr(R.string.dub)
+        Language.SUB -> tr(R.string.sub)
     }
 
 /** "Doblaje y subtítulos" / "Solo subtítulos" / "Sin versión en español aún" */
+@Composable
 fun Episode.availabilityLabel(): String = when {
-    available(Language.DUB) && available(Language.SUB) -> "Doblaje y subtítulos"
-    available(Language.DUB) -> "Solo doblaje"
-    available(Language.SUB) -> "Solo subtítulos"
-    else -> "Sin versión en español aún"
+    available(Language.DUB) && available(Language.SUB) -> tr(R.string.avail_both)
+    available(Language.DUB) -> tr(R.string.avail_dub)
+    available(Language.SUB) -> tr(R.string.avail_sub)
+    else -> tr(R.string.avail_none)
 }
 
 /** "24 min", or null for new episodes: the release feed doesn't say how long they are. */
@@ -68,7 +71,7 @@ fun <T> Segmented(
     options: List<T>,
     selected: T,
     onSelect: (T) -> Unit,
-    label: (T) -> String,
+    label: @Composable (T) -> String,
     modifier: Modifier = Modifier,
     enabled: (T) -> Boolean = { true },
     icon: ((T) -> ImageVector?)? = null,
@@ -240,7 +243,8 @@ fun AppLogo(modifier: Modifier = Modifier) {
 }
 
 /** "1 episodio" / "4 episodios" */
-fun episodesLabel(n: Int) = if (n == 1) "1 episodio" else "$n episodios"
+@Composable
+fun episodesLabel(n: Int) = if (n == 1) tr(R.string.one_episode) else tr(R.string.n_episodes, n)
 
 /** 754000 -> "12:34", 4000000 -> "1:06:40" */
 fun formatClock(ms: Long): String {
@@ -249,4 +253,15 @@ fun formatClock(ms: Long): String {
     val m = (s % 3600) / 60
     val sec = s % 60
     return if (h > 0) "%d:%02d:%02d".format(h, m, sec) else "%d:%02d".format(m, sec)
+}
+
+/** Offers the other language when an episode isn't out in the chosen one. Never switches on its own. */
+@Composable
+fun WatchOtherButton(onClick: () -> Unit) {
+    androidx.compose.material3.Button(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+        shape = RoundedCornerShape(16.dp),
+        colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = Tokens.accent, contentColor = Tokens.onAccent),
+    ) { Text(tr(R.string.watch_other), style = MaterialTheme.typography.labelLarge) }
 }

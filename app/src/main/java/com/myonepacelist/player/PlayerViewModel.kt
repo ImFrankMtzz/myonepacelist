@@ -1,5 +1,8 @@
 package com.myonepacelist.player
 
+import com.myonepacelist.data.catalog.Edition
+import com.myonepacelist.data.catalog.forEdition
+import com.myonepacelist.R
 import android.app.Application
 import android.net.ConnectivityManager
 import android.net.Network
@@ -54,6 +57,8 @@ data class PlayerUi(
     val fallbackUrl: String? = null,
     /** Paused because the network switched to mobile data and the user asked not to stream on it. */
     val pausedForData: Boolean = false,
+    /** Reached the end and the next episode isn't out in this language. */
+    val nextMissing: Boolean = false,
 )
 
 @OptIn(UnstableApi::class)
@@ -113,12 +118,12 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
                 val http = error.cause as? HttpDataSource.InvalidResponseCodeException
                 val msg = when {
                     http?.responseCode == 403 || http?.responseCode == 429 ->
-                        "Pixeldrain pidió una verificación o alcanzaste su límite diario gratuito."
-                    http?.responseCode == 404 -> "El archivo ya no está disponible en Pixeldrain."
+                        c.text(R.string.err_limit)
+                    http?.responseCode == 404 -> c.text(R.string.err_gone)
                     error.errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED ||
                         error.errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT ->
-                        "Sin conexión. Revisa tu internet e inténtalo de nuevo."
-                    else -> "No se pudo reproducir este episodio."
+                        c.text(R.string.err_offline)
+                    else -> c.text(R.string.err_playback)
                 }
                 _ui.update { it.copy(error = msg, buffering = false) }
             }
@@ -128,29 +133,29 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
     private var loadJob: Job? = null
     private var lastLoad: (() -> Unit)? = null
 
-    fun load(episodeId: String, language: Language, quality: Quality, allowData: Boolean = this.allowData) {
+    fun load(episodeId: String, language: Language, quality: Quality, edition: Edition, allowData: Boolean = this.allowData) {
         if (loaded && _ui.value.episode?.id == episodeId) return
         loaded = true
         this.allowData = allowData
-        lastLoad = { loaded = false; load(episodeId, language, quality) }
+        lastLoad = { loaded = false; load(episodeId, language, quality, edition) }
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
-            val catalog = c.catalog.load()
+            val catalog = c.catalog.load().forEdition(edition)
             val ep = catalog.episode(episodeId) ?: run {
-                _ui.update { it.copy(error = "Episodio no encontrado") }
+                _ui.update { it.copy(error = c.text(R.string.err_not_found)) }
                 return@launch
             }
             val lang = ep.resolveLanguage(language) ?: run {
-                _ui.update { it.copy(episode = ep, error = "Este episodio aún no está en español.", fallbackUrl = OnePaceLinks.episodePage(ep.id)) }
+                _ui.update { it.copy(episode = ep, error = c.text(R.string.missing_home), fallbackUrl = OnePaceLinks.episodePage(ep)) }
                 return@launch
             }
             val video = try {
                 c.videos.resolve(ep, lang, quality)
             } catch (_: IOException) {
-                failBeforePlaying(ep, lang, quality, "Sin conexión. Revisa tu internet e inténtalo de nuevo.")
+                failBeforePlaying(ep, lang, quality, c.text(R.string.err_offline))
                 return@launch
             } ?: run {
-                failBeforePlaying(ep, lang, quality, "One Pace aún no tiene lista esta versión en español. Prueba más tarde.")
+                failBeforePlaying(ep, lang, quality, c.text(R.string.err_not_ready))
                 return@launch
             }
             val fileId = video.fileId
@@ -219,7 +224,11 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
         persist()
         val next = _ui.value.next ?: return
         viewModelScope.launch {
-            if (!c.state.current().settings.autoplayNext || !next.hasSpanish) return@launch
+            if (!c.state.current().settings.autoplayNext) return@launch
+            if (!next.playable) {
+                _ui.update { it.copy(nextMissing = true) }
+                return@launch
+            }
             countdownJob?.cancel()
             countdownJob = launch {
                 for (s in 8 downTo 1) {
@@ -262,7 +271,7 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
         persist()
         loaded = false
         val lang = _ui.value.language
-        load(next.id, lang, _ui.value.quality)
+        load(next.id, lang, _ui.value.quality, next.edition)
     }
 
     fun togglePlay() = if (player.playWhenReady) player.pause() else {

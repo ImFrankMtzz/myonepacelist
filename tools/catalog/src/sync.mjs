@@ -3,18 +3,26 @@
 // changed. Exit code 0 = ok (changed or not), 1 = failure.
 import { readFile, writeFile } from "node:fs/promises";
 import { FEED_URL, merge, parseFeed } from "./feed.mjs";
+import { parseTitles, TITLES_URL } from "./titles.mjs";
 import { validate } from "./validate.mjs";
 
 const outs = process.argv.slice(2);
 if (!outs.length) throw new Error("usage: node src/sync.mjs catalog.json [copy...]");
 const previous = JSON.parse(await readFile(outs[0], "utf8"));
 
-const res = await fetch(FEED_URL, {
-  headers: { "User-Agent": "MyOnePaceList-catalog-sync (+https://github.com/ImFrankMtzz/myonepacelist)" },
-  signal: AbortSignal.timeout(60_000),
-});
-if (!res.ok) throw new Error(`HTTP ${res.status} from ${FEED_URL}`);
-const { catalog, skipped } = merge(previous, parseFeed(await res.text()));
+async function read(url) {
+  const res = await fetch(url, {
+    headers: { "User-Agent": "MyOnePaceList-catalog-sync (+https://github.com/ImFrankMtzz/myonepacelist)" },
+    signal: AbortSignal.timeout(60_000),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status} from ${url}`);
+  return res.text();
+}
+
+const releases = parseFeed(await read(FEED_URL));
+// Titles are a nicety: without them new episodes are called "Arc NN" until the next run.
+const titles = await read(TITLES_URL).then(parseTitles).catch((e) => (console.log(`no English titles: ${e.message}`), new Map()));
+const { catalog, skipped } = merge(previous, releases, titles);
 validate(catalog, previous);
 
 if (skipped.length) console.log(`skipped (unknown arc): ${skipped.join(", ")}`);

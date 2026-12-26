@@ -1,5 +1,7 @@
 package com.myonepacelist.player
 
+import com.myonepacelist.R
+import com.myonepacelist.i18n.tr
 import androidx.annotation.OptIn
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -123,13 +125,13 @@ fun PlayerScreen(vm: PlayerViewModel, onClose: () -> Unit, onOpenBrowser: (Strin
             CircularProgressIndicator(color = Tokens.accent, modifier = Modifier.align(Alignment.Center).size(56.dp))
         }
 
-        AnimatedVisibility(controls && ui.error == null && ui.countdown == null && !ui.pausedForData, enter = fadeIn(), exit = fadeOut(), modifier = Modifier.fillMaxSize()) {
+        AnimatedVisibility(controls && ui.error == null && ui.countdown == null && !ui.pausedForData && !ui.nextMissing, enter = fadeIn(), exit = fadeOut(), modifier = Modifier.fillMaxSize()) {
             Box(Modifier.fillMaxSize().background(Color(0x59000000)).safeDrawingPadding().padding(horizontal = 24.dp, vertical = 16.dp)) {
                 Row(Modifier.fillMaxWidth().align(Alignment.TopStart), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    RoundIcon(Icons.AutoMirrored.Rounded.ArrowBack, "Salir del reproductor", onClose)
+                    RoundIcon(Icons.AutoMirrored.Rounded.ArrowBack, tr(R.string.exit_player), onClose)
                     Column(Modifier.weight(1f)) {
                         Text(ui.episode?.title.orEmpty(), fontFamily = SpaceGrotesk, fontWeight = FontWeight.SemiBold, color = OnVideo, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium)
-                        Text("${ui.arcTitle} · Episodio ${ui.episode?.number.orEmpty()}", color = Color(0xFFC4CBD5), style = MaterialTheme.typography.bodySmall)
+                        Text(tr(R.string.arc_episode, ui.arcTitle, ui.episode?.number.orEmpty()), color = Color(0xFFC4CBD5), style = MaterialTheme.typography.bodySmall)
                     }
                     Text(
                         "${ui.language.label} · ${ui.quality.key}p",
@@ -139,14 +141,14 @@ fun PlayerScreen(vm: PlayerViewModel, onClose: () -> Unit, onOpenBrowser: (Strin
                 }
 
                 Row(Modifier.align(Alignment.Center), horizontalArrangement = Arrangement.spacedBy(48.dp), verticalAlignment = Alignment.CenterVertically) {
-                    RoundIcon(Icons.Rounded.Replay10, "Retroceder 10 segundos", { vm.seekBy(-10_000); tapToken++ }, size = 56)
+                    RoundIcon(Icons.Rounded.Replay10, tr(R.string.rewind), { vm.seekBy(-10_000); tapToken++ }, size = 56)
                     IconButton(
                         onClick = { vm.togglePlay(); tapToken++ },
                         modifier = Modifier.size(76.dp).clip(CircleShape).background(Tokens.accent),
                     ) {
-                        Icon(if (ui.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, if (ui.playing) "Pausar" else "Reproducir", tint = Tokens.onAccent, modifier = Modifier.size(38.dp))
+                        Icon(if (ui.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, if (ui.playing) tr(R.string.pause) else tr(R.string.play), tint = Tokens.onAccent, modifier = Modifier.size(38.dp))
                     }
-                    RoundIcon(Icons.Rounded.Forward10, "Adelantar 10 segundos", { vm.seekBy(10_000); tapToken++ }, size = 56)
+                    RoundIcon(Icons.Rounded.Forward10, tr(R.string.forward), { vm.seekBy(10_000); tapToken++ }, size = 56)
                 }
 
                 Column(Modifier.fillMaxWidth().align(Alignment.BottomStart), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -164,10 +166,10 @@ fun PlayerScreen(vm: PlayerViewModel, onClose: () -> Unit, onOpenBrowser: (Strin
                         Text(formatClock(ui.durationMs), color = OnVideo, style = MaterialTheme.typography.labelMedium)
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Tu avance se guarda solo", color = Color(0xFFC4CBD5), style = MaterialTheme.typography.labelSmall, modifier = Modifier.weight(1f))
+                        Text(tr(R.string.autosaved), color = Color(0xFFC4CBD5), style = MaterialTheme.typography.labelSmall, modifier = Modifier.weight(1f))
                         ui.next?.let { next ->
                             TextButton(onClick = { vm.playNext() }, modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(Scrim)) {
-                                Text("Siguiente: ${next.number} · ${next.title}", color = OnVideo, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 280.dp))
+                                Text(tr(R.string.next_is, next.number, next.title), color = OnVideo, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 280.dp))
                                 Spacer(Modifier.width(6.dp))
                                 Icon(Icons.Rounded.SkipNext, null, tint = OnVideo, modifier = Modifier.size(18.dp))
                             }
@@ -183,33 +185,40 @@ fun PlayerScreen(vm: PlayerViewModel, onClose: () -> Unit, onOpenBrowser: (Strin
                 Modifier.clip(RoundedCornerShape(50)).background(Scrim).padding(start = 16.dp, end = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("Reanudando en ${formatClock(ui.resumedFromMs ?: 0)}", color = OnVideo, style = MaterialTheme.typography.labelMedium)
-                TextButton(onClick = { vm.startOver() }) { Text("Desde el inicio", color = Tokens.accent, fontWeight = FontWeight.SemiBold) }
+                Text(tr(R.string.resuming_at, formatClock(ui.resumedFromMs ?: 0)), color = OnVideo, style = MaterialTheme.typography.labelMedium)
+                TextButton(onClick = { vm.startOver() }) { Text(tr(R.string.from_start), color = Tokens.accent, fontWeight = FontWeight.SemiBold) }
             }
         }
 
         ui.countdown?.let { s ->
             Overlay {
-                Text("Siguiente episodio en $s", color = OnVideo, style = MaterialTheme.typography.titleLarge)
+                Text(tr(R.string.next_in, s), color = OnVideo, style = MaterialTheme.typography.titleLarge)
                 Text("${ui.next?.number} · ${ui.next?.title}", color = Color(0xFFC4CBD5), style = MaterialTheme.typography.bodyMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    FilledTonalButton(onClick = { vm.cancelCountdown() }) { Text("Cancelar") }
-                    Button(onClick = { vm.playNext() }, colors = ButtonDefaults.buttonColors(containerColor = Tokens.accent, contentColor = Tokens.onAccent)) { Text("Ver ahora") }
+                    FilledTonalButton(onClick = { vm.cancelCountdown() }) { Text(tr(R.string.cancel)) }
+                    Button(onClick = { vm.playNext() }, colors = ButtonDefaults.buttonColors(containerColor = Tokens.accent, contentColor = Tokens.onAccent)) { Text(tr(R.string.watch_now)) }
                 }
+            }
+        }
+
+        if (ui.nextMissing && ui.error == null) {
+            Overlay {
+                Text(tr(R.string.next_missing), color = OnVideo, style = MaterialTheme.typography.titleMedium)
+                FilledTonalButton(onClick = onClose) { Text(tr(R.string.exit)) }
             }
         }
 
         if (ui.pausedForData && ui.error == null) {
             Overlay {
-                Text("Pausamos: estás con datos móviles", color = OnVideo, style = MaterialTheme.typography.titleMedium)
+                Text(tr(R.string.paused_data), color = OnVideo, style = MaterialTheme.typography.titleMedium)
                 Text(
-                    "Pediste no reproducir con datos. Vuelve al Wi-Fi o sigue con datos solo esta vez.",
+                    tr(R.string.paused_data_text),
                     color = Color(0xFFC4CBD5), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.widthIn(max = 460.dp),
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    FilledTonalButton(onClick = onClose) { Text("Salir") }
+                    FilledTonalButton(onClick = onClose) { Text(tr(R.string.exit)) }
                     Button(onClick = { vm.continueOnData() }, colors = ButtonDefaults.buttonColors(containerColor = Tokens.accent, contentColor = Tokens.onAccent)) {
-                        Text("Seguir con datos")
+                        Text(tr(R.string.use_data))
                     }
                 }
             }
@@ -218,17 +227,17 @@ fun PlayerScreen(vm: PlayerViewModel, onClose: () -> Unit, onOpenBrowser: (Strin
         ui.error?.let { msg ->
             Overlay {
                 Text(msg, color = OnVideo, style = MaterialTheme.typography.titleMedium, modifier = Modifier.widthIn(max = 460.dp))
-                Text("Puedes abrirlo en el navegador; tu avance de este episodio queda como está.", color = Color(0xFFC4CBD5), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.widthIn(max = 460.dp))
+                Text(tr(R.string.error_hint), color = Color(0xFFC4CBD5), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.widthIn(max = 460.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    FilledTonalButton(onClick = onClose) { Text("Volver") }
-                    if (ui.episode?.hasSpanish == true) {
+                    FilledTonalButton(onClick = onClose) { Text(tr(R.string.back)) }
+                    if (ui.episode?.playable == true) {
                         FilledTonalButton(onClick = { vm.retry() }) {
-                            Icon(Icons.Rounded.Refresh, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Reintentar")
+                            Icon(Icons.Rounded.Refresh, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(tr(R.string.retry))
                         }
                     }
                     ui.fallbackUrl?.let { url ->
                         Button(onClick = { onOpenBrowser(url) }, colors = ButtonDefaults.buttonColors(containerColor = Tokens.accent, contentColor = Tokens.onAccent)) {
-                            Icon(Icons.Rounded.OpenInNew, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Abrir en el navegador")
+                            Icon(Icons.Rounded.OpenInNew, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(tr(R.string.open_browser))
                         }
                     }
                 }

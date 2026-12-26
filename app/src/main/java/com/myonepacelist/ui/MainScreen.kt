@@ -1,5 +1,9 @@
 package com.myonepacelist.ui
 
+import androidx.annotation.StringRes
+import com.myonepacelist.i18n.tr
+import com.myonepacelist.i18n.AppTexts
+import com.myonepacelist.R
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
@@ -56,19 +60,19 @@ import kotlinx.serialization.Serializable
 @Serializable object SettingsRoute
 @Serializable data class ArcRoute(val slug: String)
 
-private data class Tab(val route: Any, val label: String, val icon: ImageVector)
+private data class Tab(val route: Any, @StringRes val label: Int, val icon: ImageVector)
 
 private val tabs = listOf(
-    Tab(HomeRoute, "Inicio", Icons.Rounded.Home),
-    Tab(ArcsRoute, "Arcos", Icons.AutoMirrored.Rounded.FormatListBulleted),
-    Tab(StatsRoute, "Estadísticas", Icons.Rounded.BarChart),
+    Tab(HomeRoute, R.string.tab_home, Icons.Rounded.Home),
+    Tab(ArcsRoute, R.string.tab_arcs, Icons.AutoMirrored.Rounded.FormatListBulleted),
+    Tab(StatsRoute, R.string.tab_stats, Icons.Rounded.BarChart),
 )
 
 /** @param openEpisode episode ids to show (deep links from the widget and notifications). */
 @Composable
 fun MainScreen(vm: AppViewModel, openEpisode: Flow<String>) {
     val ui by vm.ui.collectAsStateWithLifecycle()
-    MyOnePaceTheme(ui.settings.theme) {
+    AppTexts(ui.edition) { MyOnePaceTheme(ui.settings.theme) {
         SystemBars(Tokens.isDark)
         val catalog = ui.catalog
         when {
@@ -81,16 +85,16 @@ fun MainScreen(vm: AppViewModel, openEpisode: Flow<String>) {
                     uri ?: return@rememberLauncherForActivityResult
                     runCatching { context.readBackupFile(uri) }
                         .onSuccess { vm.importBackup(it) }
-                        .onFailure { vm.message(if (it is IllegalArgumentException) it.message!! else "No se pudo leer el archivo") }
+                        .onFailure { vm.message(backupMessage(it)) }
                 }
                 OnboardingScreen(
-                    catalog,
+                    catalog, ui.edition, { e -> vm.updateSettings { it.copy(edition = e) } },
                     onRestore = { restore.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) },
                 ) { next, lang -> vm.finishOnboarding(next, lang) }
             }
             else -> AppScaffold(ui, vm, openEpisode)
         }
-    }
+    } }
 }
 
 @Composable
@@ -108,7 +112,11 @@ private fun AppScaffold(ui: UiState, vm: AppViewModel, openEpisode: Flow<String>
 
     val play: (Episode, Language, Quality) -> Unit = { ep, lang, q ->
         sheetEpisode = null
-        context.playEpisode(ep.id, lang, q)
+        context.playEpisode(ep.id, lang, q, ui.edition)
+    }
+    val playOther: (Episode) -> Unit = { ep ->
+        sheetEpisode = null
+        context.playEpisode(ep.id, ui.settings.language, ui.settings.quality, ui.edition.other)
     }
     val openWeb: (Episode, Language?) -> Unit = { ep, lang ->
         context.openInBrowser(OnePaceLinks.webPage(ep, lang, ui.settings.quality))
@@ -132,7 +140,7 @@ private fun AppScaffold(ui: UiState, vm: AppViewModel, openEpisode: Flow<String>
                                 }
                             },
                             icon = { Icon(tab.icon, contentDescription = null) },
-                            label = { Text(tab.label, style = MaterialTheme.typography.labelSmall) },
+                            label = { Text(tr(tab.label), style = MaterialTheme.typography.labelSmall) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = Tokens.accent,
                                 selectedTextColor = Tokens.text,
@@ -154,6 +162,7 @@ private fun AppScaffold(ui: UiState, vm: AppViewModel, openEpisode: Flow<String>
                     onOpenEpisode = { sheetEpisode = it },
                     onOpenArc = { nav.navigate(ArcRoute(it)) },
                     onPlay = { ep, lang -> play(ep, lang, ui.settings.quality) },
+                    onPlayOther = playOther,
                     onOpenWeb = { openWeb(it, null) },
                     onMarkWatched = { vm.setWatched(it.id, true) },
                 )
@@ -180,6 +189,7 @@ private fun AppScaffold(ui: UiState, vm: AppViewModel, openEpisode: Flow<String>
             ui, id,
             onDismiss = { sheetEpisode = null },
             onPlay = play,
+            onPlayOther = playOther,
             onOpenWeb = { ep, lang, _ -> openWeb(ep, lang) },
             onToggleWatched = { vm.toggleWatched(it.id) },
         )

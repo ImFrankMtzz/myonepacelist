@@ -1,5 +1,8 @@
 package com.myonepacelist.ui.onboarding
 
+import com.myonepacelist.data.catalog.Edition
+import com.myonepacelist.R
+import com.myonepacelist.i18n.tr
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
@@ -63,7 +66,7 @@ private enum class Step { WELCOME, ARC, EPISODE, LANGUAGE }
 
 /** First run: "¿Dónde te quedaste?" → arc → episode → preferred language. */
 @Composable
-fun OnboardingScreen(catalog: Catalog, onRestore: () -> Unit, onDone: (nextEpisodeId: String?, Language) -> Unit) {
+fun OnboardingScreen(catalog: Catalog, edition: Edition, onEdition: (Edition) -> Unit, onRestore: () -> Unit, onDone: (nextEpisodeId: String?, Language) -> Unit) {
     var step by rememberSaveable { mutableStateOf(Step.WELCOME) }
     var arcSlug by rememberSaveable { mutableStateOf<String?>(null) }
     var episodeId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -81,12 +84,14 @@ fun OnboardingScreen(catalog: Catalog, onRestore: () -> Unit, onDone: (nextEpiso
         AnimatedContent(step, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "onboarding", modifier = Modifier.weight(1f)) { s ->
             when (s) {
                 Step.WELCOME -> Welcome(
+                    edition = edition,
+                    onEdition = onEdition,
                     onFresh = { episodeId = null; step = Step.LANGUAGE },
                     onResume = { step = Step.ARC },
                     onRestore = onRestore,
                 )
                 Step.ARC -> Picker(
-                    title = "¿En qué arco vas?",
+                    title = tr(R.string.which_arc),
                     onBack = { step = Step.WELCOME },
                 ) {
                     items(catalog.arcs.filter { it.episodes.isNotEmpty() }, key = { it.slug }) { arc ->
@@ -95,7 +100,7 @@ fun OnboardingScreen(catalog: Catalog, onRestore: () -> Unit, onDone: (nextEpiso
                 }
                 Step.EPISODE -> {
                     val arc = catalog.arc(arcSlug ?: "")
-                    Picker(title = "¿Qué episodio vas a ver ahora?", subtitle = "Marcaremos como vistos todos los anteriores.", onBack = { step = Step.ARC }) {
+                    Picker(title = tr(R.string.which_episode), subtitle = tr(R.string.which_episode_hint), onBack = { step = Step.ARC }) {
                         items(arc?.episodes.orEmpty(), key = { it.id }) { ep ->
                             PickRow(ep.image, "${ep.number} · ${ep.title}", ep.availabilityLabel()) { episodeId = ep.id; step = Step.LANGUAGE }
                         }
@@ -103,11 +108,11 @@ fun OnboardingScreen(catalog: Catalog, onRestore: () -> Unit, onDone: (nextEpiso
                 }
                 Step.LANGUAGE -> Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     IconButton(onClick = { step = if (episodeId == null) Step.WELCOME else Step.EPISODE }, modifier = Modifier.size(48.dp)) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Volver", tint = Tokens.text)
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = tr(R.string.back), tint = Tokens.text)
                     }
-                    Text("¿Cómo prefieres verlo?", style = MaterialTheme.typography.headlineLarge, color = Tokens.text)
+                    Text(tr(R.string.how_to_watch), style = MaterialTheme.typography.headlineLarge, color = Tokens.text)
                     Text(
-                        "Puedes cambiarlo en cada episodio. Si un episodio no tiene doblaje, usaremos los subtítulos.",
+                        tr(R.string.how_to_watch_hint),
                         style = MaterialTheme.typography.bodyMedium, color = Tokens.textSoft,
                     )
                     Segmented(
@@ -122,7 +127,7 @@ fun OnboardingScreen(catalog: Catalog, onRestore: () -> Unit, onDone: (nextEpiso
                         modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp),
                         shape = RoundedCornerShape(16.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Tokens.accent, contentColor = Tokens.onAccent),
-                    ) { Text("Zarpar", style = MaterialTheme.typography.labelLarge) }
+                    ) { Text(tr(R.string.set_sail), style = MaterialTheme.typography.labelLarge) }
                 }
             }
         }
@@ -130,8 +135,9 @@ fun OnboardingScreen(catalog: Catalog, onRestore: () -> Unit, onDone: (nextEpiso
 }
 
 @Composable
-private fun Welcome(onFresh: () -> Unit, onResume: () -> Unit, onRestore: () -> Unit) {
+private fun Welcome(edition: Edition, onEdition: (Edition) -> Unit, onFresh: () -> Unit, onResume: () -> Unit, onRestore: () -> Unit) {
     Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Segmented(Edition.entries, edition, onEdition, { it.displayName }, track = Tokens.surface2, selectedColor = Tokens.surface)
         Spacer(Modifier.weight(1f))
         com.myonepacelist.ui.components.AppLogo(Modifier.size(120.dp).align(Alignment.CenterHorizontally))
         Spacer(Modifier.weight(1f))
@@ -143,22 +149,22 @@ private fun Welcome(onFresh: () -> Unit, onResume: () -> Unit, onRestore: () -> 
             style = MaterialTheme.typography.displayMedium, color = Tokens.text,
         )
         Text(
-            "Lleva tu avance de One Pace, la versión sin relleno de One Piece, y míralo con doblaje latino o subtítulos.",
+            tr(R.string.welcome),
             style = MaterialTheme.typography.bodyLarge, color = Tokens.textSoft,
         )
-        Text("Sin cuentas: todo se guarda en tu teléfono.", style = MaterialTheme.typography.bodyMedium, color = Tokens.textMuted)
+        Text(tr(R.string.welcome_private), style = MaterialTheme.typography.bodyMedium, color = Tokens.textMuted)
         Spacer(Modifier.height(16.dp))
         Button(
             onClick = onResume,
             modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp),
             shape = RoundedCornerShape(16.dp),
             colors = ButtonDefaults.buttonColors(containerColor = Tokens.accent, contentColor = Tokens.onAccent),
-        ) { Text("Ya voy en algún arco", style = MaterialTheme.typography.labelLarge) }
+        ) { Text(tr(R.string.start_resume), style = MaterialTheme.typography.labelLarge) }
         OutlinedButton(onClick = onFresh, modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp), shape = RoundedCornerShape(16.dp)) {
-            Text("Empiezo desde cero", style = MaterialTheme.typography.labelLarge, color = Tokens.text)
+            Text(tr(R.string.start_fresh), style = MaterialTheme.typography.labelLarge, color = Tokens.text)
         }
         androidx.compose.material3.TextButton(onClick = onRestore, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Text("Restaurar un respaldo", style = MaterialTheme.typography.labelMedium, color = Tokens.accent)
+            Text(tr(R.string.start_restore), style = MaterialTheme.typography.labelMedium, color = Tokens.accent)
         }
     }
 }
@@ -174,7 +180,7 @@ private fun Picker(
         item {
             Column(Modifier.padding(start = 4.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 IconButton(onClick = onBack, modifier = Modifier.size(48.dp)) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Volver", tint = Tokens.text)
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = tr(R.string.back), tint = Tokens.text)
                 }
                 Text(title, style = MaterialTheme.typography.headlineLarge, color = Tokens.text)
                 if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = Tokens.textMuted)

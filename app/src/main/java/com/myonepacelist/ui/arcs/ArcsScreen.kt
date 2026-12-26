@@ -1,5 +1,8 @@
 package com.myonepacelist.ui.arcs
 
+import androidx.annotation.StringRes
+import com.myonepacelist.R
+import com.myonepacelist.i18n.tr
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -44,7 +47,7 @@ import com.myonepacelist.ui.components.Thumb
 import com.myonepacelist.ui.components.episodesLabel
 import com.myonepacelist.ui.theme.Tokens
 
-private enum class ArcFilter(val label: String) { ALL("Todos"), PENDING("Pendientes"), DUB("Con doblaje") }
+private enum class ArcFilter(@StringRes val label: Int) { ALL(R.string.filter_all), PENDING(R.string.filter_pending), DUB(R.string.filter_dub) }
 
 @Composable
 fun ArcsScreen(ui: UiState, contentPadding: PaddingValues, onOpenArc: (String) -> Unit) {
@@ -70,15 +73,15 @@ fun ArcsScreen(ui: UiState, contentPadding: PaddingValues, onOpenArc: (String) -
         item {
             Column(Modifier.padding(horizontal = 8.dp).padding(bottom = 6.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Row(verticalAlignment = Alignment.Bottom) {
-                    Text("Arcos", style = MaterialTheme.typography.displaySmall, color = Tokens.text, modifier = Modifier.weight(1f))
-                    Text("${catalog.arcs.size} arcos · ${catalog.episodes.size} episodios", style = MaterialTheme.typography.bodySmall, color = Tokens.textMuted)
+                    Text(tr(R.string.tab_arcs), style = MaterialTheme.typography.displaySmall, color = Tokens.text, modifier = Modifier.weight(1f))
+                    Text(tr(R.string.arcs_summary, catalog.arcs.size, catalog.episodes.size), style = MaterialTheme.typography.bodySmall, color = Tokens.textMuted)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     ArcFilter.entries.forEach { f ->
                         FilterChip(
                             selected = filter == f,
                             onClick = { filter = f },
-                            label = { Text(f.label) },
+                            label = { Text(tr(f.label)) },
                             shape = RoundedCornerShape(18.dp),
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = Tokens.accentContainer,
@@ -98,7 +101,7 @@ fun ArcsScreen(ui: UiState, contentPadding: PaddingValues, onOpenArc: (String) -
         if (arcs.isEmpty()) {
             item {
                 Text(
-                    "No hay arcos con este filtro.",
+                    tr(R.string.no_arcs),
                     style = MaterialTheme.typography.bodyMedium, color = Tokens.textMuted,
                     modifier = Modifier.padding(24.dp),
                 )
@@ -116,16 +119,16 @@ private fun ArcRow(arc: Arc, ui: UiState, current: Boolean, onClick: () -> Unit)
     val ap = arcProgress(arc, ui.progress)
     val dubCount = arc.episodes.count { it.available(Language.DUB) }
     val meta = when {
-        current -> "En curso"
-        ap.complete -> "Completado"
-        arc.chapters.isNotBlank() -> "Cap. ${arc.chapters}"
+        current -> tr(R.string.in_progress)
+        ap.complete -> tr(R.string.completed)
+        arc.chapters.isNotBlank() -> tr(R.string.chapters, arc.chapters)
         else -> episodesLabel(arc.episodes.size)
     } + " · " + when {
-        arc.episodes.isEmpty() -> "Próximamente"
-        dubCount == arc.episodes.size -> "Doblaje latino"
-        dubCount > 0 -> "Doblaje en $dubCount de ${arc.episodes.size}"
-        arc.episodes.any { it.available(Language.SUB) } -> "Solo subtítulos"
-        else -> "Sin español aún"
+        arc.episodes.isEmpty() -> tr(R.string.soon)
+        dubCount == arc.episodes.size -> tr(R.string.dub)
+        dubCount > 0 -> tr(R.string.dub_n_of_m, dubCount, arc.episodes.size)
+        arc.episodes.any { it.available(Language.SUB) } -> tr(R.string.avail_sub)
+        else -> tr(R.string.arc_none)
     }
     Row(
         Modifier

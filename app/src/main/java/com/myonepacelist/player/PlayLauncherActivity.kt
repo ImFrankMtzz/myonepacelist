@@ -1,5 +1,12 @@
 package com.myonepacelist.player
 
+import com.myonepacelist.data.catalog.Edition
+import com.myonepacelist.data.catalog.forEdition
+import com.myonepacelist.i18n.AppTexts
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import com.myonepacelist.R
+import com.myonepacelist.i18n.tr
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -39,6 +46,7 @@ class PlayLauncherActivity : ComponentActivity() {
     private lateinit var episodeId: String
     private lateinit var language: Language
     private lateinit var quality: Quality
+    private lateinit var edition: Edition
 
     /** Language actually sent to the external player; kept across recreation for the result. */
     private var externalLanguage: Language? = null
@@ -50,6 +58,7 @@ class PlayLauncherActivity : ComponentActivity() {
         episodeId = intent.getStringExtra(EXTRA_EPISODE) ?: return finish()
         language = runCatching { Language.valueOf(intent.getStringExtra(EXTRA_LANGUAGE)!!) }.getOrDefault(Language.DUB)
         quality = runCatching { Quality.valueOf(intent.getStringExtra(EXTRA_QUALITY)!!) }.getOrDefault(Quality.Q720)
+        edition = runCatching { Edition.valueOf(intent.getStringExtra(EXTRA_EDITION)!!) }.getOrDefault(Edition.ES)
         externalLanguage = savedInstanceState?.getString(STATE_EXTERNAL)?.let { runCatching { Language.valueOf(it) }.getOrNull() }
         // Recreated while the external player is open: just wait for its result.
         if (externalLanguage != null) return
@@ -70,31 +79,32 @@ class PlayLauncherActivity : ComponentActivity() {
     }
 
     private fun askData(settings: Settings) = setContent {
-        MyOnePaceTheme(settings.theme) {
+        val texts by container.edition.collectAsState()
+        AppTexts(texts) { MyOnePaceTheme(settings.theme) {
             AlertDialog(
                 onDismissRequest = { finish() },
-                title = { Text("Estás usando datos móviles") },
-                text = { Text("Pediste no reproducir con datos. Un episodio en ${quality.key}p puede gastar cientos de MB.") },
+                title = { Text(tr(R.string.data_title)) },
+                text = { Text(tr(R.string.data_text, quality.key)) },
                 confirmButton = {
                     TextButton(onClick = { lifecycleScope.launch { route(settings, allowData = true) } }) {
-                        Text("Reproducir igual", color = Tokens.accent)
+                        Text(tr(R.string.play_anyway), color = Tokens.accent)
                     }
                 },
-                dismissButton = { TextButton(onClick = { finish() }) { Text("Cancelar", color = Tokens.text) } },
+                dismissButton = { TextButton(onClick = { finish() }) { Text(tr(R.string.cancel), color = Tokens.text) } },
                 containerColor = Tokens.surface,
                 titleContentColor = Tokens.text,
                 textContentColor = Tokens.textSoft,
             )
-        }
+        } }
     }
 
     private fun openInternal(allowData: Boolean) {
-        startActivity(PlayerActivity.intent(this, episodeId, language, quality, allowData))
+        startActivity(PlayerActivity.intent(this, episodeId, language, quality, edition, allowData))
         finish()
     }
 
     private suspend fun openExternal(allowData: Boolean) {
-        val ep = container.catalog.load().episode(episodeId)
+        val ep = container.catalog.load().forEdition(edition).episode(episodeId)
         val lang = ep?.resolveLanguage(language)
         val video = try {
             lang?.let { container.videos.resolve(ep, it, quality) }
@@ -118,7 +128,7 @@ class PlayLauncherActivity : ComponentActivity() {
             external.launch(view)
         } catch (_: ActivityNotFoundException) {
             externalLanguage = null
-            Toast.makeText(this, "No encontramos otra app de video. Se usará el reproductor de la app.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, container.text(R.string.no_player), Toast.LENGTH_LONG).show()
             openInternal(allowData)
         }
     }
@@ -149,12 +159,14 @@ class PlayLauncherActivity : ComponentActivity() {
         private const val EXTRA_EPISODE = "episode"
         private const val EXTRA_LANGUAGE = "language"
         private const val EXTRA_QUALITY = "quality"
+        private const val EXTRA_EDITION = "edition"
         private const val STATE_EXTERNAL = "external_language"
 
-        fun intent(context: Context, episodeId: String, language: Language, quality: Quality) =
+        fun intent(context: Context, episodeId: String, language: Language, quality: Quality, edition: Edition) =
             Intent(context, PlayLauncherActivity::class.java)
                 .putExtra(EXTRA_EPISODE, episodeId)
                 .putExtra(EXTRA_LANGUAGE, language.name)
                 .putExtra(EXTRA_QUALITY, quality.name)
+                .putExtra(EXTRA_EDITION, edition.name)
     }
 }

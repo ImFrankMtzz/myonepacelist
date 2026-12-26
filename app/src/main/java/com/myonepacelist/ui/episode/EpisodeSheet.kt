@@ -1,5 +1,8 @@
 package com.myonepacelist.ui.episode
 
+import com.myonepacelist.ui.components.WatchOtherButton
+import com.myonepacelist.R
+import com.myonepacelist.i18n.tr
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -60,6 +63,7 @@ fun EpisodeSheet(
     episodeId: String,
     onDismiss: () -> Unit,
     onPlay: (Episode, Language, Quality) -> Unit,
+    onPlayOther: (Episode) -> Unit,
     onOpenWeb: (Episode, Language?, Quality) -> Unit,
     onToggleWatched: (Episode) -> Unit,
 ) {
@@ -69,7 +73,7 @@ fun EpisodeSheet(
     val progress = ui.progress[ep.id]
     val watched = progress?.watched == true
     val resumeAt = progress?.takeIf { it.status == WatchStatus.IN_PROGRESS && it.positionMs > 0 }?.positionMs
-    var language by remember(ep.id) { mutableStateOf(ep.resolveLanguage(progress?.language ?: ui.settings.language)) }
+    var language by remember(ep) { mutableStateOf(ep.resolveLanguage(progress?.language ?: ui.settings.language)) }
     var quality by remember(ep.id) { mutableStateOf(ui.settings.quality) }
 
     ModalBottomSheet(
@@ -82,32 +86,32 @@ fun EpisodeSheet(
             Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 24.dp).navigationBarsPadding(),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Thumb(ep.image, ep.number, Modifier.fillMaxWidth().aspectRatio(16f / 9f), width = 1080, contentDescription = "Escena de ${ep.title}")
+            Thumb(ep.image, ep.number, Modifier.fillMaxWidth().aspectRatio(16f / 9f), width = 1080, contentDescription = tr(R.string.scene_of, ep.title))
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("${arc?.title ?: ""} · Episodio ${ep.number}", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium, color = Tokens.textMuted)
+                Text(tr(R.string.arc_episode, arc?.title.orEmpty(), ep.number), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium, color = Tokens.textMuted)
                 Text(ep.title, style = MaterialTheme.typography.headlineMedium, color = Tokens.text)
                 if (ep.description.isNotBlank()) Text(ep.description, style = MaterialTheme.typography.bodyMedium, color = Tokens.textSoft)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 2.dp)) {
-                    if (ep.chapters.isNotBlank()) Tag("Cap. ${ep.chapters}")
+                    if (ep.chapters.isNotBlank()) Tag(tr(R.string.chapters, ep.chapters))
                     if (ep.animeEpisodes.isNotBlank()) Tag("Anime ${ep.animeEpisodes}")
                     ep.durationLabel()?.let { Tag(it) }
-                    if (ep.toBeRedone) Tag("Será reeditado")
+                    if (ep.toBeRedone) Tag(tr(R.string.will_be_redone))
                 }
             }
 
             val lang = language
             if (lang != null) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SectionLabel("Idioma")
+                    SectionLabel(tr(R.string.version_section))
                     Segmented(
                         Language.entries, lang, { language = it }, { it.label },
                         enabled = { ep.available(it) },
                         icon = { if (it == Language.DUB) Icons.Rounded.Mic else Icons.Rounded.Subtitles },
                     )
-                    if (!ep.available(Language.DUB)) Text("Aún sin doblaje latino.", style = MaterialTheme.typography.bodySmall, color = Tokens.textMuted)
+                    if (!ep.available(Language.DUB)) Text(tr(R.string.no_dub_short), style = MaterialTheme.typography.bodySmall, color = Tokens.textMuted)
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SectionLabel("Calidad")
+                    SectionLabel(tr(R.string.quality))
                     val available = ep.qualities(lang)
                     Segmented(
                         Quality.entries, ep.resolveQuality(lang, quality), { quality = it }, { "${it.key}p" },
@@ -122,13 +126,14 @@ fun EpisodeSheet(
                 ) {
                     Icon(Icons.Rounded.PlayArrow, null)
                     Spacer(Modifier.width(8.dp))
-                    Text(if (resumeAt != null) "Reanudar en ${formatClock(resumeAt)}" else "Reproducir", style = MaterialTheme.typography.labelLarge)
+                    Text(if (resumeAt != null) tr(R.string.resume_at, formatClock(resumeAt)) else tr(R.string.play), style = MaterialTheme.typography.labelLarge)
                 }
             } else {
                 Text(
-                    "One Pace todavía no publica este episodio en español.",
+                    tr(R.string.missing_home),
                     style = MaterialTheme.typography.bodyMedium, color = Tokens.textSoft,
                 )
+                if (ep.elsewhere) WatchOtherButton { onPlayOther(ep) }
             }
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -139,7 +144,7 @@ fun EpisodeSheet(
                 ) {
                     Icon(if (watched) Icons.Rounded.Close else Icons.Rounded.Check, null, Modifier.size(18.dp), tint = Tokens.text)
                     Spacer(Modifier.width(6.dp))
-                    Text(if (watched) "Quitar visto" else "Marcar visto", color = Tokens.text)
+                    Text(if (watched) tr(R.string.unmark_watched) else tr(R.string.mark_watched), color = Tokens.text)
                 }
                 OutlinedButton(
                     onClick = { onOpenWeb(ep, language, quality) },
@@ -148,7 +153,7 @@ fun EpisodeSheet(
                 ) {
                     Icon(Icons.Rounded.OpenInNew, null, Modifier.size(18.dp), tint = Tokens.text)
                     Spacer(Modifier.width(6.dp))
-                    Text("Navegador", color = Tokens.text)
+                    Text(tr(R.string.browser), color = Tokens.text)
                 }
             }
         }

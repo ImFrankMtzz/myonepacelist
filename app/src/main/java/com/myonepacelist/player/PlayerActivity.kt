@@ -1,5 +1,10 @@
 package com.myonepacelist.player
 
+import com.myonepacelist.data.catalog.Edition
+import com.myonepacelist.i18n.AppTexts
+import com.myonepacelist.container
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -31,15 +36,17 @@ class PlayerActivity : ComponentActivity() {
         val episodeId = intent.getStringExtra(EXTRA_EPISODE) ?: return finish()
         val language = runCatching { Language.valueOf(intent.getStringExtra(EXTRA_LANGUAGE)!!) }.getOrDefault(Language.DUB)
         val quality = runCatching { Quality.valueOf(intent.getStringExtra(EXTRA_QUALITY)!!) }.getOrDefault(Quality.Q720)
-        vm.load(episodeId, language, quality, allowData = intent.getBooleanExtra(EXTRA_ALLOW_DATA, false))
+        val edition = runCatching { Edition.valueOf(intent.getStringExtra(EXTRA_EDITION)!!) }.getOrDefault(Edition.ES)
+        vm.load(episodeId, language, quality, edition, allowData = intent.getBooleanExtra(EXTRA_ALLOW_DATA, false))
         setContent {
-            MyOnePaceTheme(ThemeMode.DARK) {
+            val texts by container.edition.collectAsState()
+            AppTexts(texts) { MyOnePaceTheme(ThemeMode.DARK) {
                 PlayerScreen(
                     vm,
                     onClose = { finish() },
                     onOpenBrowser = { url -> vm.pause(); openInBrowser(url) },
                 )
-            }
+            } }
         }
     }
 
@@ -52,14 +59,16 @@ class PlayerActivity : ComponentActivity() {
         private const val EXTRA_EPISODE = "episode"
         private const val EXTRA_LANGUAGE = "language"
         private const val EXTRA_QUALITY = "quality"
+        private const val EXTRA_EDITION = "edition"
         private const val EXTRA_ALLOW_DATA = "allow_data"
 
         /** Only [PlayLauncherActivity] opens this directly: it applies the playback settings first. */
-        fun intent(context: Context, episodeId: String, language: Language, quality: Quality, allowData: Boolean) =
+        fun intent(context: Context, episodeId: String, language: Language, quality: Quality, edition: Edition, allowData: Boolean) =
             Intent(context, PlayerActivity::class.java)
                 .putExtra(EXTRA_EPISODE, episodeId)
                 .putExtra(EXTRA_LANGUAGE, language.name)
                 .putExtra(EXTRA_QUALITY, quality.name)
+                .putExtra(EXTRA_EDITION, edition.name)
                 .putExtra(EXTRA_ALLOW_DATA, allowData)
     }
 }

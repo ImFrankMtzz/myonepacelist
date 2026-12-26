@@ -1,5 +1,8 @@
 package com.myonepacelist.work
 
+import com.myonepacelist.i18n.localized
+import com.myonepacelist.data.catalog.Edition
+import com.myonepacelist.data.catalog.forEdition
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -40,8 +43,10 @@ class CatalogSyncWorker(context: Context, params: WorkerParameters) : CoroutineW
         val (old, new) = change
         val state = c.state.current()
         if (state.knownCatalogVersion != new.version) {
-            val diff = catalogDiff(old, new)
-            if (state.settings.notifications && !diff.isEmpty) notify(applicationContext, new, diff)
+            val edition = state.edition()
+            val seen = new.forEdition(edition)
+            val diff = catalogDiff(old.forEdition(edition), seen)
+            if (state.settings.notifications && !diff.isEmpty) notify(applicationContext, seen, diff, edition)
             c.state.update { it.copy(knownCatalogVersion = new.version) }
         }
         NextEpisodeWidget.refresh(applicationContext)
@@ -59,27 +64,28 @@ class CatalogSyncWorker(context: Context, params: WorkerParameters) : CoroutineW
             WorkManager.getInstance(context).enqueueUniquePeriodicWork(WORK, ExistingPeriodicWorkPolicy.KEEP, request)
         }
 
-        fun notify(context: Context, catalog: Catalog, diff: CatalogDiff) {
+        fun notify(context: Context, catalog: Catalog, diff: CatalogDiff, edition: Edition) {
+            val texts = context.localized(edition)
             if (Build.VERSION.SDK_INT >= 33 &&
                 ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
             ) return
             val nm = context.getSystemService(NotificationManager::class.java)
             nm.createNotificationChannel(
-                NotificationChannel(CHANNEL, "Episodios nuevos", NotificationManager.IMPORTANCE_DEFAULT).apply {
-                    description = "Avisos cuando One Pace publica episodios o doblaje nuevo"
+                NotificationChannel(CHANNEL, texts.getString(R.string.channel), NotificationManager.IMPORTANCE_DEFAULT).apply {
+                    description = texts.getString(R.string.channel_text)
                 },
             )
             val first = diff.newEpisodes.firstOrNull() ?: diff.newDubs.first()
             val arc = catalog.arc(first.arc)?.title.orEmpty()
-            val alsoDub = if (diff.newEpisodes.isNotEmpty() && diff.newDubs.isNotEmpty()) " · y hay doblaje latino nuevo" else ""
+            val alsoDub = if (diff.newEpisodes.isNotEmpty() && diff.newDubs.isNotEmpty()) texts.getString(R.string.notif_also_dub) else ""
             val (title, text) = when {
                 diff.newEpisodes.size == 1 ->
-                    "Nuevo episodio: $arc ${first.number}" to first.title + alsoDub
+                    texts.getString(R.string.notif_one, "$arc ${first.number}") to first.title + alsoDub
                 diff.newEpisodes.isNotEmpty() ->
-                    "${diff.newEpisodes.size} episodios nuevos de One Pace" to
+                    texts.getString(R.string.notif_many, diff.newEpisodes.size) to
                         diff.newEpisodes.take(3).joinToString(" · ") { "${catalog.arc(it.arc)?.title} ${it.number}" } + alsoDub
-                diff.newDubs.size == 1 -> "Ya hay doblaje latino: $arc ${first.number}" to first.title
-                else -> "Doblaje latino nuevo en ${diff.newDubs.size} episodios" to
+                diff.newDubs.size == 1 -> texts.getString(R.string.notif_dub_one, "$arc ${first.number}") to first.title
+                else -> texts.getString(R.string.notif_dub_many, diff.newDubs.size) to
                     diff.newDubs.take(3).joinToString(" · ") { "${catalog.arc(it.arc)?.title} ${it.number}" }
             }
             val tap = PendingIntent.getActivity(
