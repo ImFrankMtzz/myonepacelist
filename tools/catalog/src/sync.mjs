@@ -1,8 +1,9 @@
 // Usage: node src/sync.mjs catalogFile [copy...]
 // Reads One Pace's release feed once, updates the catalog and writes it to every file only when it
-// changed. Exit code 0 = ok (changed or not), 1 = failure.
+// changed. Exit code 0 = ok (changed or not), 75 = the feed can't be read right now, 1 = failure.
 import { readFile, writeFile } from "node:fs/promises";
 import { FEED_URL, merge, parseFeed } from "./feed.mjs";
+import { isOutage, UNAVAILABLE } from "./outage.mjs";
 import { parseTitles, TITLES_URL } from "./titles.mjs";
 import { validate } from "./validate.mjs";
 
@@ -15,11 +16,17 @@ async function read(url) {
     headers: { "User-Agent": "MyOnePaceList-catalog-sync (+https://github.com/ImFrankMtzz/myonepacelist)" },
     signal: AbortSignal.timeout(60_000),
   });
-  if (!res.ok) throw new Error(`HTTP ${res.status} from ${url}`);
+  if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status} from ${url}`), { status: res.status });
   return res.text();
 }
 
-const releases = parseFeed(await read(FEED_URL));
+// Without a status it never answered (network error or timeout).
+const feed = await read(FEED_URL).catch((e) => {
+  if (e.status && !isOutage(e.status)) throw e;
+  console.log(`feed unavailable: ${e.message}`);
+  process.exit(UNAVAILABLE);
+});
+const releases = parseFeed(feed);
 // Titles are a nicety: without them new episodes are called "Arc NN" until the next run.
 const titles = await read(TITLES_URL).then(parseTitles).catch((e) => (console.log(`no English titles: ${e.message}`), new Map()));
 const { catalog, skipped } = merge(previous, releases, titles);

@@ -7,9 +7,10 @@ on:
     - cron: "23 7 * * *"
   workflow_dispatch:
 
-# Solo puede escribir en el repo (commit del catálogo). Acciones fijadas por SHA.
+# Puede escribir en el repo (commit del catálogo) y leer sus propias corridas. Acciones fijadas por SHA.
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: catalog
@@ -27,10 +28,24 @@ jobs:
       - name: Pruebas del lector
         working-directory: tools/catalog
         run: npm test
+      # 75 = hoy no se pudo leer el RSS (403, caída…): no se publica nada y se intenta mañana.
       - name: Actualizar catálogo
+        id: sync
         working-directory: tools/catalog
-        run: npm run sync
+        run: |
+          code=0; npm run sync || code=$?
+          if [ "$code" -eq 75 ]; then echo "unavailable=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          exit "$code"
+      # Falla (y GitHub avisa por correo) solo si lleva unos 3 días sin poder leerse.
+      - name: Revisar cuánto lleva sin leerse
+        if: steps.sync.outputs.unavailable == 'true'
+        working-directory: tools/catalog
+        run: node src/check-outage.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      # outage.mjs busca este paso por su nombre para saber cuándo se leyó el RSS por última vez.
       - name: Publicar si cambió
+        if: steps.sync.outputs.unavailable != 'true'
         run: |
           if git diff --quiet -- catalog.json app/src/main/assets/catalog.json; then
             echo "Sin cambios"; exit 0
